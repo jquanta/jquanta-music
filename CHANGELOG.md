@@ -18,6 +18,11 @@ The first version: seven exercises about harmony, and three pictures that move w
 - [Four voices, like Bach](exercises/docs/level-3/1_four_voices/four_voices.md): can Java write music for four singers, as smoothly as possible?
 - [Why do some chords clash?](exercises/docs/level-3/2_why_clash/why_clash.md): can you calculate which notes melt together, and which ones fight?
 
+### The pages
+
+- [Making your own music](exercises/docs/making_music.md): small, complete examples for a melody, a row of chords and a walk over the map.
+- [For teachers](docs/for_teachers.md): which exercise fits your lesson, what to do for real, and questions to discuss.
+
 ### The library
 
 - Notes, scales, chords and rows of chords, that know their names and their sounds. `VoiceLeading` finds the smallest steps from one chord to the next.

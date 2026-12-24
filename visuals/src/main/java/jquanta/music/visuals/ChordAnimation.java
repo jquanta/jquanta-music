@@ -90,7 +90,7 @@ public final class ChordAnimation {
         this.tension = tension;
     }
 
-    /// Opens the window and plays the music.
+    /// Opens the window and plays the music. If another window plays, it waits until that music is over.
     public void show() {
         player.show();
     }

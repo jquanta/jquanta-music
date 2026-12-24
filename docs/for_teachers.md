@@ -1,0 +1,100 @@
+# For teachers: choose a music exercise
+
+**Seven exercises in which students discover harmony by programming it, and by listening. This page helps you choose one, prepare it and discuss it.**
+
+**Read first:** [For teachers](https://jquanta.dev/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
+
+**On this page:** [What is different in music](#what-is-different-in-music) · [Choose an exercise](#choose-an-exercise) · [Do it for real](#do-it-for-real) · [Questions to discuss](#questions-to-discuss) · [Solutions and tests](#solutions-and-tests)
+
+## What is different in music
+
+**Nobody has to play an instrument or read music.** A note is the number of a piano key, and Java plays it. The names come later, when students need them. And you don't have to be a musician yourself. In a class with musicians, let them explain what they hear.
+
+**The exercises are about harmony:** which notes sound good together, and why one chord leads to the next. How sound itself works, with waves and vibrating strings, belongs to physics. Only the last exercise needs a little of that, and it explains it.
+
+**You need sound.** Give every student headphones, or one pair for two. Without them, a class with thirty different songs is hard to work in. The computer needs no other software: the sounds are in Java already.
+
+**There are two kinds of answers.** That four chords fit in one scale is a fact, and a program can prove it. That they are beautiful is something that people decide, and not everybody decides the same. Every page tells which is which, under *How sure is this?*
+
+## Choose an exercise
+
+Short on time? After the step in the last column, students have the answer to the main question, or the largest part of it.
+
+### Level 1: from about 13 years old
+
+| Exercise | Music | Java | Stop after |
+|---|---|---|---|
+| [1. Four chords](../exercises/docs/level-1/1_four_chords/four_chords.md) | The major scale, chords with three notes | Lists, loops, `record`, counting 100,000 tries | Step 6 |
+| [2. Bright or dark?](../exercises/docs/level-1/2_bright_or_dark/bright_or_dark.md) | Major and minor | Lists, random numbers, `record`. Is it luck? | Step 4 |
+
+### Level 2: from about 15 years old
+
+| Exercise | Music | Java | Stop after |
+|---|---|---|---|
+| [1. The chord that wants to go home](../exercises/docs/level-2/1_going_home/going_home.md) | The chord V7, the leading note, the tritone | Types from a library, streams, giving a method to another method | Step 3 |
+| [2. A walk over Euler's map](../exercises/docs/level-2/2_eulers_map/eulers_map.md) | Changing key, chords that share notes | `Map`, `Queue`, finding the shortest way | Step 3 |
+| [3. Why 12 keys?](../exercises/docs/level-2/3_twelve_keys/twelve_keys.md) | Octaves and fifths, tuning. Powers and logarithms | Loops, `Math`, a chart | Step 4 |
+
+### Level 3: from about 17 years old
+
+| Exercise | Music | Java | Stop after |
+|---|---|---|---|
+| [1. Four voices, like Bach](../exercises/docs/level-3/1_four_voices/four_voices.md) | Four-part harmony, and its rules | `record`, searching, dynamic programming | Step 4 |
+| [2. Why do some chords clash?](../exercises/docs/level-3/2_why_clash/why_clash.md) | Consonance and dissonance, overtones | `record`, going through pairs, charts | Step 3 |
+
+**They are new to Java:** begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Four chords: it starts with an empty file, but the page helps with every step. [Making your own music](../exercises/docs/making_music.md) has small programs that are complete.
+
+**Do these first:** it helps to do
+
+- Four chords before all the others
+- The chord that wants to go home before A walk over Euler's map, and before Four voices, like Bach
+
+Why 12 keys? and Why do some chords clash? also fit in a maths or a physics lesson.
+
+## Do it for real
+
+| Exercise | What you do | What you need |
+|---|---|---|
+| Four chords | Repeat the four chords, and let the class find songs that fit | A piano or a guitar, or the program |
+| Bright or dark? | Play ten chords for the class. Everybody writes down what they hear. Compare the results with luck | The program, paper |
+| The chord that wants to go home | Sing a song together, and stop one note too early | Nothing |
+| A walk over Euler's map | Draw the map on the floor. Three students stand on the notes of a chord. For the next chord, only one may move | Chalk, a large floor |
+| Why 12 keys? | Look inside a piano, and measure two strings that are an octave apart. Is one twice as long? Why not exactly? | A piano |
+| Four voices, like Bach | Sing the four voices of the best row, with one group for each color | The program, and four groups that dare |
+| Why do some chords clash? | Sing one long note together. Then let half of the class slide up very slowly | Nothing |
+
+**Take care:** not everybody wants to sing for others, so let students choose. Some students hear the difference between major and minor badly, or not at all. That's no mistake, and it says nothing about how well they can program. And keep the sound low, above all with headphones.
+
+## Questions to discuss
+
+**What do you hear?**
+
+- **Bright or dark?, step 6:** the scale says happy, and the speed says sad. Which one wins? Does everybody agree?
+- **The chord that wants to go home, step 6:** for the model, Am is just as much home as C. What do your ears know that the model doesn't?
+- **Why do some chords clash?, step 1:** C and E sound nice, and two octaves lower they growl. What does that tell you about "nice" chords?
+
+**Can you put music in numbers?**
+
+- **The chord that wants to go home, step 4:** why 1 point for a tritone, and not 2? How would you find out which one is better?
+- **Four voices, like Bach, step 5:** the best row has the smallest number. Is it also the most beautiful one? What would you count?
+- **Bright or dark?, step 3:** somebody has 7 of 10 right. Would you believe that they hear it? What would you do to be more sure?
+
+**Are you born with it, or do you learn it?**
+
+- **Four chords, How sure is this?:** the Tsimane' like harsh chords just as much as smooth ones. What does that say about our own taste?
+- **Bright or dark?, How sure is this?:** children of 5 use only the speed, and older children also use major and minor. How could you find out if they learned it or just grew older?
+
+**When are you really sure?**
+
+- **Why 12 keys?, step 3:** the program tried 400 fifths, and none of them fits. Why isn't that a proof? And why is the step with odd and even numbers a proof?
+- **Four voices, like Bach, step 4:** the program never looked at most of the rows. How can you still be sure that it found the best one?
+
+## Solutions and tests
+
+The complete programs are on a separate branch on GitHub, with the name `solutions`.
+
+- [See the solutions](https://github.com/jquanta/jquanta-music/tree/solutions/exercises/src/main/java/jquanta/music/exercises), in a folder for each level
+- [See their tests](https://github.com/jquanta/jquanta-music/tree/solutions/exercises/src/test/java/jquanta/music/exercises)
+- [Download everything with the solutions](https://github.com/jquanta/jquanta-music/archive/refs/heads/solutions.zip), to run them yourself
+
+The tests only fit our own programs, because students choose their own names for methods.

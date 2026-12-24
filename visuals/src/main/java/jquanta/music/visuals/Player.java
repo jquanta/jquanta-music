@@ -29,7 +29,7 @@ import jquanta.music.PitchClass;
 import jquanta.music.VoiceLeading;
 
 /// The music of an animation, and the window that plays it. What you see in the window is a [Picture].
-final class Player {
+final class Player implements Turns.Piece {
 
     /// How many voices play above the lowest one, if you don't choose the notes yourself.
     private static final int UPPER_VOICES = 3;
@@ -41,6 +41,8 @@ final class Player {
     private static final double CLICK_BEATS = 2;
     private static final int MILLIS_PER_PICTURE = 16;
     private static final double BEFORE_THE_START = -1;
+    /// All windows of a program share these.
+    private static final Turns TURNS = new Turns();
 
     private final String title;
     private final double beatsPerMinute;
@@ -52,6 +54,8 @@ final class Player {
     /// A chord that somebody clicked, and its sound.
     private Chord clicked;
     private SimpleSound clickedSound;
+    /// The window is open, but the first sound isn't there yet.
+    private boolean starting;
 
     Player(String title, double beatsPerMinute, Picture picture) {
         this.title = title;
@@ -117,6 +121,7 @@ final class Player {
     private void click(int x, int y, int width, int height) {
         picture.chordAt(x, y, width, height, steps).ifPresent(found -> {
             stop();
+            TURNS.take(this);
             clicked = found;
             clickedSound = new SimpleSound(instrument, beatsPerMinute);
             clickedSound.add(CLICK_BEATS, Note.midi(closest(found)));
@@ -124,7 +129,8 @@ final class Player {
         });
     }
 
-    private void stop() {
+    @Override
+    public void stop() {
         sound.stop();
         if (clickedSound != null) {
             clickedSound.stop();
@@ -132,9 +138,13 @@ final class Player {
         clicked = null;
     }
 
-    /// Opens the window and plays the music.
+    /// Opens the window and plays the music, or waits until the music of another window is over.
     void show() {
-        SwingUtilities.invokeLater(this::openWindow);
+        SwingUtilities.invokeLater(() -> TURNS.ask(this));
+    }
+
+    private boolean isPlaying() {
+        return starting || sound.isPlaying() || clicked != null && clickedSound.isPlaying();
     }
 
     /// What is in the window, above the buttons.
@@ -163,11 +173,13 @@ final class Player {
         return panel;
     }
 
-    private void openWindow() {
+    @Override
+    public void open() {
         JPanel panel = panel();
         JButton play = new JButton("Play again");
         play.addActionListener(event -> {
             stop();
+            TURNS.take(this);
             sound.start();
         });
         JButton stop = new JButton("Stop");
@@ -191,18 +203,33 @@ final class Player {
         window.add(buttons, BorderLayout.SOUTH);
         window.pack();
         window.setLocationRelativeTo(null);
-        Timer timer = new Timer(MILLIS_PER_PICTURE, event -> panel.repaint());
+        Timer timer = new Timer(MILLIS_PER_PICTURE, event -> {
+            panel.repaint();
+            if (!isPlaying()) {
+                TURNS.over(this);
+            }
+        });
         window.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent event) {
                 timer.stop();
                 stop();
+                TURNS.over(Player.this);
             }
         });
+        starting = true;
         window.setVisible(true);
         timer.start();
         // Opening the synthesizer takes a moment, so the window doesn't wait for it
         SimpleSound first = sound;
-        Thread.ofPlatform().daemon().name("jquanta-first-sound").start(first::start);
+        Thread.ofPlatform().daemon().name("jquanta-first-sound").start(() -> {
+            first.start();
+            SwingUtilities.invokeLater(() -> {
+                starting = false;
+                if (!window.isDisplayable()) {
+                    stop();
+                }
+            });
+        });
     }
 }
