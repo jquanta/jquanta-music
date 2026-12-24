@@ -1,0 +1,44 @@
+name: Build
+
+on:
+  push:
+    branches: [main, master, solutions]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      # Every package has a description, for the Javadoc
+      - name: Every package has a package-info.java
+        run: |
+          missing=$(find . -path '*/src/main/java/*' -name '*.java' -not -name package-info.java -exec dirname {} \; | sort -u |
+            while read -r package; do [ -f "$package/package-info.java" ] || echo "$package"; done)
+          if [ -n "$missing" ]; then echo "::error::No package-info.java in: $missing"; exit 1; fi
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+      - run: mvn -B verify
+      - uses: codecov/codecov-action@v7
+        with:
+          # GitHub tells Codecov who we are, so no Codecov token is needed
+          use_oidc: true
+
+  publish:
+    # If the tests pass, Cloudflare publishes jquanta.dev again, with the newest pages
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && github.repository_owner == 'jquanta'
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl --fail --silent --show-error --output /dev/null --request POST "$PUBLISH_ADDRESS"
+        env:
+          PUBLISH_ADDRESS: ${{ secrets.PUBLISH_ADDRESS }}
