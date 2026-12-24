@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Four voices, like Bach</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">
+:root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+header { display: none; }
+.home { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; text-decoration: none; }
+.home:hover { border-color: var(--accent); }
+nav:first-of-type { margin-bottom: 1.75rem; }
+nav:last-of-type { margin-top: 3rem; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; border-radius: 10px; }
+table { border-collapse: collapse; margin: 1.25rem 0; width: 100%; display: table; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code); padding: .12em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { font-size: .95em; }
+li { margin: .3rem 0; }
+details { background: var(--box); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .5rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--accent); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+code span.fu, code span.va, code span.ot, code span.op, code span.cn, code span.pp, code span.ex { color: var(--text); }
+code span.kw, code span.cf { color: light-dark(#a3327c, #f08cc8); font-weight: 600; }
+code span.dt, code span.bu, code span.im { color: light-dark(#1f5fa8, #82b7f5); }
+code span.st, code span.ch { color: light-dark(#2f7a36, #8fd396); }
+code span.dv, code span.fl { color: light-dark(#a85a00, #f0b36b); }
+code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
+@media (max-width: 34rem) { h1 { font-size: 1.9rem; } th, td { padding: .45rem .4rem; } table { display: block; overflow-x: auto; } }
+</style>
+  <script>
+    // Light or dark, if you have chosen one on the homepage
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>
+<h1 id="four-voices-like-bach">Four voices, like Bach</h1>
+<p><strong>Johann Sebastian Bach could take a simple melody and write
+three more voices below it, so that every singer has something nice to
+sing. Can Java do that too?</strong></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJGb3VyIGNvbG9yZWQgbGluZXMsIG9uZSBmb3IgZWFjaCB2b2ljZS4gVGhleSBtb3ZlIG92ZXIgdHdlbHZlIGNob3JkcyBpbiBzbWFsbCBzdGVwcywgYW5kIG5ldmVyIGNyb3NzIj4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0MjAiIHJ4PSIxMiIgZmlsbD0iI2Y0ZjdmYiIvPjx0ZXh0IHg9IjQwMCIgeT0iNDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSJib2xkIj5Gb3VyIHZvaWNlcywgdHdlbHZlIGNob3JkczwvdGV4dD48ZyBzdHJva2U9IiNkYmUzZWMiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBkPSJNMTMwIDY2VjM2NiIvPjxwYXRoIGQ9Ik0xODMgNjZWMzY2Ii8+PHBhdGggZD0iTTIzNiA2NlYzNjYiLz48cGF0aCBkPSJNMjg5IDY2VjM2NiIvPjxwYXRoIGQ9Ik0zNDIgNjZWMzY2Ii8+PHBhdGggZD0iTTM5NSA2NlYzNjYiLz48cGF0aCBkPSJNNDQ4IDY2VjM2NiIvPjxwYXRoIGQ9Ik01MDEgNjZWMzY2Ii8+PHBhdGggZD0iTTU1NCA2NlYzNjYiLz48cGF0aCBkPSJNNjA3IDY2VjM2NiIvPjxwYXRoIGQ9Ik02NjAgNjZWMzY2Ii8+PHBhdGggZD0iTTcxMyA2NlYzNjYiLz48cGF0aCBkPSJNNzY2IDY2VjM2NiIvPjwvZz48cGF0aCBkPSJNMTc0IDI5NC42TDE4NyAzMTkuMiIgc3Ryb2tlPSIjNWI0YThhIiBzdHJva2Utd2lkdGg9IjIuNSIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMTM0IiB5PSIyODkuNiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzViNGE4YSIvPjxwYXRoIGQ9Ik0yMjcgMzE5LjJMMjQwIDI1My42IiBzdHJva2U9IiM1YjRhOGEiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSIxODciIHk9IjMxNC4yIiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjNWI0YThhIi8+PHBhdGggZD0iTTI4MCAyNTMuNkwyOTMgMjc4LjIiIHN0cm9rZT0iIzViNGE4YSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjI0MCIgeT0iMjQ4LjYiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiM1YjRhOGEiLz48cGF0aCBkPSJNMzMzIDI3OC4yTDM0NiAzMzUuNiIgc3Ryb2tlPSIjNWI0YThhIiBzdHJva2Utd2lkdGg9IjIuNSIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMjkzIiB5PSIyNzMuMiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzViNGE4YSIvPjxwYXRoIGQ9Ik0zODYgMzM1LjZMMzk5IDI5NC42IiBzdHJva2U9IiM1YjRhOGEiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSIzNDYiIHk9IjMzMC42IiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjNWI0YThhIi8+PHBhdGggZD0iTTQzOSAyOTQuNkw0NTIgMzUyIiBzdHJva2U9IiM1YjRhOGEiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSIzOTkiIHk9IjI4OS42IiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjNWI0YThhIi8+PHBhdGggZD0iTTQ5MiAzNTJMNTA1IDMzNS42IiBzdHJva2U9IiM1YjRhOGEiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSI0NTIiIHk9IjM0NyIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzViNGE4YSIvPjxwYXRoIGQ9Ik01NDUgMzM1LjZMNTU4IDMxOS4yIiBzdHJva2U9IiM1YjRhOGEiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSI1MDUiIHk9IjMzMC42IiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjNWI0YThhIi8+PHBhdGggZD0iTTU5OCAzMTkuMkw2MTEgMjc4LjIiIHN0cm9rZT0iIzViNGE4YSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjU1OCIgeT0iMzE0LjIiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiM1YjRhOGEiLz48cGF0aCBkPSJNNjUxIDI3OC4yTDY2NCAyMzcuMiIgc3Ryb2tlPSIjNWI0YThhIiBzdHJva2Utd2lkdGg9IjIuNSIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iNjExIiB5PSIyNzMuMiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzViNGE4YSIvPjxwYXRoIGQ9Ik03MDQgMjM3LjJMNzE3IDE5Ni4yIiBzdHJva2U9IiM1YjRhOGEiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSI2NjQiIHk9IjIzMi4yIiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjNWI0YThhIi8+PHJlY3QgeD0iNzE3IiB5PSIxOTEuMiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzViNGE4YSIvPjx0ZXh0IHg9IjExOCIgeT0iMzAxLjYiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjNWI0YThhIj5CYXNzPC90ZXh0PjxwYXRoIGQ9Ik0xNzQgMjM3LjJMMTg3IDIyMC44IiBzdHJva2U9IiMyZjhmNGUiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSIxMzQiIHk9IjIzMi4yIiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjMmY4ZjRlIi8+PHBhdGggZD0iTTIyNyAyMjAuOEwyNDAgMjIwLjgiIHN0cm9rZT0iIzJmOGY0ZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjE4NyIgeT0iMjE1LjgiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiMyZjhmNGUiLz48cGF0aCBkPSJNMjgwIDIyMC44TDI5MyAyMjAuOCIgc3Ryb2tlPSIjMmY4ZjRlIiBzdHJva2Utd2lkdGg9IjIuNSIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMjQwIiB5PSIyMTUuOCIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzJmOGY0ZSIvPjxwYXRoIGQ9Ik0zMzMgMjIwLjhMMzQ2IDIwNC40IiBzdHJva2U9IiMyZjhmNGUiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSIyOTMiIHk9IjIxNS44IiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjMmY4ZjRlIi8+PHBhdGggZD0iTTM4NiAyMDQuNEwzOTkgMTk2LjIiIHN0cm9rZT0iIzJmOGY0ZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjM0NiIgeT0iMTk5LjQiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiMyZjhmNGUiLz48cGF0aCBkPSJNNDM5IDE5Ni4yTDQ1MiAxOTYuMiIgc3Ryb2tlPSIjMmY4ZjRlIiBzdHJva2Utd2lkdGg9IjIuNSIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMzk5IiB5PSIxOTEuMiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzJmOGY0ZSIvPjxwYXRoIGQ9Ik00OTIgMTk2LjJMNTA1IDIwNC40IiBzdHJva2U9IiMyZjhmNGUiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSI0NTIiIHk9IjE5MS4yIiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjMmY4ZjRlIi8+PHBhdGggZD0iTTU0NSAyMDQuNEw1NTggMTk2LjIiIHN0cm9rZT0iIzJmOGY0ZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjUwNSIgeT0iMTk5LjQiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiMyZjhmNGUiLz48cGF0aCBkPSJNNTk4IDE5Ni4yTDYxMSAxNzkuOCIgc3Ryb2tlPSIjMmY4ZjRlIiBzdHJva2Utd2lkdGg9IjIuNSIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iNTU4IiB5PSIxOTEuMiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzJmOGY0ZSIvPjxwYXRoIGQ9Ik02NTEgMTc5LjhMNjY0IDE3OS44IiBzdHJva2U9IiMyZjhmNGUiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSI2MTEiIHk9IjE3NC44IiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjMmY4ZjRlIi8+PHBhdGggZD0iTTcwNCAxNzkuOEw3MTcgMTYzLjQiIHN0cm9rZT0iIzJmOGY0ZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjY2NCIgeT0iMTc0LjgiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiMyZjhmNGUiLz48cmVjdCB4PSI3MTciIHk9IjE1OC40IiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjMmY4ZjRlIi8+PHRleHQgeD0iMTE4IiB5PSIyNDQuMiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMyZjhmNGUiPlRlbm9yPC90ZXh0PjxwYXRoIGQ9Ik0xNzQgMTk2LjJMMTg3IDE5Ni4yIiBzdHJva2U9IiNkOTczMWEiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSIxMzQiIHk9IjE5MS4yIiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZDk3MzFhIi8+PHBhdGggZD0iTTIyNyAxOTYuMkwyNDAgMTk2LjIiIHN0cm9rZT0iI2Q5NzMxYSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjE4NyIgeT0iMTkxLjIiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNkOTczMWEiLz48cGF0aCBkPSJNMjgwIDE5Ni4yTDI5MyAxNzkuOCIgc3Ryb2tlPSIjZDk3MzFhIiBzdHJva2Utd2lkdGg9IjIuNSIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMjQwIiB5PSIxOTEuMiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI2Q5NzMxYSIvPjxwYXRoIGQ9Ik0zMzMgMTc5LjhMMzQ2IDE3OS44IiBzdHJva2U9IiNkOTczMWEiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSIyOTMiIHk9IjE3NC44IiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZDk3MzFhIi8+PHBhdGggZD0iTTM4NiAxNzkuOEwzOTkgMTYzLjQiIHN0cm9rZT0iI2Q5NzMxYSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjM0NiIgeT0iMTc0LjgiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNkOTczMWEiLz48cGF0aCBkPSJNNDM5IDE2My40TDQ1MiAxNTUuMiIgc3Ryb2tlPSIjZDk3MzFhIiBzdHJva2Utd2lkdGg9IjIuNSIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMzk5IiB5PSIxNTguNCIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI2Q5NzMxYSIvPjxwYXRoIGQ9Ik00OTIgMTU1LjJMNTA1IDE1NS4yIiBzdHJva2U9IiNkOTczMWEiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSI0NTIiIHk9IjE1MC4yIiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZDk3MzFhIi8+PHBhdGggZD0iTTU0NSAxNTUuMkw1NTggMTYzLjQiIHN0cm9rZT0iI2Q5NzMxYSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjUwNSIgeT0iMTUwLjIiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNkOTczMWEiLz48cGF0aCBkPSJNNTk4IDE2My40TDYxMSAxNTUuMiIgc3Ryb2tlPSIjZDk3MzFhIiBzdHJva2Utd2lkdGg9IjIuNSIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iNTU4IiB5PSIxNTguNCIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI2Q5NzMxYSIvPjxwYXRoIGQ9Ik02NTEgMTU1LjJMNjY0IDE1NS4yIiBzdHJva2U9IiNkOTczMWEiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSI2MTEiIHk9IjE1MC4yIiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZDk3MzFhIi8+PHBhdGggZD0iTTcwNCAxNTUuMkw3MTcgMTM4LjgiIHN0cm9rZT0iI2Q5NzMxYSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjY2NCIgeT0iMTUwLjIiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNkOTczMWEiLz48cmVjdCB4PSI3MTciIHk9IjEzMy44IiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZDk3MzFhIi8+PHRleHQgeD0iMTE4IiB5PSIyMDMuMiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNkOTczMWEiPkFsdG88L3RleHQ+PHBhdGggZD0iTTE3NCAxNjMuNEwxODcgMTYzLjQiIHN0cm9rZT0iIzFmNWZhOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjEzNCIgeT0iMTU4LjQiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiMxZjVmYTgiLz48cGF0aCBkPSJNMjI3IDE2My40TDI0MCAxNTUuMiIgc3Ryb2tlPSIjMWY1ZmE4IiBzdHJva2Utd2lkdGg9IjIuNSIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMTg3IiB5PSIxNTguNCIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzFmNWZhOCIvPjxwYXRoIGQ9Ik0yODAgMTU1LjJMMjkzIDE1NS4yIiBzdHJva2U9IiMxZjVmYTgiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSIyNDAiIHk9IjE1MC4yIiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjMWY1ZmE4Ii8+PHBhdGggZD0iTTMzMyAxNTUuMkwzNDYgMTU1LjIiIHN0cm9rZT0iIzFmNWZhOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjI5MyIgeT0iMTUwLjIiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiMxZjVmYTgiLz48cGF0aCBkPSJNMzg2IDE1NS4yTDM5OSAxMzguOCIgc3Ryb2tlPSIjMWY1ZmE4IiBzdHJva2Utd2lkdGg9IjIuNSIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iMzQ2IiB5PSIxNTAuMiIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzFmNWZhOCIvPjxwYXRoIGQ9Ik00MzkgMTM4LjhMNDUyIDEyMi40IiBzdHJva2U9IiMxZjVmYTgiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSIzOTkiIHk9IjEzMy44IiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjMWY1ZmE4Ii8+PHBhdGggZD0iTTQ5MiAxMjIuNEw1MDUgODEuNCIgc3Ryb2tlPSIjMWY1ZmE4IiBzdHJva2Utd2lkdGg9IjIuNSIgb3BhY2l0eT0iLjU1Ii8+PHJlY3QgeD0iNDUyIiB5PSIxMTcuNCIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzFmNWZhOCIvPjxwYXRoIGQ9Ik01NDUgODEuNEw1NTggMTIyLjQiIHN0cm9rZT0iIzFmNWZhOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjUwNSIgeT0iNzYuNCIgd2lkdGg9IjQyIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzFmNWZhOCIvPjxwYXRoIGQ9Ik01OTggMTIyLjRMNjExIDEyMi40IiBzdHJva2U9IiMxZjVmYTgiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSI1NTgiIHk9IjExNy40IiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjMWY1ZmE4Ii8+PHBhdGggZD0iTTY1MSAxMjIuNEw2NjQgMTA2IiBzdHJva2U9IiMxZjVmYTgiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNTUiLz48cmVjdCB4PSI2MTEiIHk9IjExNy40IiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjMWY1ZmE4Ii8+PHBhdGggZD0iTTcwNCAxMDZMNzE3IDk3LjgiIHN0cm9rZT0iIzFmNWZhOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjY2NCIgeT0iMTAxIiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjMWY1ZmE4Ii8+PHJlY3QgeD0iNzE3IiB5PSI5Mi44IiB3aWR0aD0iNDIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjMWY1ZmE4Ii8+PHRleHQgeD0iMTE4IiB5PSIxNzAuNCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxZjVmYTgiPlNvcHJhbm88L3RleHQ+PHRleHQgeD0iMTU2LjUiIHk9IjM5NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QzwvdGV4dD48dGV4dCB4PSIyMDkuNSIgeT0iMzk0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BbTwvdGV4dD48dGV4dCB4PSIyNjIuNSIgeT0iMzk0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5GPC90ZXh0Pjx0ZXh0IHg9IjMxNS41IiB5PSIzOTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkRtPC90ZXh0Pjx0ZXh0IHg9IjM2OC41IiB5PSIzOTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkc3PC90ZXh0Pjx0ZXh0IHg9IjQyMS41IiB5PSIzOTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkM8L3RleHQ+PHRleHQgeD0iNDc0LjUiIHk9IjM5NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RjwvdGV4dD48dGV4dCB4PSI1MjcuNSIgeT0iMzk0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5HNzwvdGV4dD48dGV4dCB4PSI1ODAuNSIgeT0iMzk0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BbTwvdGV4dD48dGV4dCB4PSI2MzMuNSIgeT0iMzk0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5EbTwvdGV4dD48dGV4dCB4PSI2ODYuNSIgeT0iMzk0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5HNzwvdGV4dD48dGV4dCB4PSI3MzkuNSIgeT0iMzk0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DPC90ZXh0Pgo8L3N2Zz4K" alt="Four colored lines, one for each voice. They move over twelve chords in small steps, and never cross" /></p>
+<ul>
+<li><strong>Level:</strong> 3, from about 17 years old</li>
+<li><strong>Music:</strong> four-part harmony, voice leading</li>
+<li><strong>Java:</strong> records, searching, and keeping the best
+answers so far (dynamic programming)</li>
+<li><strong>You get:</strong> an empty file, and fewer hints</li>
+</ul>
+<p>Bach lived in Germany from 1685 to 1750. For many years, his choirs
+sang in church almost every week. About 400 of his short pieces for four
+voices still exist. Often the melody was an old church song that
+everybody knew. The art was in the other voices.</p>
+<p>Music students all over the world still learn from these pieces. And
+they learn rules from them.</p>
+<p>Guess first, and write it down. You have a row of 12 chords. Java may
+choose the notes for all four voices. How many different ways are there:
+thousands, millions, or more?</p>
+<h2 id="the-rules">The rules</h2>
+<p>Our row is
+<code>Progression.of(Scale.major(C), &quot;I vi IV ii V7 I IV V7 vi ii V7 I&quot;)</code>.
+There are four voices, and each one has a lowest and a highest key:</p>
+<table>
+<thead>
+<tr>
+<th>Voice</th>
+<th>From</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bass</td>
+<td>40</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Tenor</td>
+<td>48</td>
+<td>67</td>
+</tr>
+<tr>
+<td>Alto</td>
+<td>55</td>
+<td>74</td>
+</tr>
+<tr>
+<td>Soprano</td>
+<td>60</td>
+<td>79</td>
+</tr>
+</tbody>
+</table>
+<p><strong>In one chord:</strong></p>
+<ol type="1">
+<li>From bass to soprano, every voice is higher than the one
+before.</li>
+<li>Tenor and alto are at most 12 keys apart, and so are alto and
+soprano.</li>
+<li>The bass sings the root, the note that the chord is named
+after.</li>
+<li>No note of the chord is missing.</li>
+</ol>
+<p><strong>From one chord to the next:</strong></p>
+<ol start="5" type="1">
+<li>If two voices are a fifth or an octave apart, they don&#39;t move to
+another fifth or octave. (Count without whole octaves: 7 keys and 19
+keys are both a fifth.) If they do, they sound like one voice, and you
+lose the other.</li>
+<li>A voice that sings a B goes one key up to C, if the next chord has a
+C.</li>
+</ol>
+<p><strong>And of course:</strong> the voices move as little as
+possible. Add up how many keys all four voices move. Less is better.</p>
+<h2 id="step-1-one-chord">Step 1: one chord</h2>
+<p>Work in
+<code>exercises/src/main/java/jquanta/music/exercises/level3/FourVoices.java</code>.
+Make a type for four notes, and find all ways to sing one chord. How
+many are there for C? And for G7?</p>
+<details>
+<summary>The answer</summary>
+
+<p>There are <strong>22</strong> ways for C, and <strong>13</strong> for
+G7. G7 has four different notes, so every voice has to take another one.
+That leaves less choice.</p>
+<p>The other ones are 23 for Am, 24 for F, and 14 for Dm.</p>
+</details>
+
+<p>How many rows of 12 chords can you make with these? For now, forget
+rules 5 and 6.</p>
+<details>
+<summary>The answer</summary>
+
+<p>Multiply all 12 numbers: 1,397,115,549,333,504. That is more than
+1,000 million million. If your computer checks a million rows per
+second, it needs 44 years.</p>
+</details>
+
+<h2 id="step-2-from-one-chord-to-the-next">Step 2: from one chord to the
+next</h2>
+<p>Write a method that checks if one chord may follow another, with
+rules 5 and 6. Test it with cases that you make up yourself, a good one
+and a bad one for each rule.</p>
+<details>
+<summary>Hint</summary>
+
+<p>For rule 5, look at every pair of voices: there are 6. Take the
+distance <code>% 12</code> before and after. It&#39;s wrong if both are 0,
+or both are 7, and the voices really move. If they stay on the same
+notes, nothing is wrong.</p>
+</details>
+
+<h2 id="step-3-always-the-smallest-step">Step 3: always the smallest
+step</h2>
+<p>Start with the lowest way to sing C: 48, 52, 55, 60. Then go to the
+next chord, and always choose the allowed one that is the closest. How
+many keys do the voices move in the whole row?</p>
+<details>
+<summary>The answer</summary>
+
+<p><strong>108</strong> keys. If your answer is a little different,
+there may have been two chords that were equally close. It matters which
+one you take.</p>
+<p>Listen to it. Is it smooth everywhere?</p>
+</details>
+
+<h2 id="step-4-look-further">Step 4: look further</h2>
+<p>The smallest step now can bring you to a bad place later. So the best
+row is not always made of the smallest steps. But you can&#39;t try all rows
+either.</p>
+<p>Here is the idea that saves you. Say you know the best way to
+<em>reach</em> each of the 14 ways to sing Dm. Then you can forget how
+you got there: for the rest of the row, only the place where you are
+matters. So for every way to sing a chord, you keep only the best row
+that ends there.</p>
+<p>Write it. What is the best row from the same start? And what if you
+may choose the start as well?</p>
+<details>
+<summary>Hint</summary>
+
+<p>Make a type with three things: the four notes, how many keys the
+voices have moved up to here, and the one before it. In the end, take
+the best of the last chord, and follow the links back.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<ul>
+<li>From the same start: <strong>98</strong> keys, 10 less than in step
+3.</li>
+<li>From the best start, which is 48, 55, 60, 64: <strong>90</strong>
+keys.</li>
+</ul>
+<p>It&#39;s ready before you can blink. You never look at more than 24 × 24
+steps between two chords. That is a few thousand in total, and not a
+million millions.</p>
+<p>This is called <strong>dynamic programming</strong>. The same idea
+compares DNA, and corrects your spelling.</p>
+</details>
+
+<h2 id="step-5-listen">Step 5: listen</h2>
+<p>Give the notes to <code>ChordAnimation</code>, and let strings play
+them:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>music<span class="op">.</span><span class="fu">setInstrument</span><span class="op">(</span><span class="bu">Instrument</span><span class="op">.</span><span class="fu">STRINGS</span><span class="op">);</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>music<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">2</span><span class="op">,</span> chord<span class="op">,</span> notes<span class="op">);</span></span></code></pre></div>
+<p>Here <code>notes</code> is a <code>List&lt;Note&gt;</code>. Follow
+one color with your finger, and sing along. Then follow another one.
+Would you like to sing the alto?</p>
+<details>
+<summary>The answer</summary>
+
+<p>The three upper voices move in small steps, or stay where they are.
+The bass jumps much more. It has to: it always sings the root.</p>
+<p>And the alto? It often sings the same note a few times. That is
+smooth, but a bit boring. Bach found a better balance.</p>
+</details>
+
+<p>So can Java write like Bach?</p>
+<details>
+<summary>The answer</summary>
+
+<p>Java can follow the rules, and it finds the smoothest row of more
+than 1,000 million million. No human can do that. But the rules only
+tell you what <em>not</em> to do. Bach also gave every voice a little
+story, and sometimes he broke a rule because it sounded better.</p>
+</details>
+
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<p>The best row is really the best one, <em>for these rules</em>. You
+can check that with a short row: try everything, and compare.</p>
+<ul>
+<li><strong>Bach had no list of rules like this.</strong> Others wrote
+rules down by looking at music like his. Books don&#39;t agree on every
+detail, and we left out a lot.</li>
+<li><strong>The bass may do more.</strong> Bach often gives it another
+note of the chord. That makes the bass much smoother.</li>
+<li><strong>Smooth is not the same as beautiful.</strong> We count keys
+because a computer can count. What do you think we should count?</li>
+</ul>
+<h2 id="extra-challenges">Extra challenges</h2>
+<ul>
+<li><strong>Under a melody.</strong> Bach often started with a melody.
+Give the soprano these notes: 67, 69, 69, 69, 71, 72, 72, 71, 72, 69,
+71, 72. Let Java find the other three voices.</li>
+<li><strong>Check it.</strong> Take only the first four chords. Try all
+rows, and see if you get the same answer as in step 4.</li>
+<li><strong>More freedom for the bass.</strong> Leave out rule 3. How
+much smoother does it get? And does it still sound like the same
+chords?</li>
+<li><strong>A nicer alto.</strong> Give points for a voice that repeats
+its note too often. Which row do you get now?</li>
+</ul>
+<details>
+<summary>The answers</summary>
+
+<ul>
+<li><strong>Under a melody:</strong> the voices move 92 keys. Try your
+own melody too. It often fails: with these six rules, many melodies have
+no answer. Which rule is the strictest?</li>
+</ul>
+</details>
+
+<h2 id="where-this-comes-from">Where this comes from</h2>
+<ul>
+<li><strong>Bach&#39;s pieces:</strong> Wikipedia has <a href="https://en.wikipedia.org/wiki/List_of_chorale_harmonisations_by_Johann_Sebastian_Bach">the
+whole list</a>, and tells you which old songs he used.</li>
+<li><strong>The rules:</strong> Wikipedia explains <a href="https://en.wikipedia.org/wiki/Voice_leading">voice leading</a>,
+and why <a href="https://en.wikipedia.org/wiki/Consecutive_fifths">parallel
+fifths</a> are avoided.</li>
+</ul>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<p><strong>Next:</strong> <a href="../2_why_clash/why_clash.html">Why do
+some chords clash?</a></p>
+<nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>
+</body>
+</html>

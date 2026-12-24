@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>dev.jquanta</groupId>
+    <artifactId>jquanta-music-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <name>JQuanta Music</name>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>lib</module>
+        <module>visuals</module>
+        <module>exercises</module>
+    </modules>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>25</maven.compiler.release>
+        <djunits.version>6.1.0</djunits.version>
+        <jquanta-common.version>0.4.0</jquanta-common.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.djunits</groupId>
+                <artifactId>djunits</artifactId>
+                <version>${djunits.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>dev.jquanta</groupId>
+                <artifactId>jquanta-common</artifactId>
+                <version>${jquanta-common.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- For all modules -->
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>6.1.3</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.16.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.7.0</version>
+                <configuration>
+                    <systemPropertyVariables>
+                        <!-- The tests run in silence, and don't wait until the music is done -->
+                        <jquanta.sound>off</jquanta.sound>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!-- Measures which code the tests run. GitHub sends the report to codecov.io -->
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.16</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

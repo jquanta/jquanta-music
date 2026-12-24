@@ -1,0 +1,23 @@
+# JQuanta Music
+
+**Music that you can play with, in Java.** Find out why some chords sound good together, and hear it right away. Part of [Learn and play with science, in Java](https://jquanta.dev/).
+
+| Exercise | Level | The question |
+|---|---|---|
+| [Four chords](exercises/docs/level-1/1_four_chords/four_chords.md) | 1 | Many pop songs use the same four chords. Why do they sound so good together? |
+| [Bright or dark?](exercises/docs/level-1/2_bright_or_dark/bright_or_dark.md) | 1 | Only one key is different. Why does one chord sound bright, and the other one dark? |
+| [The chord that wants to go home](exercises/docs/level-2/1_going_home/going_home.md) | 2 | How can a chord make you wait for the end? |
+| [A walk over Euler's map](exercises/docs/level-2/2_eulers_map/eulers_map.md) | 2 | How do you go to another key, without a bump? |
+| [Why 12 keys?](exercises/docs/level-2/3_twelve_keys/twelve_keys.md) | 2 | Why do the notes start again after 12 keys, and not after 10 or 20? |
+| [Four voices, like Bach](exercises/docs/level-3/1_four_voices/four_voices.md) | 3 | Can Java write music for four singers, as smoothly as possible? |
+| [Why do some chords clash?](exercises/docs/level-3/2_why_clash/why_clash.md) | 3 | Can you calculate which notes melt together, and which ones fight? |
+
+- **Start:** open `exercises/src/main/java/jquanta/music/exercises/level1/FourChords.java`. You need Java 25 or newer, and your sound on.
+- **Your own music:** [Making your own music](exercises/docs/making_music.md) has small, complete examples.
+- **At school:** [For teachers](docs/for_teachers.md) helps you choose an exercise.
+- **Library:** the folder `lib` knows notes, scales, chords and how voices move. The folder `visuals` draws them while they play.
+- **Sound:** [JQuanta Common](https://github.com/jquanta/jquanta-common) plays the notes, with what is in Java already.
+- **Solution:** on the branch `solutions`, with its tests.
+- **After changing the text:** `sh exercises/docs/make-html.sh` makes the pages again.
+
+Free to use, change and share under the [BSD 3-Clause license](LICENSE).

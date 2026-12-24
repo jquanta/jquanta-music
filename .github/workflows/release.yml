@@ -1,0 +1,50 @@
+name: Release
+
+# When a version tag such as v0.1.0 is pushed, this tests everything and makes
+# a GitHub release. Nothing goes to Maven Central: students download the
+# exercises from GitHub. It starts only after Mark approves it.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    # Waits until Mark approves it in GitHub
+    environment: release
+    permissions:
+      # To make the GitHub release
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+      - name: The tag and the version in pom.xml are the same
+        run: |
+          version=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "The tag is $GITHUB_REF_NAME, but pom.xml says $version"
+            exit 1
+          fi
+      - name: CHANGELOG.md says what changed in this version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '/^## / { found = ($2 == v); next } found' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no part ## $version"; exit 1
+          fi
+          if grep -qi 'not released yet' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md still says that $version is not released yet"; exit 1
+          fi
+      - name: Test everything
+        run: xvfb-run -a mvn -B verify
+      - name: A GitHub release, with the notes from CHANGELOG.md
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --notes-file "$RUNNER_TEMP/notes.md"
+        env:
+          GH_TOKEN: ${{ github.token }}

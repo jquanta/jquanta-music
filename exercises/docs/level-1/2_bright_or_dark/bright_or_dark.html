@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Bright or dark?</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">
+:root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+header { display: none; }
+.home { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; text-decoration: none; }
+.home:hover { border-color: var(--accent); }
+nav:first-of-type { margin-bottom: 1.75rem; }
+nav:last-of-type { margin-top: 3rem; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; border-radius: 10px; }
+table { border-collapse: collapse; margin: 1.25rem 0; width: 100%; display: table; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code); padding: .12em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { font-size: .95em; }
+li { margin: .3rem 0; }
+details { background: var(--box); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .5rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--accent); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+code span.fu, code span.va, code span.ot, code span.op, code span.cn, code span.pp, code span.ex { color: var(--text); }
+code span.kw, code span.cf { color: light-dark(#a3327c, #f08cc8); font-weight: 600; }
+code span.dt, code span.bu, code span.im { color: light-dark(#1f5fa8, #82b7f5); }
+code span.st, code span.ch { color: light-dark(#2f7a36, #8fd396); }
+code span.dv, code span.fl { color: light-dark(#a85a00, #f0b36b); }
+code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
+@media (max-width: 34rem) { h1 { font-size: 1.9rem; } th, td { padding: .45rem .4rem; } table { display: block; overflow-x: auto; } }
+</style>
+  <script>
+    // Light or dark, if you have chosen one on the homepage
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>
+<h1 id="bright-or-dark">Bright or dark?</h1>
+<p><strong>Two chords. Only one key is different, and only by one step.
+Why does one sound bright, and the other one dark?</strong></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUd28gcGlhbm8ga2V5Ym9hcmRzLCBlYWNoIHdpdGggdGhyZWUga2V5cyBkb3duLiBUaGUgb3V0ZXIgdHdvIGtleXMgYXJlIHRoZSBzYW1lLiBPbmx5IHRoZSBtaWRkbGUgb25lIGlzIGRpZmZlcmVudCI+CjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNDIwIiByeD0iMTIiIGZpbGw9IiNmNGY3ZmIiLz48dGV4dCB4PSI0MDAiIHk9IjQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCI+T25seSBvbmUga2V5IGlzIGRpZmZlcmVudDwvdGV4dD48dGV4dCB4PSIxOTAiIHk9Ijk2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5PbmUgY2hvcmQ8L3RleHQ+PHJlY3QgeD0iNTAiIHk9IjExNiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjE5MCIgcng9IjMiIGZpbGw9IiM0YTkwZDkiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSI5MCIgeT0iMTE2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTkwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjEzMCIgeT0iMTE2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTkwIiByeD0iMyIgZmlsbD0iI2YyYjYzMiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjE3MCIgeT0iMTE2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTkwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjIxMCIgeT0iMTE2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTkwIiByeD0iMyIgZmlsbD0iIzRhOTBkOSIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjI1MCIgeT0iMTE2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTkwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjI5MCIgeT0iMTE2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTkwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9Ijc3LjYiIHk9IjExNiIgd2lkdGg9IjI0LjgiIGhlaWdodD0iMTE0IiByeD0iMyIgZmlsbD0iIzIyMiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjExNy42IiB5PSIxMTYiIHdpZHRoPSIyNC44IiBoZWlnaHQ9IjExNCIgcng9IjMiIGZpbGw9IiMyMjIiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIxOTcuNiIgeT0iMTE2IiB3aWR0aD0iMjQuOCIgaGVpZ2h0PSIxMTQiIHJ4PSIzIiBmaWxsPSIjMjIyIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iMjM3LjYiIHk9IjExNiIgd2lkdGg9IjI0LjgiIGhlaWdodD0iMTE0IiByeD0iMyIgZmlsbD0iIzIyMiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjI3Ny42IiB5PSIxMTYiIHdpZHRoPSIyNC44IiBoZWlnaHQ9IjExNCIgcng9IjMiIGZpbGw9IiMyMjIiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSI1NzAiIHk9Ijk2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5UaGUgb3RoZXIgb25lPC90ZXh0PjxyZWN0IHg9IjQzMCIgeT0iMTE2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTkwIiByeD0iMyIgZmlsbD0iIzRhOTBkOSIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjQ3MCIgeT0iMTE2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTkwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjUxMCIgeT0iMTE2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTkwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjU1MCIgeT0iMTE2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTkwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjU5MCIgeT0iMTE2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTkwIiByeD0iMyIgZmlsbD0iIzRhOTBkOSIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjYzMCIgeT0iMTE2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTkwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjY3MCIgeT0iMTE2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTkwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjQ1Ny42IiB5PSIxMTYiIHdpZHRoPSIyNC44IiBoZWlnaHQ9IjExNCIgcng9IjMiIGZpbGw9IiMyMjIiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSI0OTcuNiIgeT0iMTE2IiB3aWR0aD0iMjQuOCIgaGVpZ2h0PSIxMTQiIHJ4PSIzIiBmaWxsPSIjNWI0YThhIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNTc3LjYiIHk9IjExNiIgd2lkdGg9IjI0LjgiIGhlaWdodD0iMTE0IiByeD0iMyIgZmlsbD0iIzIyMiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjYxNy42IiB5PSIxMTYiIHdpZHRoPSIyNC44IiBoZWlnaHQ9IjExNCIgcng9IjMiIGZpbGw9IiMyMjIiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSI2NTcuNiIgeT0iMTE2IiB3aWR0aD0iMjQuOCIgaGVpZ2h0PSIxMTQiIHJ4PSIzIiBmaWxsPSIjMjIyIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iNDAwIiB5PSIzNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlRoZSBvdXRlciB0d28ga2V5cyBhcmUgdGhlIHNhbWUuIFRoZSBtaWRkbGUgb25lIG1vdmVzIGJ5IG9uZSBrZXkuPC90ZXh0Pjx0ZXh0IHg9IjQwMCIgeT0iMzg2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYjg0MzFmIiBmb250LXdlaWdodD0iYm9sZCI+V2hpY2ggb25lIGlzIGJyaWdodCwgYW5kIHdoaWNoIG9uZSBpcyBkYXJrPzwvdGV4dD4KPC9zdmc+Cg==" alt="Two piano keyboards, each with three keys down. The outer two keys are the same. Only the middle one is different" /></p>
+<ul>
+<li><strong>Level:</strong> 1, from about 13 years old</li>
+<li><strong>Music:</strong> major and minor chords and scales</li>
+<li><strong>Java:</strong> lists, random numbers, your own type with
+<code>record</code></li>
+<li><strong>You get:</strong> an empty file</li>
+</ul>
+<p>A film shows a house in the evening. With one kind of music, you
+think: how cozy. With another kind, you think: don&#39;t go in!</p>
+<p>Musicians have a simple trick for this. They call it
+<strong>major</strong> and <strong>minor</strong>.</p>
+<p>Guess first, and write it down. Somebody plays ten chords for you.
+How many times will you hear correctly if it is major or minor? And how
+many would you have right if you only guess?</p>
+<h2 id="step-1-one-key">Step 1: one key</h2>
+<p>Work in
+<code>exercises/src/main/java/jquanta/music/exercises/level1/BrightOrDark.java</code>.
+Put this in <code>main</code>, and run it:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>SimpleSound sound <span class="op">=</span> <span class="kw">new</span> <span class="fu">SimpleSound</span><span class="op">(</span><span class="bu">Instrument</span><span class="op">.</span><span class="fu">PIANO</span><span class="op">,</span> <span class="dv">60</span><span class="op">);</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>sound<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">2</span><span class="op">,</span> <span class="dv">60</span><span class="op">,</span> <span class="dv">64</span><span class="op">,</span> <span class="dv">67</span><span class="op">);</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sound<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">2</span><span class="op">,</span> <span class="dv">60</span><span class="op">,</span> <span class="dv">63</span><span class="op">,</span> <span class="dv">67</span><span class="op">);</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sound<span class="op">.</span><span class="fu">play</span><span class="op">();</span></span></code></pre></div>
+<p>It needs <code>import jquanta.common.sound.*;</code> at the top of
+your file, below <code>package</code>.</p>
+<p>Every number is a key on the piano. The first number in
+<code>add</code> is how many beats it lasts. Listen a few times. Which
+word fits the first chord, and which one the second? Write down one word
+for each.</p>
+<details>
+<summary>The answer</summary>
+
+<p>There is no wrong word. But many people choose <em>happy</em>,
+<em>bright</em> or <em>open</em> for the first one, and <em>sad</em>,
+<em>dark</em> or <em>serious</em> for the second one.</p>
+<p>The first chord is major. The second one is minor.</p>
+</details>
+
+<h2 id="step-2-do-you-really-hear-it">Step 2: do you really hear
+it?</h2>
+<p>You knew which chord was which. Now test yourself without
+knowing.</p>
+<p>Let your program play ten chords. Each one starts at a random key
+from 55 to 66, and is major or minor by chance. Write down what you
+hear. Only when the music stops, the program prints the answers.</p>
+<details>
+<summary>Hint</summary>
+
+<p>Keep only the first line of step 1, the one that makes
+<code>sound</code>. For <code>Random</code> and <code>List</code>, add
+<code>import java.util.*;</code>.</p>
+<p>The middle key is 4 above the lowest one for major, and 3 for minor.
+The highest key is always 7 above the lowest.</p>
+<p><code>random.nextBoolean()</code> is <code>true</code> in half of the
+cases. Keep the answers in a list, and print it after
+<code>play()</code>. This method waits until the music is over.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span> random <span class="op">=</span> <span class="kw">new</span> <span class="bu">Random</span><span class="op">();</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> answers <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">10</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> low <span class="op">=</span> <span class="dv">55</span> <span class="op">+</span> random<span class="op">.</span><span class="fu">nextInt</span><span class="op">(</span><span class="dv">12</span><span class="op">);</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">boolean</span> major <span class="op">=</span> random<span class="op">.</span><span class="fu">nextBoolean</span><span class="op">();</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    sound<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">2</span><span class="op">,</span> low<span class="op">,</span> major <span class="op">?</span> low <span class="op">+</span> <span class="dv">4</span> <span class="op">:</span> low <span class="op">+</span> <span class="dv">3</span><span class="op">,</span> low <span class="op">+</span> <span class="dv">7</span><span class="op">);</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    sound<span class="op">.</span><span class="fu">addRest</span><span class="op">(</span><span class="dv">2</span><span class="op">);</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    answers<span class="op">.</span><span class="fu">add</span><span class="op">(</span>major <span class="op">?</span> <span class="st">&quot;bright&quot;</span> <span class="op">:</span> <span class="st">&quot;dark&quot;</span><span class="op">);</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>sound<span class="op">.</span><span class="fu">play</span><span class="op">();</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>answers<span class="op">);</span></span></code></pre></div>
+<p><code>major ? low + 4 : low + 3</code> means: if it is major, take
+<code>low + 4</code>, and if not, <code>low + 3</code>.</p>
+<p>Was it hard? Try it again. Most people get better quickly.</p>
+</details>
+
+<h2 id="step-3-or-were-you-lucky">Step 3: or were you lucky?</h2>
+<p>Say you have 7 right. Do you hear the difference, or was it luck?
+Somebody who hears nothing can toss a coin, and also has a few
+right.</p>
+<p>Let your program do that. Write a method <code>rightByLuck</code>,
+that tosses ten coins and counts how often the answer is right. Then do
+it for 100,000 people. How many of them have 9 or 10 right?</p>
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">int</span> <span class="fu">rightByLuck</span><span class="op">(</span><span class="bu">Random</span> random<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> right <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">10</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>random<span class="op">.</span><span class="fu">nextBoolean</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>            right<span class="op">++;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> right<span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>About 1,070 of the 100,000. That&#39;s only <strong>1 in 93</strong>. So
+if you have 9 or 10 right, you almost certainly hear it.</p>
+<p>With 7 or more, you can&#39;t be so sure: about 1 in 6 people who guess
+have that too. Researchers do the same. They always ask first: could
+this be luck?</p>
+</details>
+
+<h2 id="step-4-move-the-middle">Step 4: move the middle</h2>
+<p>So everything depends on the middle key. It can be in more places.
+Keep 60 and 67, and let the middle one go from 61 to 66. Which ones do
+you like?</p>
+<details>
+<summary>The answer</summary>
+
+<table>
+<thead>
+<tr>
+<th>Middle key</th>
+<th>Keys above the lowest</th>
+<th>What many people hear</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>61</td>
+<td>1</td>
+<td>a clash</td>
+</tr>
+<tr>
+<td>62</td>
+<td>2</td>
+<td>open, it is waiting for something</td>
+</tr>
+<tr>
+<td>63</td>
+<td>3</td>
+<td><strong>minor</strong>, dark</td>
+</tr>
+<tr>
+<td>64</td>
+<td>4</td>
+<td><strong>major</strong>, bright</td>
+</tr>
+<tr>
+<td>65</td>
+<td>5</td>
+<td>open, it is waiting for something</td>
+</tr>
+<tr>
+<td>66</td>
+<td>6</td>
+<td>a clash</td>
+</tr>
+</tbody>
+</table>
+<p>Look at the steps. Major is 4 and then 3. Minor is 3 and then 4. They
+are each other&#39;s mirror image!</p>
+</details>
+
+<h2 id="step-5-a-whole-song">Step 5: a whole song</h2>
+<p>A song can be bright or dark too. For that, you change the scale.
+From each note to the next one, you take these steps:</p>
+<ul>
+<li><strong>Major:</strong> 2, 2, 1, 2, 2, 2, 1</li>
+<li><strong>Minor:</strong> 2, 1, 2, 2, 1, 2, 2</li>
+</ul>
+<p>You can write a melody with numbers: 1 is the first note of the
+scale, 2 is the second one, and so on. This is <em>Frère Jacques</em>,
+an old French song:</p>
+<table>
+<thead>
+<tr>
+<th>Play twice</th>
+<th>Beats</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 2 3 1</td>
+<td>1 for each</td>
+</tr>
+<tr>
+<td>3 4 5</td>
+<td>1, 1, and 2 for the last one</td>
+</tr>
+<tr>
+<td>5 6 5 4 3 1</td>
+<td>half a beat for the first four, 1 for the last two</td>
+</tr>
+</tbody>
+</table>
+<p>Make a type for a note of the melody:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Tone</span><span class="op">(</span><span class="dt">int</span> number<span class="op">,</span> <span class="dt">double</span> beats<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
+<p>Then write a method that makes a scale, and one that plays the melody
+in that scale. Play the song in major, and in minor.</p>
+<details>
+<summary>Hint</summary>
+
+<p>Put the steps of the scale in an array, and give it to your method:
+<code>static List&lt;Integer&gt; scale(int start, int[] steps)</code>.</p>
+<p>A list starts counting at 0. So note 1 of the scale is at place
+0.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> <span class="fu">scale</span><span class="op">(</span><span class="dt">int</span> start<span class="op">,</span> <span class="dt">int</span><span class="op">[]</span> steps<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> scale <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> note <span class="op">=</span> start<span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    scale<span class="op">.</span><span class="fu">add</span><span class="op">(</span>note<span class="op">);</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> step <span class="op">:</span> steps<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        note <span class="op">=</span> note <span class="op">+</span> step<span class="op">;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        scale<span class="op">.</span><span class="fu">add</span><span class="op">(</span>note<span class="op">);</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> scale<span class="op">;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> SimpleSound <span class="fu">song</span><span class="op">(</span><span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> scale<span class="op">,</span> <span class="dt">double</span> speed<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    SimpleSound sound <span class="op">=</span> <span class="kw">new</span> <span class="fu">SimpleSound</span><span class="op">(</span><span class="bu">Instrument</span><span class="op">.</span><span class="fu">PIANO</span><span class="op">,</span> speed<span class="op">);</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span>Tone tone <span class="op">:</span> SONG<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        sound<span class="op">.</span><span class="fu">add</span><span class="op">(</span>tone<span class="op">.</span><span class="fu">beats</span><span class="op">(),</span> scale<span class="op">.</span><span class="fu">get</span><span class="op">(</span>tone<span class="op">.</span><span class="fu">number</span><span class="op">()</span> <span class="op">-</span> <span class="dv">1</span><span class="op">));</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sound<span class="op">;</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><code>SONG</code> is the list with all 26 notes:
+<code>new Tone(1, 1), new Tone(2, 1), new Tone(3, 1)</code>, and so
+on.</p>
+</details>
+
+<p>The melody is the same, and so is the rhythm. But it feels like
+another song! How many of the 26 notes are different? Let your program
+count them.</p>
+<details>
+<summary>The answer</summary>
+
+<p>Only <strong>8</strong> of the 26. Note 3 and note 6 of the scale are
+one key lower. Note 7 is lower too, but it&#39;s not in this song.</p>
+<p>The composer Gustav Mahler used this song in minor in his first
+symphony. There it sounds like a slow, sad march.</p>
+</details>
+
+<h2 id="step-6-is-it-only-the-notes">Step 6: is it only the notes?</h2>
+<p>Play the song in four ways: major and fast, major and slow, minor and
+fast, minor and slow. Use a speed of 160 for fast, and 70 for slow.</p>
+<p>Don&#39;t tell anybody what you are testing. Let two other people listen,
+and ask after each one: happy or sad? What matters more, the scale or
+the speed?</p>
+<details>
+<summary>The answer</summary>
+
+<p>Both matter. Most people find <em>major and fast</em> happy, and
+<em>minor and slow</em> sad. The other two are harder, because the scale
+says one thing and the speed says the other.</p>
+</details>
+
+<p>So why does one sound bright, and the other one dark?</p>
+<details>
+<summary>The answer</summary>
+
+<ul>
+<li><strong>What is different:</strong> the middle key of the chord, and
+by only one step.</li>
+<li><strong>Why it feels different:</strong> we partly learn that. You
+have heard minor with sad words and in dark scenes since you were a
+baby, and major with parties. It&#39;s not sure if there is also another
+reason.</li>
+<li><strong>It never works alone:</strong> the speed, how loud it is,
+and the instrument matter too.</li>
+</ul>
+</details>
+
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<p>What you count is certain: one key in the chord, and 8 notes in the
+song. What people feel is something you can only ask.</p>
+<ul>
+<li><strong>Children learn it.</strong> In Canada, researchers let
+children listen to music. Children of 5 only used the speed to say if it
+was happy or sad. Children from 6 to 8 also used major and minor.</li>
+<li><strong>Does everybody hear it?</strong> Researchers asked 170
+people in Papua New Guinea. In almost every village, major sounded
+happier. But not in the village where people knew the least Western
+music. They write that they can&#39;t be sure if it is the same for all
+people.</li>
+<li><strong>There are happy songs in minor.</strong> A lot of dance
+music is in minor.</li>
+</ul>
+<h2 id="extra-challenges">Extra challenges</h2>
+<ul>
+<li><strong>The end of the song.</strong> The last line of Frère Jacques
+is 1, 5, 1, but this 5 is an octave lower: 12 keys down. Play it
+twice.</li>
+<li><strong>A bright end.</strong> Play four minor chords, but make the
+last one major. What happens?</li>
+<li><strong>Your own scale.</strong> Make another row of seven steps
+that are 12 keys together, such as 1, 2, 2, 2, 1, 2, 2. Play the song in
+it. Which word fits?</li>
+</ul>
+<details>
+<summary>The answers</summary>
+
+<ul>
+<li><strong>The end of the song:</strong> take the note of the scale and
+subtract 12: <code>scale.get(4) - 12</code>.</li>
+<li><strong>A bright end:</strong> it&#39;s as if somebody opens the
+curtains. In old church music, this happens so often that it has a name:
+a Picardy third.</li>
+<li><strong>Your own scale:</strong> 1, 2, 2, 2, 1, 2, 2 is called
+Phrygian. You can hear it in flamenco. The first step is so small that
+it sounds even darker than minor.</li>
+</ul>
+</details>
+
+<h2 id="where-this-comes-from">Where this comes from</h2>
+<ul>
+<li><strong>The children:</strong> Simone Dalla Bella and others, <a href="https://doi.org/10.1016/s0010-0277(00)00136-0">A developmental
+study of the affective value of tempo and mode in music</a>, 2001.</li>
+<li><strong>Papua New Guinea:</strong> Eline Smit and others, <a href="https://doi.org/10.1371/journal.pone.0269597">Emotional responses
+in Papua New Guinea show negligible evidence for a universal effect of
+major versus minor music</a>, 2022.</li>
+<li><strong>The song:</strong> Wikipedia tells you about <a href="https://en.wikipedia.org/wiki/Fr%C3%A8re_Jacques">Frère
+Jacques</a>, and how Mahler used it.</li>
+</ul>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<p><strong>Next:</strong> <a href="../../level-2/1_going_home/going_home.html">The chord that wants
+to go home</a></p>
+<nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>
+</body>
+</html>

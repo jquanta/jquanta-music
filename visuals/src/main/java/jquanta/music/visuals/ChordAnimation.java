@@ -1,0 +1,145 @@
+package jquanta.music.visuals;
+
+import java.awt.Graphics2D;
+import java.awt.geom.Rectangle2D;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.ToDoubleFunction;
+import javax.swing.JPanel;
+import jquanta.common.sound.Instrument;
+import jquanta.music.Chord;
+import jquanta.music.Note;
+import jquanta.music.Progression;
+import jquanta.music.Scale;
+
+/// Plays chords, and shows two pictures that move with them, in three steps: create it, add chords, show it.
+///
+/// ```
+/// ChordAnimation music = new ChordAnimation("Four chords", Scale.major(PitchClass.C), 100);
+/// music.add(4, Progression.of(Scale.major(PitchClass.C), "I V vi IV"));
+/// music.show();
+/// ```
+///
+/// On the left is the circle of fifths. The chords of your key are blue, and always next to each other. Click a chord to hear
+/// it. On the right are the notes, with one color for every voice, so you see how each voice moves to the next chord.
+///
+/// If you add only a chord, the lowest voice plays its root, and the other three move as little as possible. Do you want to
+/// choose the notes yourself? Then add them too.
+public final class ChordAnimation {
+
+    private static final double MARGIN = 24;
+    /// The curve of the tension gets this part of the height.
+    private static final double CURVE_PART = 0.26;
+
+    private final ChordWheel wheel;
+    private final Player player;
+    private ToDoubleFunction<Chord> tension;
+
+    /// Makes an animation without chords.
+    ///
+    /// @param title          the text above the window
+    /// @param key            the scale whose chords get a color
+    /// @param beatsPerMinute how fast it goes. Most pop songs have between 90 and 130 beats per minute
+    /// @throws IllegalArgumentException if the number of beats is not between 10 and 500
+    public ChordAnimation(String title, Scale key, double beatsPerMinute) {
+        this.wheel = new ChordWheel(key);
+        this.player = new Player(title, beatsPerMinute, new WheelAndNotes());
+    }
+
+    /// Adds a chord after everything that is there already.
+    ///
+    /// @param beats how long it sounds
+    /// @param chord the chord. It may come from another key
+    /// @throws IllegalArgumentException if the number of beats is not more than 0
+    public void add(double beats, Chord chord) {
+        player.add(beats, chord);
+    }
+
+    /// Adds a chord with the notes that you choose, one for each voice.
+    ///
+    /// @param beats how long it sounds
+    /// @param chord the chord
+    /// @param notes the notes that play it, from low to high
+    /// @throws IllegalArgumentException if a note is not in the chord, or the number of beats is not more than 0
+    public void add(double beats, Chord chord, List<Note> notes) {
+        player.add(beats, chord, notes);
+    }
+
+    /// Adds all chords of a progression.
+    ///
+    /// @param beats       how long every chord sounds
+    /// @param progression the chords
+    public void add(double beats, Progression progression) {
+        progression.chords().forEach(chord -> add(beats, chord));
+    }
+
+    /// Chooses the instrument. Without this, it is a piano. In the window, you can still choose another one.
+    public void setInstrument(Instrument instrument) {
+        player.setInstrument(instrument);
+    }
+
+    /// Draws a curve below the notes, that shows how tense the music is. You decide what tension means: give a method that
+    /// has a number for every chord.
+    ///
+    /// ```
+    /// music.setTension(chord -> chord.notes().size());
+    /// ```
+    ///
+    /// @param tension 0 for a chord at rest, and more for a chord that wants to go on
+    public void setTension(ToDoubleFunction<Chord> tension) {
+        this.tension = tension;
+    }
+
+    /// Opens the window and plays the music. If another window plays, it waits until that music is over.
+    public void show() {
+        player.show();
+    }
+
+    List<Step> steps() {
+        return player.steps();
+    }
+
+    JPanel panel() {
+        return player.panel();
+    }
+
+    /// Draws everything as it is at this beat.
+    void draw(Graphics2D g, int width, int height, double beat) {
+        player.draw(g, width, height, beat);
+    }
+
+    /// The wheel on the left, and the notes on the right.
+    private final class WheelAndNotes implements Picture {
+
+        @Override
+        public void draw(Graphics2D g, int width, int height, Moment moment) {
+            wheel.draw(g, x(width), y(height), radius(width, height), moment);
+            double left = width * 0.5;
+            double high = height - 2 * MARGIN;
+            double curve = tension == null ? 0 : high * CURVE_PART;
+            double gap = tension == null ? 0 : MARGIN / 2;
+            Rectangle2D notes = new Rectangle2D.Double(left, MARGIN, width - left - 20, high - curve - gap);
+            PianoRoll.draw(g, notes, moment);
+            if (tension != null) {
+                TensionCurve.draw(g, new Rectangle2D.Double(left, notes.getMaxY() + gap, notes.getWidth(), curve), moment, tension);
+            }
+        }
+
+        @Override
+        public Optional<Chord> chordAt(int x, int y, int width, int height, List<Step> steps) {
+            return wheel.chordAt(x, y, x(width), y(height), radius(width, height));
+        }
+
+        private static double x(int width) {
+            return width * 0.245;
+        }
+
+        private static double y(int height) {
+            return height / 2.0;
+        }
+
+        private static double radius(int width, int height) {
+            return Math.min(width * 0.23, height * 0.47);
+        }
+    }
+}
