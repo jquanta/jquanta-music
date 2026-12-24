@@ -6,11 +6,17 @@ Every version of JQuanta Music, newest first. The version on top, with "Not rele
 
 Not released yet.
 
-The first version: scales, chords, and the wheel that shows them while they play.
+The first version: seven exercises about harmony, and three pictures that move with the music.
 
 ### The exercises
 
 - [Four chords](exercises/docs/level-1/1_four_chords/four_chords.md): why do the four chords of many pop songs sound so good together?
+- [Bright or dark?](exercises/docs/level-1/2_bright_or_dark/bright_or_dark.md): only one key is different. Why does one chord sound bright, and the other one dark?
+- [The chord that wants to go home](exercises/docs/level-2/1_going_home/going_home.md): how can a chord make you wait for the end?
+- [A walk over Euler's map](exercises/docs/level-2/2_eulers_map/eulers_map.md): how do you go to another key, without a bump?
+- [Why 12 keys?](exercises/docs/level-2/3_twelve_keys/twelve_keys.md): why do the notes start again after 12 keys, and not after 10 or 20?
+- [Four voices, like Bach](exercises/docs/level-3/1_four_voices/four_voices.md): can Java write music for four singers, as smoothly as possible?
+- [Why do some chords clash?](exercises/docs/level-3/2_why_clash/why_clash.md): can you calculate which notes melt together, and which ones fight?
 
 ### The library
 

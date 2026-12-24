@@ -306,3 +306,5 @@ Your program *proves* that the four chords fit in one scale. It doesn't prove th
 - **The Tsimane':** Josh McDermott and others, [Indifference to dissonance in native Amazonians](https://pubmed.ncbi.nlm.nih.gov/27409816/), 2016.
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+**Next:** [Bright or dark?](../2_bright_or_dark/bright_or_dark.md)
