@@ -65,20 +65,15 @@ final class ChordWheel {
     }
 
     /// Draws the wheel, the way through the chords, and the chord of this moment.
-    ///
-    /// @param steps the music
-    /// @param beat  the beat of now
-    /// @param extra a chord that somebody clicked, which goes before the music. It can be null
-    void draw(Graphics2D g, double centerX, double centerY, double radius, List<Step> steps, double beat, Chord extra) {
-        Chord now = extra != null ? extra
-                : steps.stream().filter(step -> step.soundsAt(beat)).map(Step::chord).findFirst().orElse(null);
+    void draw(Graphics2D g, double centerX, double centerY, double radius, Moment moment) {
+        Chord now = moment.chord().orElse(null);
         for (Ring ring : Ring.values()) {
             for (int sector = 0; sector < CIRCLE.size(); sector++) {
                 drawPlace(g, new Place(ring, sector), centerX, centerY, radius, now);
             }
         }
-        if (extra == null) {
-            drawWay(g, centerX, centerY, radius, steps, beat);
+        if (moment.clicked() == null) {
+            drawWay(g, centerX, centerY, radius, moment.steps(), moment.beat());
         }
         // The names come on top of the way, so that you can always read them
         for (Ring ring : Ring.values()) {
@@ -144,8 +139,6 @@ final class ChordWheel {
             }
             Point2D end = dot(to.get(), x, y, radius);
             QuadCurve2D curve = curve(start, end, x, y);
-            double leaving = Math.min(1, step.beats() / 2);
-            double part = Math.clamp((beat - (step.end() - leaving)) / leaving, 0, 1);
             boolean isNow = step.soundsAt(beat);
             boolean isDone = beat >= step.end();
             g.setColor(new Color(Colors.PATH.getRed(), Colors.PATH.getGreen(), Colors.PATH.getBlue(),
@@ -153,7 +146,7 @@ final class ChordWheel {
             g.setStroke(Colors.line(radius * (isNow ? 0.016 : 0.010)));
             g.draw(curve);
             if (isNow) {
-                ball = pointOf(curve, part * part * (3 - 2 * part));
+                ball = pointOf(curve, step.partOfTheWay(beat));
             }
         }
         if (ball != null) {

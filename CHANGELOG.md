@@ -15,7 +15,8 @@ The first version: scales, chords, and the wheel that shows them while they play
 ### The library
 
 - Notes, scales, chords and rows of chords, that know their names and their sounds. `VoiceLeading` finds the smallest steps from one chord to the next.
-- `ChordAnimation` plays chords, and shows them on the circle of fifths and as lines, one for every voice.
+- `ChordAnimation` plays chords, and shows them on the circle of fifths and as lines, one for every voice. `setTension` adds a curve below them, with your own idea of tension.
+- `TonnetzAnimation` plays chords, and shows how they walk over Euler's map of notes. Click a triangle to hear its chord.
 
 ### Uses
 

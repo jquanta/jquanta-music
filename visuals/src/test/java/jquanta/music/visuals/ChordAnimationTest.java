@@ -131,11 +131,32 @@ public class ChordAnimationTest {
     /** What is in the window can be made and drawn without a screen. */
     @Test
     public void testThePictureInTheWindow() {
-        JPanel picture = fourChords().picture();
+        JPanel picture = fourChords().panel();
         assertEquals("Four chords", picture.getAccessibleContext().getAccessibleName());
         picture.setSize(picture.getPreferredSize());
         BufferedImage image = new BufferedImage(1120, 560, BufferedImage.TYPE_INT_RGB);
         picture.paint(image.createGraphics());
         assertEquals(Colors.BACKGROUND.getRGB(), image.getRGB(2, 2));
+    }
+
+    /** The curve keeps the number of a chord, and slides to the next one just before it starts. */
+    @Test
+    public void testTheTensionSlidesToTheNextChord() {
+        List<Step> steps = fourChords().steps();
+        double[] values = {0, 1, 2, 5};
+        assertEquals(0, TensionCurve.valueAt(steps, values, 2));
+        assertEquals(0.5, TensionCurve.valueAt(steps, values, 3.5), 1e-9);
+        assertEquals(1, TensionCurve.valueAt(steps, values, 4));
+        assertEquals(5, TensionCurve.valueAt(steps, values, 100));
+    }
+
+    @Test
+    public void testTheTensionIsInThePicture() {
+        ChordAnimation music = fourChords();
+        BufferedImage without = picture(music, 2);
+        music.setTension(chord -> chord.notes().size());
+        BufferedImage with = picture(music, 2);
+        assertEquals(new java.awt.Color(0xf6d9cd).getRGB(), with.getRGB(1000, 480));
+        assertFalse(without.getRGB(1000, 480) == with.getRGB(1000, 480));
     }
 }
