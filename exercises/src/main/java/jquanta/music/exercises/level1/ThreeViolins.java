@@ -1,11 +1,16 @@
 package jquanta.music.exercises.level1;
 
+import java.util.Arrays;
+import java.util.Random;
+
 import jquanta.common.charts.SimpleChart;
 import jquanta.common.sound.Instrument;
 import jquanta.common.sound.SimpleSound;
 
-/** The assignment is in exercises/docs/level-1/3_three_violins/three_violins.md. */
+/** Solution of the exercise in exercises/docs/level-1/3_three_violins/three_violins.md. */
 public class ThreeViolins {
+
+    static final int BEATS_PER_MINUTE = 60;
 
     /** The low notes. They last one beat each, and then they start again. */
     static final int[] BASS = {50, 45, 47, 42, 43, 38, 43, 45};
@@ -25,23 +30,117 @@ public class ThreeViolins {
     };
 
     public static void main(String[] args) {
-        // Your program starts here
+        // Three violins, each one 8 beats after the one before it
+        canon(8).play();
+
+        for (int part = 0; part < MELODY.length; part++) {
+            System.out.println("Part " + (part + 1) + ": " + howManyFit(MELODY[part], 0) + " of "
+                    + MELODY[part].length + " notes fit");
+        }
+
+        // The same, but each violin is only 1 beat after the one before it
+        canon(1).play();
+
+        SimpleChart chart = new SimpleChart("When may the violin start?");
+        chart.setXAxis("Beats after the bass");
+        chart.setYAxis("Notes that fit, of 48");
+        for (int late = 0; late <= 16; late++) {
+            System.out.println(late + " beats late: " + howManyFit(late) + " notes fit");
+            chart.addPoint("Notes that fit", late, howManyFit(late));
+        }
+        chart.show();
+
+        // Your own part, together with the first part of Pachelbel
+        int[] own = ownPart(new Random());
+        System.out.println("Our own part: " + Arrays.toString(own));
+        SimpleSound duet = new SimpleSound(Instrument.STRINGS, BEATS_PER_MINUTE);
+        addBass(duet, 2);
+        addPart(duet, 0, own);
+        addPart(duet, 8, own);
+        addPart(duet, 8, MELODY[0]);
+        duet.play();
+    }
+
+    /** The bass, and three violins. Each voice starts this many beats after the one before it. */
+    static SimpleSound canon(int late) {
+        SimpleSound sound = new SimpleSound(Instrument.STRINGS, BEATS_PER_MINUTE);
+        double end = 3 * late + 8 * MELODY.length;
+        addBass(sound, (int) Math.ceil(end / 8));
+        for (int violin = 1; violin <= 3; violin++) {
+            addViolin(sound, violin * late);
+        }
+        return sound;
+    }
+
+    /** Adds the eight low notes, this many times. */
+    static void addBass(SimpleSound sound, int times) {
+        for (int i = 0; i < times * BASS.length; i++) {
+            sound.addAt(i, 1, BASS[i % BASS.length]);
+        }
     }
 
     /** Adds one violin, that starts at this beat and plays the whole melody. */
     static void addViolin(SimpleSound sound, double start) {
-        // TODO step 2
+        for (int part = 0; part < MELODY.length; part++) {
+            addPart(sound, start + 8 * part, MELODY[part]);
+        }
+    }
+
+    /** Adds one part of the melody. It always lasts 8 beats, so 16 notes are twice as fast as 8 notes. */
+    static void addPart(SimpleSound sound, double start, int[] part) {
+        double beats = 8.0 / part.length;
+        for (int i = 0; i < part.length; i++) {
+            sound.addAt(start + i * beats, beats, part[i]);
+        }
     }
 
     /** Is this key one of the notes of the chord? It doesn't matter in which octave. */
     static boolean fits(int key, int[] chord) {
-        // TODO step 4
+        for (int note : chord) {
+            if (note % 12 == key % 12) {
+                return true;
+            }
+        }
         return false;
+    }
+
+    /** How many notes of one part fit, if it starts this many beats after the bass? */
+    static int howManyFit(int[] part, int late) {
+        double beats = 8.0 / part.length;
+        int count = 0;
+        for (int i = 0; i < part.length; i++) {
+            int beat = (int) (late + i * beats);
+            if (fits(part[i], CHORDS[beat % 8])) {
+                count++;
+            }
+        }
+        return count;
     }
 
     /** How many notes of the melody fit, if the violin starts this many beats after the bass? */
     static int howManyFit(int late) {
-        // TODO step 5
-        return 0;
+        int count = 0;
+        for (int[] part : MELODY) {
+            count += howManyFit(part, late);
+        }
+        return count;
+    }
+
+    /** A part of 8 notes, with one note of every chord, by chance. So every note fits. */
+    static int[] ownPart(Random random) {
+        int[] part = new int[8];
+        for (int beat = 0; beat < 8; beat++) {
+            part[beat] = CHORDS[beat][random.nextInt(3)];
+        }
+        return part;
+    }
+
+    /** Extra challenge: how many keys is one part above the other one, for each note? */
+    static int[] between(int[] high, int[] low) {
+        int[] keys = new int[high.length];
+        for (int i = 0; i < high.length; i++) {
+            keys[i] = high[i] - low[i];
+        }
+        return keys;
     }
 }
