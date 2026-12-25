@@ -7,6 +7,10 @@ import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.Test;
 
+import jquanta.music.Note;
+import jquanta.music.pieces.Piece;
+import jquanta.music.pieces.Pieces;
+
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -95,5 +99,32 @@ public class OnePatternTest {
         // C, E flat and G, with a G in the bass
         assertEquals(43, OnePattern.EXTRA_BAR[0]);
         assertEquals(List.of(0, 3, 7), Arrays.stream(OnePattern.EXTRA_BAR).map(note -> note % 12).distinct().sorted().boxed().toList());
+    }
+
+    /** The library has the same piece, as a text file. Every note starts at the same moment. */
+    @Test
+    public void testTheFileInTheLibraryHasTheSameNotes() {
+        Piece piece = Pieces.get("classical/bach/prelude_in_c");
+        List<List<Integer>> starting = new ArrayList<>();
+        for (int sixteenth = 0; sixteenth < 34 * 16 + 1; sixteenth++) {
+            double beat = sixteenth / 4.0;
+            starting.add(piece.voices().stream().flatMap(voice -> voice.notes().stream()).filter(n -> n.start() == beat)
+                    .flatMap(n -> n.notes().stream()).map(Note::midi).sorted().toList());
+        }
+        List<List<Integer>> expected = new ArrayList<>();
+        for (int[] five : OnePattern.BARS) {
+            for (int i = 0; i < 16; i++) {
+                expected.add(List.of(OnePattern.pattern(five)[i % 8]));
+            }
+        }
+        for (int note : OnePattern.BAR_33) {
+            expected.add(List.of(note));
+        }
+        for (int note : OnePattern.BAR_34) {
+            expected.add(List.of(note));
+        }
+        expected.add(Arrays.stream(OnePattern.LAST_CHORD).boxed().toList());
+        assertEquals(expected, starting);
+        assertEquals(OnePattern.wholePiece().beats(), piece.beats());
     }
 }
