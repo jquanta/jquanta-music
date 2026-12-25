@@ -108,6 +108,12 @@ The lists have 8 + 48 = **56** numbers. You hear 56 notes of the bass, and 3 × 
 
 </details>
 
+This is how the first 32 beats look on paper. Every part of the melody has its own color:
+
+![Sheet music for three violins and a bass. The first violin begins in bar 3, the second one in bar 5 with the same orange notes, and the third one in bar 7. The bass plays the same eight notes four times](three_violins_score.png)
+
+A **bar** is the piece between two lines from top to bottom, here 4 beats. In bar 7, all three violins play, and each one has another color.
+
 Do you want to hear it on real violins? These links go to YouTube:
 
 - [Played on old instruments](https://www.youtube.com/watch?v=JvNQLJ1_HQ0), by the group Voices of Music

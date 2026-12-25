@@ -30,12 +30,15 @@ d/e/d/c/ BG | d/e/d/c/ BG | GDG2 | GDG2 |]
 3. **Add its name to `list.txt`**, in the same folder as the genres: `classical/bach/prelude_in_c`.
 4. **Run the tests.** They read every file. If a bar has too many beats or too few, they tell you which one.
 
-The tests can't hear a wrong note. So compare your notes with a second score, and listen:
+The tests can't hear a wrong note. So compare your notes with a second score, look and listen:
 
 ```java
 Piece piece = Pieces.get("classical/bach/prelude_in_c");
+PieceSheet.of(piece).show();
 PieceSound.of(piece, Instrument.PIANO).play();
 ```
+
+`PieceSheet` writes your notes as sheet music, so you can put it next to the old score. Every voice has its own staff. Do two voices belong on one staff, such as two voices for the left hand? Then give them the same name up to a comma: `name="Left hand, high notes"` and `name="Left hand, low notes"`. More than two on one staff don't fit.
 
 `Pieces.byComposer()` and `Pieces.byGenre()` give you all pieces in groups.
 

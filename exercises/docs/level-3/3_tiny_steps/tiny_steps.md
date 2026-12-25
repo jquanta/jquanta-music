@@ -41,7 +41,13 @@ A melody that stays in one place for so long would be boring on its own. Somethi
 
 ## Step 2: the left hand
 
-The left hand plays the same chord again and again, and then changes it a little. Make a list of all chords in bars 1 to 12. Leave out a chord if it's the same as the one before.
+The left hand plays the same chord again and again, and then changes it a little. This is how the first five bars look for a pianist:
+
+![Sheet music of a short bar and the first five bars. The melody at the top has two notes in every bar. Below it, the left hand repeats chords of three notes, and most of the time only one note of the chord changes](tiny_steps_score.png)
+
+For the whole piece, use `PieceSheet.of(PRELUDE).show()`.
+
+Make a list of all chords in bars 1 to 12. Leave out a chord if it's the same as the one before.
 
 Every chord has three voices: low, middle and high. How many keys does each voice move, from one chord to the next? Up or down?
 

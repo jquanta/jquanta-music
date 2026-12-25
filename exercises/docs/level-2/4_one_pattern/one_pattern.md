@@ -118,6 +118,14 @@ The first note sounds for 2 beats, and the second one for 1.75. It sounds much w
 
 </details>
 
+Do you want to follow the notes on paper? The library has the whole piece as well. This shows it as sheet music, and the notes that you hear turn red:
+
+```java
+PieceSheet.of(Pieces.get("classical/bach/prelude_in_c")).show();
+```
+
+It needs `import jquanta.music.pieces.Pieces;` and `import jquanta.music.visuals.PieceSheet;` at the top.
+
 ## Step 3: take the pattern away
 
 What is left without the pattern? Play the five notes of every bar together, for one beat: `sound.add(1, five)`. That's 32 chords, in half a minute.

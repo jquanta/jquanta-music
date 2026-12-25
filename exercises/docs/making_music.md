@@ -122,13 +122,16 @@ Now the chords are triangles, and you see which ones are neighbors. [A walk over
 
 ## A whole piece
 
-The library has whole pieces too, with all their voices. Put these lines in a `main`, and import `Piece` and `Pieces` from `jquanta.music.pieces`, and `PieceSound` from `jquanta.music.visuals`:
+The library has whole pieces too, with all their voices. Put these lines in a `main`, and import `Piece` and `Pieces` from `jquanta.music.pieces`, and `PieceSound` and `PieceSheet` from `jquanta.music.visuals`:
 
 ```java
 Piece piece = Pieces.get("classical/bach/prelude_in_c");
 System.out.println(piece.title() + ", " + piece.bars() + " bars");
 PieceSound.of(piece, Instrument.PIANO).play();
+PieceSheet.of(piece, 4).show();
 ```
+
+`PieceSheet` writes it as sheet music. Here you see only the first 4 bars. Without the 4, you see the whole piece.
 
 `Pieces.names()` gives you the list. Every piece is a small text file, so you can also [add a piece](../../docs/add_a_piece.md) yourself.
 

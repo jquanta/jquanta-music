@@ -198,9 +198,17 @@ folder as the genres: <code>classical/bach/prelude_in_c</code>.</li>
 too many beats or too few, they tell you which one.</li>
 </ol>
 <p>The tests can&#39;t hear a wrong note. So compare your notes with a
-second score, and listen:</p>
+second score, look and listen:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Piece piece <span class="op">=</span> Pieces<span class="op">.</span><span class="fu">get</span><span class="op">(</span><span class="st">&quot;classical/bach/prelude_in_c&quot;</span><span class="op">);</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>PieceSound<span class="op">.</span><span class="fu">of</span><span class="op">(</span>piece<span class="op">,</span> <span class="bu">Instrument</span><span class="op">.</span><span class="fu">PIANO</span><span class="op">).</span><span class="fu">play</span><span class="op">();</span></span></code></pre></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>PieceSheet<span class="op">.</span><span class="fu">of</span><span class="op">(</span>piece<span class="op">).</span><span class="fu">show</span><span class="op">();</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>PieceSound<span class="op">.</span><span class="fu">of</span><span class="op">(</span>piece<span class="op">,</span> <span class="bu">Instrument</span><span class="op">.</span><span class="fu">PIANO</span><span class="op">).</span><span class="fu">play</span><span class="op">();</span></span></code></pre></div>
+<p><code>PieceSheet</code> writes your notes as sheet music, so you can
+put it next to the old score. Every voice has its own staff. Do two
+voices belong on one staff, such as two voices for the left hand? Then
+give them the same name up to a comma:
+<code>name=&quot;Left hand, high notes&quot;</code> and
+<code>name=&quot;Left hand, low notes&quot;</code>. More than two on one staff
+don&#39;t fit.</p>
 <p><code>Pieces.byComposer()</code> and <code>Pieces.byGenre()</code>
 give you all pieces in groups.</p>
 <h2 id="the-lines-at-the-top">The lines at the top</h2>
