@@ -10,7 +10,7 @@
 
 **Nobody has to play an instrument or read music.** A note is the number of a piano key, and Java plays it. The names come later, when students need them. And you don't have to be a musician yourself. In a class with musicians, let them explain what they hear.
 
-**The exercises are about harmony:** which notes sound good together, and why one chord leads to the next. How sound itself works, with waves and vibrating strings, belongs to physics. Only the last exercise needs a little of that, and it explains it.
+**Most exercises are about harmony:** which notes sound good together, and why one chord leads to the next. A few are about rhythm and melody. How sound itself works, with waves and vibrating strings, belongs to physics. Only *Two hands that disagree*, *Why 12 keys?* and *Why do some chords clash?* need a little of that, and they explain it.
 
 **You need sound.** Give every student headphones, or one pair for two. Without them, a class with thirty different songs is hard to work in. The computer needs no other software: the sounds are in Java already.
 
