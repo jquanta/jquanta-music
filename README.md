@@ -18,6 +18,7 @@
 | [Four voices, like Bach](exercises/docs/level-3/1_four_voices/four_voices.md) | 3 | Can Java write music for four singers, as smoothly as possible? |
 | [Why do some chords clash?](exercises/docs/level-3/2_why_clash/why_clash.md) | 3 | Can you calculate which notes melt together, and which ones fight? |
 | [Sad in tiny steps](exercises/docs/level-3/3_tiny_steps/tiny_steps.md) | 3 | The melody of this piece by Chopin hardly moves. So why does it sound so sad? |
+| [The song machine](exercises/docs/level-3/4_song_machine/song_machine.md) | 3 | Can a computer invent a folk song? |
 
 - **Start:** open `exercises/src/main/java/jquanta/music/exercises/level1/FourChords.java`. You need Java 25 or newer, and your sound on.
 - **Your own music:** [Making your own music](exercises/docs/making_music.md) has small, complete examples.

@@ -270,3 +270,5 @@ The first reason was tested with many listeners. The other two are ideas. Your e
 - **Papua New Guinea:** Eline Smit and others, [Emotional responses in Papua New Guinea](https://doi.org/10.1371/journal.pone.0269597), 2022.
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+**Next:** [The song machine](../4_song_machine/song_machine.md)

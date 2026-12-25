@@ -11,16 +11,16 @@ This is a whole file:
 X:1
 T:Frère Jacques
 C:Traditional
-%%year 1811
+%%year 1923
 %%genre folk
-S:Typed from memory, only as an example
+S:The Golden Book of Favorite Songs, 1923, page 121
 Z:Your name
 M:4/4
 L:1/4
 Q:1/4=120
-K:C
-CDEC | CDEC | EFG2 | EFG2 |
-G/A/G/F/ EC | G/A/G/F/ EC | CG,C2 | CG,C2 |]
+K:G
+GABG | GABG | Bcd2 | Bcd2 |
+d/e/d/c/ BG | d/e/d/c/ BG | GDG2 | GDG2 |]
 ```
 
 ## Four steps
@@ -45,7 +45,7 @@ PieceSound.of(piece, Instrument.PIANO).play();
 |---|---|---|
 | `T:` | The title | `T:Prelude in C` |
 | `C:` | The composer, or `Traditional` | `C:Johann Sebastian Bach` |
-| `%%year` | The year when it was finished or first printed | `%%year 1722` |
+| `%%year` | The year when it was finished or first printed. For a folk song, nobody knows that: take the year of the book with your notes | `%%year 1722` |
 | `%%genre` | The kind of music, the same as the folder | `%%genre classical` |
 | `S:` | Where the notes come from | `S:The first edition` |
 | `Z:` | Who typed them | `Z:Your name` |

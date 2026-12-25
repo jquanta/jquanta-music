@@ -1,6 +1,6 @@
 # For teachers: choose a music exercise
 
-**Fourteen exercises in which students discover how music works, by programming it and by listening. This page helps you choose one, prepare it and discuss it.**
+**Fifteen exercises in which students discover how music works, by programming it and by listening. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers](https://jquanta.dev/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
 
@@ -48,6 +48,7 @@ Short on time? After the step in the last column, students have the answer to th
 | [1. Four voices, like Bach](../exercises/docs/level-3/1_four_voices/four_voices.md) | Four-part harmony, and its rules | `record`, searching, dynamic programming | Step 4 |
 | [2. Why do some chords clash?](../exercises/docs/level-3/2_why_clash/why_clash.md) | Consonance and dissonance, overtones | `record`, going through pairs, charts | Step 3 |
 | [3. Sad in tiny steps](../exercises/docs/level-3/3_tiny_steps/tiny_steps.md) | Chords that slide in half steps, music and feelings | A method as a parameter, an experiment, recursion with a memory | Step 3 |
+| [4. The song machine](../exercises/docs/level-3/4_song_machine/song_machine.md) | Melodies, upbeats, songs with a plan | Maps with lists as keys, records, chance, learning from examples | Step 3 |
 
 **They are new to Java:** begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Four chords: it starts with an empty file, but the page helps with every step. [Making your own music](../exercises/docs/making_music.md) has small programs that are complete.
 
@@ -74,6 +75,7 @@ Two hands that disagree, Why 12 keys? and Why do some chords clash? also fit in 
 | How far can you get with four notes? | Clap the motif. Then let four groups throw it to each other, in the order of the text picture in step 5 | Nothing |
 | Can dice write a waltz? | Throw real dice, sixteen times, and look up the bars in the table. Then play your waltz with the program | Two dice |
 | Sad in tiny steps | Do the experiment of step 3 with the whole class. Everybody writes down a number for each version, before anybody talks | Paper, and the program of one student |
+| The song machine | Everybody writes one note on a piece of paper, and only sees the note before it. Then sing the result. Do it again, and now everybody sees the last three notes | Paper, and a piano or a xylophone |
 | Four voices, like Bach | Sing the four voices of the best row, with one group for each color | The program, and four groups that dare |
 | Why do some chords clash? | Sing one long note together. Then let half of the class slide up very slowly | Nothing |
 
@@ -88,6 +90,7 @@ Two hands that disagree, Why 12 keys? and Why do some chords clash? also fit in 
 - **The chord that wants to go home, step 6:** for the model, Am is just as much home as C. What do your ears know that the model doesn't?
 - **Twelve bars, step 4:** the note that rubs is one of the best. When is a note wrong?
 - **Why do some chords clash?, step 1:** C and E sound nice, and two octaves lower they growl. What does that tell you about "nice" chords?
+- **The song machine, the last question:** who made the new song: the people of the old songs, the machine, or the person who wrote the program?
 
 **Can you put music in numbers?**
 
