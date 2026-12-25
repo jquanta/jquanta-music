@@ -309,6 +309,16 @@ key. Put these lines in the <code>main</code> of
 <p>Now the chords are triangles, and you see which ones are neighbors.
 <a href="level-2/2_eulers_map/eulers_map.html">A walk over Euler&#39;s
 map</a> explains it.</p>
+<h2 id="a-whole-piece">A whole piece</h2>
+<p>The library has whole pieces too, with all their voices. Put these
+lines in a <code>main</code>, and import <code>Piece</code> and
+<code>Pieces</code> from <code>jquanta.music.pieces</code>, and
+<code>PieceSound</code> from <code>jquanta.music.visuals</code>:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Piece piece <span class="op">=</span> Pieces<span class="op">.</span><span class="fu">get</span><span class="op">(</span><span class="st">&quot;classical/bach/prelude_in_c&quot;</span><span class="op">);</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>piece<span class="op">.</span><span class="fu">title</span><span class="op">()</span> <span class="op">+</span> <span class="st">&quot;, &quot;</span> <span class="op">+</span> piece<span class="op">.</span><span class="fu">bars</span><span class="op">()</span> <span class="op">+</span> <span class="st">&quot; bars&quot;</span><span class="op">);</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>PieceSound<span class="op">.</span><span class="fu">of</span><span class="op">(</span>piece<span class="op">,</span> <span class="bu">Instrument</span><span class="op">.</span><span class="fu">PIANO</span><span class="op">).</span><span class="fu">play</span><span class="op">();</span></span></code></pre></div>
+<p><code>Pieces.names()</code> gives you the list. Every piece is a
+small text file, so you can also <a href="../../docs/add_a_piece.html">add a piece</a> yourself.</p>
 <h2 id="it-doesnt-work">It doesn&#39;t work!</h2>
 <details>
 <summary>I hear nothing</summary>
