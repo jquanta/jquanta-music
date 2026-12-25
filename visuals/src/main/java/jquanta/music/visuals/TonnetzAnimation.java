@@ -65,6 +65,24 @@ public final class TonnetzAnimation {
         progression.chords().forEach(chord -> add(beats, chord));
     }
 
+    /// Adds notes at a beat that you choose, so a melody or a broken chord can sound at the same time as the chords. Their
+    /// dots on the map get bigger, so you can follow them. The walk doesn't change.
+    ///
+    /// ```
+    /// map.add(4, Chord.minor(PitchClass.A));
+    /// map.addAt(0, 1, PitchClass.A.inOctave(5));
+    /// map.addAt(1, 3, PitchClass.C.inOctave(6));
+    /// ```
+    ///
+    /// @param start the beat at which they start. The music starts at beat 0
+    /// @param beats how long they sound
+    /// @param notes one note or more. They don't have to be in the chord
+    /// @throws IllegalArgumentException if there are no notes, the start is less than 0, or the number of beats is not more
+    ///                                  than 0
+    public void addAt(double start, double beats, Note... notes) {
+        player.addAt(start, beats, List.of(notes));
+    }
+
     /// Chooses which way the voices go, for the chords that you add after this. With [Direction#DOWN], no voice above the lowest
     /// one goes up. If there is no room anymore, they start again at the other side. Without this, every voice takes the
     /// closest note, up or down.
@@ -84,6 +102,11 @@ public final class TonnetzAnimation {
 
     JPanel panel() {
         return player.panel();
+    }
+
+    /// The numbers of the notes that sound at this beat.
+    List<Integer> notesAt(double beat) {
+        return player.notesAt(beat);
     }
 
     /// Draws everything as it is at this beat.
