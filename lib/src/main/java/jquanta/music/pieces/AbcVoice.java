@@ -21,6 +21,8 @@ final class AbcVoice {
     private record Sound(int start, int length, List<Note> notes, boolean held) { }
 
     String name;
+    /// "" if the file names none.
+    String clef = "";
     /// The next note has a fermata.
     boolean held;
     int position;
@@ -168,7 +170,7 @@ final class AbcVoice {
     Voice toVoice(Meter meter) {
         double ticksPerBeat = ticksPerBeat(meter);
         return new Voice(name, sounds.stream()
-                .map(s -> new TimedNotes(s.start / ticksPerBeat, s.length / ticksPerBeat, s.notes, s.held)).toList());
+                .map(s -> new TimedNotes(s.start / ticksPerBeat, s.length / ticksPerBeat, s.notes, s.held)).toList(), clef);
     }
 
     /// How many beats that is, without zeros at the end.

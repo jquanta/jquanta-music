@@ -40,6 +40,8 @@ PieceSound.of(piece, Instrument.PIANO).play();
 
 `PieceSheet` writes your notes as sheet music, so you can put it next to the old score. Every voice has its own staff. Do two voices belong on one staff, such as two voices for the left hand? Then give them the same name up to a comma: `name="Left hand, high notes"` and `name="Left hand, low notes"`. More than two on one staff don't fit.
 
+The line of a voice can also name its clef: `V:3 clef=alto name="Viola"`. You can use `treble`, `alto` and `bass`. Without a clef, `PieceSheet` chooses one: treble for high notes, and bass for low ones.
+
 `Pieces.byComposer()` and `Pieces.byGenre()` give you all pieces in groups.
 
 ## The lines at the top
@@ -71,7 +73,7 @@ All of them are needed. Abc has no line for the year and the genre, so those two
 | `C2- C` | A tie: one long note |
 | `(3CDE` | A triplet: three notes in the time of two |
 | `\|` and `\|]` | The end of a bar, and the end of the piece |
-| `!fermata!C` | A note that is held for longer |
+| `!fermata!C` `!fermata!z` | A note or a rest that is held for longer |
 | `C \| DEFG \| ABc \|]` | An upbeat: the first bar may be short. Then the last bar may be short too |
 | `V:1` or `[V:1]` | What comes next is for voice 1. All voices need the same number of bars |
 | `% text` | Something for people. The program skips it |

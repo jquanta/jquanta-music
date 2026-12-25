@@ -143,6 +143,21 @@ public class AbcReaderTest {
     }
 
     @Test
+    public void testAVoiceKeepsTheClefOfTheFile() {
+        Piece piece = read("C", """
+                V:1 clef=alto name="Viola"
+                V:2 name="Not clef=bass"
+                V:3 name="Cello" clef=tenor
+                [V:1] C4 |
+                [V:2] C4 |
+                [V:3] C4 |
+                """);
+        assertEquals(List.of("alto", "", "tenor"), piece.voices().stream().map(Voice::clef).toList());
+        assertEquals(List.of("Viola", "Not clef=bass", "Cello"), piece.voices().stream().map(Voice::name).toList());
+        assertEquals("", read("C", "C4 |").voices().getFirst().clef());
+    }
+
+    @Test
     public void testUpbeat() {
         Piece piece = read("C", "G | c2 e2 | c3 |]");
         assertEquals(1, piece.upbeat());

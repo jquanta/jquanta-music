@@ -35,6 +35,7 @@ public final class AbcReader {
     private static final Pattern KEY = Pattern.compile("([A-G])([#b]?) ?(m|[Mm]in|[Mm]inor|[Mm]aj|[Mm]ajor)?");
     private static final Pattern VOICE = Pattern.compile("(\\S+)((?: +(?:clef=(?:treble|alto|tenor|bass)|name=\"[^\"]*\"))*)");
     private static final Pattern VOICE_NAME = Pattern.compile("name=\"([^\"]*)\"");
+    private static final Pattern VOICE_CLEF = Pattern.compile("clef=(\\w+)");
 
     /// One thing in the music. The order matters: the longest sign comes first.
     private static final Pattern INLINE_VOICE = Pattern.compile("\\[V:([^\\]]*)\\]");
@@ -194,6 +195,11 @@ public final class AbcReader {
         voice = voices.computeIfAbsent(id, AbcVoice::new);
         if (fullName != null) {
             voice.name = fullName;
+        }
+        // A name can be anything, also "clef=alto"
+        Matcher clef = VOICE_CLEF.matcher(name.replaceAll(""));
+        if (clef.find()) {
+            voice.clef = clef.group(1);
         }
     }
 
