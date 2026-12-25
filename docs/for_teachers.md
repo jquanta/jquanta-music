@@ -1,6 +1,6 @@
 # For teachers: choose a music exercise
 
-**Thirteen exercises in which students discover how music works, by programming it and by listening. This page helps you choose one, prepare it and discuss it.**
+**Fourteen exercises in which students discover how music works, by programming it and by listening. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers](https://jquanta.dev/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
 
@@ -28,6 +28,7 @@ Short on time? After the step in the last column, students have the answer to th
 | [2. Bright or dark?](../exercises/docs/level-1/2_bright_or_dark/bright_or_dark.md) | Major and minor | Lists, random numbers, `record`. Is it luck? | Step 4 |
 | [3. Three violins, one melody](../exercises/docs/level-1/3_three_violins/three_violins.md) | A canon, a bass that repeats, notes of a chord | Arrays, loops, `%`, counting, a chart | Step 5 |
 | [4. Two hands that disagree](../exercises/docs/level-1/4_two_hands/two_hands.md) | Rhythm, 3 against 2, from rhythm to tone | Loops, text, `%`, whole numbers and numbers with a point, a chart | Step 5 |
+| [5. Twelve bars](../exercises/docs/level-1/5_twelve_bars/twelve_bars.md) | The blues, a bass, the shuffle, the minor pentatonic scale | Arrays, loops, `%`, counting, random numbers | Step 4 |
 
 ### Level 2: from about 15 years old
 
@@ -65,6 +66,7 @@ Two hands that disagree, Why 12 keys? and Why do some chords clash? also fit in 
 | Bright or dark? | Play ten chords for the class. Everybody writes down what they hear. Compare the results with luck | The program, paper |
 | Three violins, one melody | Sing Frère Jacques in three groups. Then let the second group start one beat after the first one | Nothing |
 | Two hands that disagree | Half of the class claps 2, the other half claps 3. Then everybody tries both, with two hands on the table | Nothing |
+| Twelve bars | Let the program play the band. In turns, everybody sings or plays a question, the same question again, and an answer | The program. If you have them: instruments with the notes C, E♭, F, G and B♭ |
 | The chord that wants to go home | Sing a song together, and stop one note too early | Nothing |
 | A walk over Euler's map | Draw the map on the floor. Three students stand on the notes of a chord. For the next chord, only one may move | Chalk, a large floor |
 | Why 12 keys? | Look inside a piano, and measure two strings that are an octave apart. Is one twice as long? Why not exactly? | A piano |
@@ -84,6 +86,7 @@ Two hands that disagree, Why 12 keys? and Why do some chords clash? also fit in 
 - **Bright or dark?, step 6:** the scale says happy, and the speed says sad. Which one wins? Does everybody agree?
 - **Three violins, one melody, step 6:** all notes of your part fit. So why does one part sound better than another one?
 - **The chord that wants to go home, step 6:** for the model, Am is just as much home as C. What do your ears know that the model doesn't?
+- **Twelve bars, step 4:** the note that rubs is one of the best. When is a note wrong?
 - **Why do some chords clash?, step 1:** C and E sound nice, and two octaves lower they growl. What does that tell you about "nice" chords?
 
 **Can you put music in numbers?**
