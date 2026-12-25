@@ -307,4 +307,4 @@ So how can four notes be enough for a whole orchestra?
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-**Next:** [Four voices, like Bach](../../level-3/1_four_voices/four_voices.md)
+**Next:** [Can dice write a waltz?](../6_dice_waltz/dice_waltz.md)
