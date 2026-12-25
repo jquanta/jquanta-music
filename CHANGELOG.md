@@ -23,7 +23,7 @@ Not released yet.
 
 ### The library
 
-- `Pieces` has whole pieces of music, by composer and by genre: Bach's Prelude in C, the opening of Beethoven's Fifth, a prelude by Chopin, 176 bars for a dice waltz, and eight folk songs. Each piece is one text file in abc, and `AbcReader` tells you the line if there is a mistake in it.
+- `Pieces` has whole pieces of music, by composer and by genre: Bach's Prelude in C, the opening of Beethoven's Fifth, the opening of the Allegretto from his Seventh, a prelude by Chopin, 176 bars for a dice waltz, and eight folk songs. Each piece is one text file in abc, and `AbcReader` tells you the line if there is a mistake in it.
 - `PieceSound` plays a whole piece, with all its voices.
 - `PieceSheet` shows a piece as sheet music, or only its first bars. Four exercises have a picture of it.
 
