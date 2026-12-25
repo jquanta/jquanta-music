@@ -15,6 +15,7 @@ import java.util.Objects;
 import java.util.stream.Stream;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -22,6 +23,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 import javax.swing.WindowConstants;
 import jquanta.common.sound.Instrument;
+import jquanta.common.sound.SheetMusic;
 import jquanta.common.sound.SimpleSound;
 import jquanta.music.Arpeggio;
 import jquanta.music.Chord;
@@ -29,6 +31,7 @@ import jquanta.music.Direction;
 import jquanta.music.Interval;
 import jquanta.music.Note;
 import jquanta.music.PitchClass;
+import jquanta.music.Scale;
 import jquanta.music.VoiceLeading;
 
 /// The music of an animation, and the window that plays it. What you see in the window is a [Picture].
@@ -55,6 +58,12 @@ final class Player implements Turns.Piece {
     private final List<Step> steps = new ArrayList<>();
     /// Notes that sound together with the chords, such as a melody.
     private final List<Extra> extras = new ArrayList<>();
+    /// The same music, for two hands.
+    private final Score score = new Score();
+    /// The key of the sheet music, or null if nobody wants to see it.
+    private Scale scoreKey;
+    /// What is in the window of the sheet music, or null.
+    private JComponent paper;
     /// The last notes of all voices, from low to high. The next chord goes on from here.
     private List<Note> voices = List.of();
 
@@ -75,10 +84,20 @@ final class Player implements Turns.Piece {
     }
 
     void add(double beats, Chord chord) {
-        add(beats, chord, nextNotes(chord));
+        List<Note> notes = nextNotes(chord);
+        double start = end();
+        addStep(beats, chord, notes);
+        score.addLeft(start, beats, notes.subList(0, 1));
+        score.addRight(start, beats, notes.subList(1, notes.size()));
     }
 
     void add(double beats, Chord chord, List<Note> notes) {
+        double start = end();
+        addStep(beats, chord, notes);
+        score.addByHeight(start, beats, notes);
+    }
+
+    private void addStep(double beats, Chord chord, List<Note> notes) {
         check(chord, notes);
         double start = end();
         sound.addAt(start, beats, Note.midi(notes));
@@ -116,21 +135,38 @@ final class Player implements Turns.Piece {
         }
         check(chord, broken);
         double start = end();
-        add(beats, chord, held);
+        addStep(beats, chord, held);
+        score.addLeft(start, beats, held);
         List<Note> order = arpeggio.order(broken);
         // If it comes back, the last note is twice as long. So four notes up and back fill a bar of eight short notes
         double each = beats / (order.size() + (arpeggio.comesBack() ? 1 : 0));
         for (int i = 0; i < order.size(); i++) {
             double from = start + i * each;
-            addAt(from, i == order.size() - 1 ? start + beats - from : each, List.of(order.get(i)));
+            double length = i == order.size() - 1 ? start + beats - from : each;
+            addExtra(from, length, List.of(order.get(i)));
+            score.addRight(from, length, List.of(order.get(i)));
         }
         voices = List.of();
     }
 
     /// Adds notes that sound together with the chords. The next chord still comes right after the last one.
     void addAt(double start, double beats, List<Note> notes) {
+        addExtra(start, beats, notes);
+        score.addByHeight(start, beats, notes);
+    }
+
+    private void addExtra(double start, double beats, List<Note> notes) {
         sound.addAt(start, beats, Note.midi(notes));
         extras.add(new Extra(start, beats, List.copyOf(notes)));
+    }
+
+    /// The sheet music comes along when the window opens.
+    void addScore(Scale key) {
+        scoreKey = Objects.requireNonNull(key, "Sheet music needs a key, such as Scale.minor(PitchClass.A).");
+    }
+
+    SheetMusic sheet(Scale key) {
+        return score.sheet(title, beatsPerMinute, key, steps);
     }
 
     void setDirection(Direction direction) {
@@ -243,7 +279,14 @@ final class Player implements Turns.Piece {
 
     /// Opens the window and plays the music, or waits until the music of another window is over.
     void show() {
+        // If something doesn't fit on paper, you see it in your own program, and not in the window
+        paper = scoreKey == null ? null : sheet(scoreKey).panel(this::beatOnPaper);
         SwingUtilities.invokeLater(() -> TURNS.ask(this));
+    }
+
+    /// Before the first beat and after the last one, no note on paper is red.
+    private double beatOnPaper() {
+        return sound.isPlaying() && sound.beat() > 0 ? sound.beat() : BEFORE_THE_START;
     }
 
     private boolean isPlaying() {
@@ -276,6 +319,17 @@ final class Player implements Turns.Piece {
         return panel;
     }
 
+    /// The window with the sheet music. It has no sound of its own: it follows the music of the animation.
+    private JFrame scoreWindow(JFrame animation) {
+        JFrame window = new JFrame(title + " (sheet music)");
+        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        window.add(paper);
+        window.pack();
+        Score.place(animation, window);
+        window.setVisible(true);
+        return window;
+    }
+
     @Override
     public void open() {
         JPanel panel = panel();
@@ -306,6 +360,7 @@ final class Player implements Turns.Piece {
         window.add(buttons, BorderLayout.SOUTH);
         window.pack();
         window.setLocationRelativeTo(null);
+        JFrame scoreWindow = paper == null ? null : scoreWindow(window);
         Timer timer = new Timer(MILLIS_PER_PICTURE, event -> {
             panel.repaint();
             if (!isPlaying()) {
@@ -317,6 +372,9 @@ final class Player implements Turns.Piece {
             public void windowClosed(WindowEvent event) {
                 timer.stop();
                 stop();
+                if (scoreWindow != null) {
+                    scoreWindow.dispose();
+                }
                 TURNS.over(Player.this);
             }
         });

@@ -94,7 +94,7 @@ public final class PieceSheet {
     }
 
     /// Such as "Em" for E minor.
-    private static String name(Scale key) {
+    static String name(Scale key) {
         return key.tonic() + (key.kind() == ScaleKind.MAJOR ? "" : "m");
     }
 
