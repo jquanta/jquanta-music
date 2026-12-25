@@ -516,29 +516,60 @@ leaves out the notes that you miss the least, such as the fifth.</p>
 <p><strong>A chord with another low note</strong>, such as C/E, is the
 chord of C with an E below it. For that, choose the notes yourself:
 <code>music.add(4, chord, notes)</code>.</p>
+<h2 id="one-note-at-a-time">One note at a time</h2>
+<p>Piano players often break a chord: the left hand holds a low note,
+and the right hand plays the chord one note at a time. That is an
+<em>arpeggio</em>. It works for <code>ChordAnimation</code> and
+<code>TonnetzAnimation</code>. Write this instead of
+<code>music.add(2, chord)</code>, and import <code>Arpeggio</code>:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>music<span class="op">.</span><span class="fu">addArpeggio</span><span class="op">(</span><span class="dv">4</span><span class="op">,</span> chord<span class="op">,</span> Arpeggio<span class="op">.</span><span class="fu">UP_AND_DOWN</span><span class="op">);</span></span></code></pre></div>
+<ul>
+<li><strong>Which way?</strong> Choose <code>UP</code>,
+<code>DOWN</code>, <code>UP_AND_DOWN</code> or <code>DOWN_AND_UP</code>.
+For the chord Am, <code>UP_AND_DOWN</code> is A C E A E C A. The low
+note starts alone, and these seven notes follow it.</li>
+<li><strong>Do you want to choose the notes yourself?</strong> Say what
+each hand plays. Here, the left hand holds two A&#39;s, and the right hand
+has four notes of the chord, from A4 up. Import <code>Note</code>
+too:</li>
+</ul>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Chord chord <span class="op">=</span> Chord<span class="op">.</span><span class="fu">minor</span><span class="op">(</span>PitchClass<span class="op">.</span><span class="fu">A</span><span class="op">);</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span>Note<span class="op">&gt;</span> left <span class="op">=</span> <span class="bu">List</span><span class="op">.</span><span class="fu">of</span><span class="op">(</span>PitchClass<span class="op">.</span><span class="fu">A</span><span class="op">.</span><span class="fu">inOctave</span><span class="op">(</span><span class="dv">2</span><span class="op">),</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        PitchClass<span class="op">.</span><span class="fu">A</span><span class="op">.</span><span class="fu">inOctave</span><span class="op">(</span><span class="dv">3</span><span class="op">));</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span>Note<span class="op">&gt;</span> right <span class="op">=</span> chord<span class="op">.</span><span class="fu">notesFrom</span><span class="op">(</span>PitchClass<span class="op">.</span><span class="fu">A</span><span class="op">.</span><span class="fu">inOctave</span><span class="op">(</span><span class="dv">4</span><span class="op">),</span> <span class="dv">4</span><span class="op">);</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>music<span class="op">.</span><span class="fu">addArpeggio</span><span class="op">(</span><span class="dv">4</span><span class="op">,</span> chord<span class="op">,</span> left<span class="op">,</span> right<span class="op">,</span> Arpeggio<span class="op">.</span><span class="fu">UP_AND_DOWN</span><span class="op">);</span></span></code></pre></div>
 <h2 id="a-walk-over-the-map">A walk over the map</h2>
 <p><code>TonnetzAnimation</code> works the same, but you don&#39;t need a
 key. Put these lines in the <code>main</code> of
 <code>ChordExample</code>, and import
 <code>jquanta.music.visuals.TonnetzAnimation</code>:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>TonnetzAnimation map <span class="op">=</span> <span class="kw">new</span> <span class="fu">TonnetzAnimation</span><span class="op">(</span><span class="st">&quot;My walk&quot;</span><span class="op">,</span> <span class="dv">80</span><span class="op">);</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>map<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">2</span><span class="op">,</span> Chord<span class="op">.</span><span class="fu">major</span><span class="op">(</span>PitchClass<span class="op">.</span><span class="fu">C</span><span class="op">));</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>map<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">2</span><span class="op">,</span> Chord<span class="op">.</span><span class="fu">minor</span><span class="op">(</span>PitchClass<span class="op">.</span><span class="fu">E</span><span class="op">));</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>map<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">2</span><span class="op">,</span> Chord<span class="op">.</span><span class="fu">major</span><span class="op">(</span>PitchClass<span class="op">.</span><span class="fu">G</span><span class="op">));</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>map<span class="op">.</span><span class="fu">show</span><span class="op">();</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>TonnetzAnimation map <span class="op">=</span> <span class="kw">new</span> <span class="fu">TonnetzAnimation</span><span class="op">(</span><span class="st">&quot;My walk&quot;</span><span class="op">,</span> <span class="dv">80</span><span class="op">);</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>map<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">2</span><span class="op">,</span> Chord<span class="op">.</span><span class="fu">major</span><span class="op">(</span>PitchClass<span class="op">.</span><span class="fu">C</span><span class="op">));</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>map<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">2</span><span class="op">,</span> Chord<span class="op">.</span><span class="fu">minor</span><span class="op">(</span>PitchClass<span class="op">.</span><span class="fu">E</span><span class="op">));</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>map<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">2</span><span class="op">,</span> Chord<span class="op">.</span><span class="fu">major</span><span class="op">(</span>PitchClass<span class="op">.</span><span class="fu">G</span><span class="op">));</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>map<span class="op">.</span><span class="fu">show</span><span class="op">();</span></span></code></pre></div>
 <p>Now the chords are triangles, and you see which ones are neighbors.
 <a href="level-2/2_eulers_map/eulers_map.html">A walk over Euler&#39;s
 map</a> explains it.</p>
+<p><strong>A melody on top:</strong> a chord sounds all at once, but
+<code>addAt</code> adds notes at a beat that you choose. Put this before
+<code>map.show()</code>, and import <code>Note</code>. On the map, you
+can follow the big dots:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>Note<span class="op">[]</span> melody <span class="op">=</span> <span class="op">{</span>PitchClass<span class="op">.</span><span class="fu">C</span><span class="op">.</span><span class="fu">inOctave</span><span class="op">(</span><span class="dv">5</span><span class="op">),</span> PitchClass<span class="op">.</span><span class="fu">E</span><span class="op">.</span><span class="fu">inOctave</span><span class="op">(</span><span class="dv">5</span><span class="op">),</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>        PitchClass<span class="op">.</span><span class="fu">B</span><span class="op">.</span><span class="fu">inOctave</span><span class="op">(</span><span class="dv">4</span><span class="op">),</span> PitchClass<span class="op">.</span><span class="fu">G</span><span class="op">.</span><span class="fu">inOctave</span><span class="op">(</span><span class="dv">4</span><span class="op">)};</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> melody<span class="op">.</span><span class="fu">length</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    map<span class="op">.</span><span class="fu">addAt</span><span class="op">(</span>i<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> melody<span class="op">[</span>i<span class="op">]);</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <h2 id="a-whole-piece">A whole piece</h2>
 <p>The library has whole pieces too, with all their voices. Put these
 lines in a <code>main</code>, and import <code>Piece</code> and
 <code>Pieces</code> from <code>jquanta.music.pieces</code>, and
 <code>PieceSound</code> and <code>PieceSheet</code> from
 <code>jquanta.music.visuals</code>:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Piece piece <span class="op">=</span> Pieces<span class="op">.</span><span class="fu">get</span><span class="op">(</span><span class="st">&quot;classical/bach/prelude_in_c&quot;</span><span class="op">);</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>piece<span class="op">.</span><span class="fu">title</span><span class="op">()</span> <span class="op">+</span> <span class="st">&quot;, &quot;</span> <span class="op">+</span> piece<span class="op">.</span><span class="fu">bars</span><span class="op">()</span> <span class="op">+</span> <span class="st">&quot; bars&quot;</span><span class="op">);</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>PieceSound<span class="op">.</span><span class="fu">of</span><span class="op">(</span>piece<span class="op">,</span> <span class="bu">Instrument</span><span class="op">.</span><span class="fu">PIANO</span><span class="op">).</span><span class="fu">play</span><span class="op">();</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>PieceSheet<span class="op">.</span><span class="fu">of</span><span class="op">(</span>piece<span class="op">,</span> <span class="dv">4</span><span class="op">).</span><span class="fu">show</span><span class="op">();</span></span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Piece piece <span class="op">=</span> Pieces<span class="op">.</span><span class="fu">get</span><span class="op">(</span><span class="st">&quot;classical/bach/prelude_in_c&quot;</span><span class="op">);</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>piece<span class="op">.</span><span class="fu">title</span><span class="op">()</span> <span class="op">+</span> <span class="st">&quot;, &quot;</span> <span class="op">+</span> piece<span class="op">.</span><span class="fu">bars</span><span class="op">()</span> <span class="op">+</span> <span class="st">&quot; bars&quot;</span><span class="op">);</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>PieceSound<span class="op">.</span><span class="fu">of</span><span class="op">(</span>piece<span class="op">,</span> <span class="bu">Instrument</span><span class="op">.</span><span class="fu">PIANO</span><span class="op">).</span><span class="fu">play</span><span class="op">();</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>PieceSheet<span class="op">.</span><span class="fu">of</span><span class="op">(</span>piece<span class="op">,</span> <span class="dv">4</span><span class="op">).</span><span class="fu">show</span><span class="op">();</span></span></code></pre></div>
 <p><code>PieceSheet</code> writes it as sheet music. Here you see only
 the first 4 bars. Without the 4, you see the whole piece.</p>
 <p><code>Pieces.names()</code> gives you the list. Every piece is a
