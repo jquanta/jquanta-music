@@ -4,6 +4,7 @@ import java.awt.Graphics2D;
 import java.util.List;
 import javax.swing.JPanel;
 import jquanta.common.sound.Instrument;
+import jquanta.music.Arpeggio;
 import jquanta.music.Chord;
 import jquanta.music.Direction;
 import jquanta.music.Note;
@@ -65,7 +66,38 @@ public final class TonnetzAnimation {
         progression.chords().forEach(chord -> add(beats, chord));
     }
 
-    /// Adds notes at a beat that you choose, so a melody or a broken chord can sound at the same time as the chords. Their
+    /// Adds a chord as an arpeggio, which is also called a broken chord: its notes sound one after another, and the lowest one
+    /// sounds all the time. Java chooses the notes. The last one is the first one again, an octave higher. Of a chord with many
+    /// notes, Java leaves out some.
+    ///
+    /// ```
+    /// map.addArpeggio(4, Chord.minor(PitchClass.A), Arpeggio.UP_AND_DOWN);
+    /// ```
+    ///
+    /// @param beats    how long the whole arpeggio lasts
+    /// @param chord    the chord
+    /// @param arpeggio which way the notes go
+    /// @throws IllegalArgumentException if the number of beats is not more than 0
+    public void addArpeggio(double beats, Chord chord, Arpeggio arpeggio) {
+        player.addArpeggio(beats, chord, arpeggio);
+    }
+
+    /// Adds an arpeggio with the notes that you choose, as a piano player with two hands does.
+    ///
+    /// All short notes have the same length. Only if the arpeggio comes back, the last one is twice as long.
+    ///
+    /// @param beats     how long the whole arpeggio lasts
+    /// @param chord     the chord
+    /// @param leftHand  the notes that sound all the time
+    /// @param rightHand the notes that sound one after another, from low to high. [Chord#notesFrom] helps you to find them
+    /// @param arpeggio  which way the notes go
+    /// @throws IllegalArgumentException if a hand has no notes, a note is not in the chord, or the number of beats is not more
+    ///                                  than 0
+    public void addArpeggio(double beats, Chord chord, List<Note> leftHand, List<Note> rightHand, Arpeggio arpeggio) {
+        player.addArpeggio(beats, chord, leftHand, rightHand, arpeggio);
+    }
+
+    /// Adds notes at a beat that you choose, so a melody can sound at the same time as the chords. Their
     /// dots on the map get bigger, so you can follow them. The walk doesn't change.
     ///
     /// ```

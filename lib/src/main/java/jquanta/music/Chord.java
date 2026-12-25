@@ -2,6 +2,7 @@ package jquanta.music;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.IntStream;
 
 /// Notes that sound together, such as C, E and G: the chord of C major. The name on the piano, such as C4, is not a part of
 /// it, because you can play the same chord low or high.
@@ -55,6 +56,25 @@ public record Chord(PitchClass root, ChordQuality quality) {
     public List<Note> notes(int octave) {
         Note lowest = root.inOctave(octave);
         return quality.intervals().stream().map(lowest::plus).toList();
+    }
+
+    /// Notes of the chord on the piano, from the one that you choose up. After the last name, the names start again. From A4, four
+    /// notes of the chord of A minor are A4, C5, E5 and A5.
+    ///
+    /// @param first the lowest note. It doesn't have to be the root
+    /// @param count how many notes
+    /// @throws IllegalArgumentException if the first note is not in the chord, or the count is less than 1
+    public List<Note> notesFrom(Note first, int count) {
+        List<PitchClass> names = notes();
+        if (!hasSoundOf(first.pitchClass())) {
+            throw new IllegalArgumentException("The note " + first + " is not in the chord " + this + ", which has " + names + ".");
+        }
+        if (count < 1) {
+            throw new IllegalArgumentException("Choose 1 note or more, not " + count + ".");
+        }
+        return IntStream.rangeClosed(first.octave() - 1, first.octave() + count + 1).boxed()
+                .flatMap(octave -> names.stream().map(name -> name.inOctave(octave)))
+                .filter(note -> note.midi() >= first.midi()).sorted().limit(count).toList();
     }
 
     /// Does this note sound in the chord? Its name doesn't matter: a D♭ is in the chord of A, which has a C♯.

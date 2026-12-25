@@ -22,6 +22,20 @@ public class ChordTest {
     }
 
     @Test
+    public void testNotesFrom() {
+        assertEquals("[A4, C5, E5, A5]", Chord.minor(A).notesFrom(A.inOctave(4), 4).toString());
+        // It doesn't have to start with the root
+        assertEquals("[F4, A4, D5, F5]", Chord.minor(D).notesFrom(F.inOctave(4), 4).toString());
+        // The D of C9 is above its B♭, but the closest one comes first
+        assertEquals("[C4, D4, E4, G4, B♭4, C5]", new Chord(C, ChordQuality.DOMINANT_NINTH).notesFrom(C.inOctave(4), 6).toString());
+        // B♯3 is the same key as C4, and gets the name that the chord uses
+        assertEquals("[B♯3, E4, G♯4]", new Chord(C_SHARP, ChordQuality.MINOR_MAJOR_SEVENTH).notesFrom(C.inOctave(4), 4)
+                .stream().filter(note -> !note.pitchClass().equals(C_SHARP)).toList().toString());
+        assertThrows(IllegalArgumentException.class, () -> Chord.minor(A).notesFrom(B.inOctave(4), 4));
+        assertThrows(IllegalArgumentException.class, () -> Chord.minor(A).notesFrom(A.inOctave(4), 0));
+    }
+
+    @Test
     public void testNames() {
         assertEquals("C", Chord.major(C).toString());
         assertEquals("F♯m", Chord.minor(F_SHARP).toString());

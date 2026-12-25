@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.function.ToDoubleFunction;
 import javax.swing.JPanel;
 import jquanta.common.sound.Instrument;
+import jquanta.music.Arpeggio;
 import jquanta.music.Chord;
 import jquanta.music.Direction;
 import jquanta.music.Note;
@@ -74,6 +75,48 @@ public final class ChordAnimation {
         progression.chords().forEach(chord -> add(beats, chord));
     }
 
+    /// Adds a chord as an arpeggio, which is also called a broken chord: its notes sound one after another, and the lowest one
+    /// sounds all the time. Java chooses the notes. The last one is the first one again, an octave higher. Of a chord with many
+    /// notes, Java leaves out some.
+    ///
+    /// ```
+    /// music.addArpeggio(4, Chord.minor(PitchClass.A), Arpeggio.UP_AND_DOWN);
+    /// ```
+    ///
+    /// @param beats    how long the whole arpeggio lasts
+    /// @param chord    the chord
+    /// @param arpeggio which way the notes go
+    /// @throws IllegalArgumentException if the number of beats is not more than 0
+    public void addArpeggio(double beats, Chord chord, Arpeggio arpeggio) {
+        player.addArpeggio(beats, chord, arpeggio);
+    }
+
+    /// Adds an arpeggio with the notes that you choose, as a piano player with two hands does.
+    ///
+    /// All short notes have the same length. Only if the arpeggio comes back, the last one is twice as long.
+    ///
+    /// @param beats     how long the whole arpeggio lasts
+    /// @param chord     the chord
+    /// @param leftHand  the notes that sound all the time
+    /// @param rightHand the notes that sound one after another, from low to high. [Chord#notesFrom] helps you to find them
+    /// @param arpeggio  which way the notes go
+    /// @throws IllegalArgumentException if a hand has no notes, a note is not in the chord, or the number of beats is not more
+    ///                                  than 0
+    public void addArpeggio(double beats, Chord chord, List<Note> leftHand, List<Note> rightHand, Arpeggio arpeggio) {
+        player.addArpeggio(beats, chord, leftHand, rightHand, arpeggio);
+    }
+
+    /// Adds notes at a beat that you choose, so a melody can sound at the same time as the chords.
+    ///
+    /// @param start the beat at which they start. The music starts at beat 0
+    /// @param beats how long they sound
+    /// @param notes one note or more. They don't have to be in the chord
+    /// @throws IllegalArgumentException if there are no notes, the start is less than 0, or the number of beats is not more
+    ///                                  than 0
+    public void addAt(double start, double beats, Note... notes) {
+        player.addAt(start, beats, List.of(notes));
+    }
+
     /// Chooses which way the voices go, for the chords that you add after this. With [Direction#DOWN], no voice above the lowest
     /// one goes up. If there is no room anymore, they start again at the other side. Without this, every voice takes the
     /// closest note, up or down.
@@ -101,6 +144,11 @@ public final class ChordAnimation {
     /// Opens the window and plays the music. If another window plays, it waits until that music is over.
     public void show() {
         player.show();
+    }
+
+    /// The numbers of the notes that sound at this beat.
+    List<Integer> notesAt(double beat) {
+        return player.notesAt(beat);
     }
 
     List<Step> steps() {
