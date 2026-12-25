@@ -11,16 +11,17 @@ import jquanta.common.sound.Instrument;
 import jquanta.common.sound.OnPaper;
 import jquanta.common.sound.SheetMusic;
 import jquanta.common.sound.SimpleSound;
-import jquanta.music.Note;
 import jquanta.music.pieces.AbcReader;
 import jquanta.music.pieces.Piece;
 import jquanta.music.pieces.Pieces;
 import jquanta.music.pieces.TimedNotes;
+import jquanta.music.pieces.Voice;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /// Sheet music doesn't tell what is on it. So these tests write the same music by hand, and compare the two pictures.
 public class PieceSheetTest {
@@ -54,6 +55,7 @@ public class PieceSheetTest {
             left.addAt(half, 2, "C4");
             left.addAt(half + 0.25, 1.75, "E4");
         }
+        expected.noEndLine();
         assertSamePicture(expected, PieceSheet.of(Pieces.get("classical/bach/prelude_in_c"), 1));
     }
 
@@ -72,15 +74,15 @@ public class PieceSheetTest {
             staff.add(0.5, four[0]);
             staff.add(0.5, four[0]);
             staff.add(2, four[1]);
+            staff.hold();
             staff.addRest(0.5);
             staff.add(0.5, four[2]);
             staff.add(0.5, four[2]);
             staff.add(0.5, four[2]);
             staff.add(4, four[3]);
+            staff.hold();
         }
-        // The second hold is above bar 5, where the long note ends
-        expected.addText(2, "hold");
-        expected.addText(8, "hold");
+        expected.noEndLine();
         assertSamePicture(expected, PieceSheet.of(Pieces.get("classical/beethoven/symphony_5_opening"), 5));
     }
 
@@ -120,23 +122,58 @@ public class PieceSheetTest {
         assertThrows(IllegalArgumentException.class, () -> PieceSheet.of(piece, 5));
     }
 
-    /// Every piece fits on paper, and the paper has the same notes as the sound.
+    @Test
+    public void testTheEndLineIsOnlyAtTheEnd() {
+        Piece piece = piece("4/4", "1/4=100", "C", "C4 | D4 |");
+        SheetMusic whole = new SheetMusic("A test, bars 1 to 2", 100);
+        SheetMusic.Staff staff = whole.addStaff(Clef.TREBLE);
+        staff.add(4, "C4");
+        staff.add(4, "D4");
+        assertSamePicture(whole, PieceSheet.of(piece, 2));
+        SheetMusic part = new SheetMusic("A test, bar 1", 100);
+        part.addStaff(Clef.TREBLE).add(4, "C4");
+        assertFalse(Arrays.equals(pixels(part), pixels(PieceSheet.of(piece, 1))));
+        part.noEndLine();
+        assertSamePicture(part, PieceSheet.of(piece, 1));
+    }
+
+    /// Chopin has a fermata above a rest. Sheet music can't wait there, so it says "hold", and only once.
+    @Test
+    public void testARestWithAFermata() {
+        SheetMusic expected = new SheetMusic("A test", 100);
+        SheetMusic.Staff high = expected.addStaff("1", Clef.TREBLE);
+        high.add(2, "C5");
+        high.addRest(2);
+        SheetMusic.Staff low = expected.addStaff("2", Clef.TREBLE);
+        low.add(2, "E4");
+        low.addRest(2);
+        expected.addText(2, "hold");
+        SheetMusic actual = PieceSheet.of(piece("4/4", "1/4=100", "C", "[V:1] c2 !fermata!z2 |\n[V:2] E2 !fermata!z2 |"));
+        assertSamePicture(expected, actual);
+    }
+
+    /// The same notes, but nobody waits at a rest.
+    private static Piece withoutHeldRests(Piece piece) {
+        List<Voice> voices = piece.voices().stream().map(voice -> new Voice(voice.name(), voice.notes().stream()
+                .map(n -> new TimedNotes(n.start(), n.beats(), n.notes(), n.held() && !n.isRest())).toList())).toList();
+        return new Piece(piece.title(), piece.composer(), piece.year(), piece.genre(), piece.source(), piece.beatsPerMinute(),
+                piece.meter(), piece.key(), piece.upbeat(), voices);
+    }
+
+    /// Every piece fits on paper, and it sounds the same as [PieceSound], also where everybody waits.
     @Test
     public void testAllPiecesHaveTheSameNotesOnPaper() {
         for (Piece piece : Pieces.all()) {
             SheetMusic sheet = PieceSheet.of(piece);
             OnPaper.picture(sheet, WIDTH);
-            // Sheet music doesn't wait at a fermata, so compare with the piece itself
             double quarters = 4.0 / piece.meter().beatNote();
             SimpleSound sound = OnPaper.sound(sheet);
+            SimpleSound expected = PieceSound.of(withoutHeldRests(piece), Instrument.PIANO);
+            // A rest at the end counts only in the sheet music
+            assertTrue(expected.beats() * quarters < sound.beats() + 1e-6, piece.title());
             assertEquals(piece.beats() * quarters, sheet.beats(), 1e-6, piece.title());
-            for (double beat = 0.01; beat < piece.beats(); beat += 0.0625) {
-                double now = beat;
-                var expected = piece.voices().stream().flatMap(voice -> voice.notes().stream())
-                        .filter(moment -> moment.start() <= now && now < moment.end())
-                        .map(TimedNotes::notes).flatMap(List::stream)
-                        .map(Note::midi).distinct().sorted().toList();
-                assertEquals(expected, sound.notesAt(beat * quarters).stream().distinct().sorted().toList(),
+            for (double beat = 0.01; beat * quarters < sound.beats(); beat += 0.0625) {
+                assertEquals(expected.notesAt(beat).stream().distinct().sorted().toList(), sound.notesAt(beat * quarters).stream().distinct().sorted().toList(),
                         piece.title() + ", beat " + beat);
             }
         }

@@ -27,12 +27,14 @@ public final class PieceSheet {
 
     /// The whole piece.
     ///
-    /// Above a note with a fermata, it says "hold". But when the sheet music plays, it doesn't wait there. [PieceSound] does.
+    /// A note with a fermata has the sign of it, and sounds twice as long, just like in [PieceSound]. But sheet music can't wait
+    /// at a rest. So above a rest with a fermata, it only says "hold".
     public static SheetMusic of(Piece piece) {
         return of(piece, piece.title(), piece.beats());
     }
 
-    /// Only the first bars, with the upbeat before them. A note that goes on after the last bar stops there.
+    /// Only the first bars, with the upbeat before them. A note that goes on after the last bar stops there. The thick line at the
+    /// end is only there if the piece is really over.
     ///
     /// @param bars how many bars, not more than the piece has
     /// @throws IllegalArgumentException if the piece doesn't have so many bars, or if there are none
@@ -58,7 +60,8 @@ public final class PieceSheet {
         }
         // A piano has no names before its staves, and one player doesn't need a name either
         boolean named = staves.size() > 1 && !staves.keySet().stream().allMatch(name -> name.endsWith(" hand"));
-        TreeSet<Double> holds = new TreeSet<>();
+        // Often all voices have the fermata, but the word comes only once
+        TreeSet<Double> heldRests = new TreeSet<>();
         staves.forEach((name, voices) -> {
             SheetMusic.Staff staff = sheet.addStaff(named ? name : "", clef(voices));
             for (Voice voice : voices) {
@@ -67,12 +70,15 @@ public final class PieceSheet {
                     if (beats <= 0) {
                         break;
                     }
+                    boolean held = moment.held() && moment.end() <= end;
                     if (!moment.isRest()) {
                         String[] notes = moment.notes().stream().map(Note::toString).toArray(String[]::new);
                         staff.addAt(moment.start() * quarters, beats * quarters, notes);
-                    }
-                    if (moment.held() && moment.end() <= end) {
-                        holds.add(lastPart(piece, moment) * quarters);
+                        if (held) {
+                            staff.hold();
+                        }
+                    } else if (held) {
+                        heldRests.add(moment.start() * quarters);
                     }
                 }
             }
@@ -80,7 +86,10 @@ public final class PieceSheet {
                 staff.addRest(end * quarters - staff.beats());
             }
         });
-        holds.forEach(beat -> sheet.addText(beat, "hold"));
+        heldRests.forEach(beat -> sheet.addText(beat, "hold"));
+        if (end < piece.beats()) {
+            sheet.noEndLine();
+        }
         return sheet;
     }
 
@@ -98,12 +107,5 @@ public final class PieceSheet {
         double average = voices.stream().flatMap(voice -> voice.notes().stream()).flatMap(moment -> moment.notes().stream())
                 .mapToInt(Note::midi).average().orElse(MIDDLE_C);
         return average >= MIDDLE_C - 1 ? Clef.TREBLE : Clef.BASS;
-    }
-
-    /// Where the sign of a fermata is. A note over a bar line is written as two notes, and the sign is above the last one.
-    private static double lastPart(Piece piece, TimedNotes held) {
-        double bar = piece.meter().beats();
-        double lastBar = piece.upbeat() + (Math.ceil((held.end() - piece.upbeat()) / bar - 1e-6) - 1) * bar;
-        return Math.max(held.start(), lastBar);
     }
 }
