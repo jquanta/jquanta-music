@@ -93,7 +93,9 @@ public final class ChordAnimation {
 
     /// Adds an arpeggio with the notes that you choose, as a piano player with two hands does.
     ///
-    /// All short notes have the same length. Only if the arpeggio comes back, the last one is twice as long.
+    /// All short notes have the same length. If the arpeggio comes back, the left hand starts, and the right hand follows one
+    /// short note later. So four notes up and back fill a bar of 4 beats: the left hand, and then seven notes. If it only goes
+    /// up or down, both hands start together.
     ///
     /// @param beats     how long the whole arpeggio lasts
     /// @param chord     the chord

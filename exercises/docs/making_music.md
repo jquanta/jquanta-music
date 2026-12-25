@@ -186,7 +186,7 @@ Piano players often break a chord: the left hand holds a low note, and the right
 music.addArpeggio(4, chord, Arpeggio.UP_AND_DOWN);
 ```
 
-- **Which way?** Choose `UP`, `DOWN`, `UP_AND_DOWN` or `DOWN_AND_UP`. For the chord Am, `UP_AND_DOWN` is A C E A E C A.
+- **Which way?** Choose `UP`, `DOWN`, `UP_AND_DOWN` or `DOWN_AND_UP`. For the chord Am, `UP_AND_DOWN` is A C E A E C A. The low note starts alone, and these seven notes follow it.
 - **Do you want to choose the notes yourself?** Say what each hand plays. Here, the left hand holds two A's, and the right hand has four notes of the chord, from A4 up. Import `Note` too:
 
 ```java
