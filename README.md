@@ -22,6 +22,7 @@
 
 - **Start:** open `exercises/src/main/java/jquanta/music/exercises/level1/FourChords.java`. You need Java 25 or newer, and your sound on.
 - **Your own music:** [Making your own music](exercises/docs/making_music.md) has small, complete examples.
+- **See the pictures move:** run [`ChordAnimationExample`](exercises/src/main/java/jquanta/music/exercises/examples/ChordAnimationExample.java), [`TonnetzAnimationExample`](exercises/src/main/java/jquanta/music/exercises/examples/TonnetzAnimationExample.java) or [`PieceSheetExample`](exercises/src/main/java/jquanta/music/exercises/examples/PieceSheetExample.java).
 - **Whole pieces:** [Add a piece](docs/add_a_piece.md) shows how to add your own, as one text file.
 - **At school:** [For teachers](docs/for_teachers.md) helps you choose an exercise.
 - **Library:** the folder `lib` knows notes, scales, chords, whole pieces and how voices move. The folder `visuals` draws them while they play.
