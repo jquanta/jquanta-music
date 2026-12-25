@@ -216,21 +216,23 @@ final class Tonnetz implements Picture {
 
     private static void drawNotes(Graphics2D g, View view, List<Triangle> all, Moment moment) {
         Chord chord = moment.chord().orElse(null);
-        double size = view.side * 0.15;
         for (Triangle triangle : all) {
             // Every note is the root of exactly one major triangle
             if (triangle.major) {
                 PitchClass name = name(triangle.right, triangle.up);
                 Point2D point = view.point(x(triangle.right, triangle.up), y(triangle.up));
-                boolean sounds = chord != null && chord.hasSoundOf(name);
+                boolean melody = moment.melody().stream().anyMatch(note -> note.pitchClass().soundsLike(name));
+                boolean sounds = melody || chord != null && chord.hasSoundOf(name);
+                // A note of the melody is bigger, so you can follow it
+                double size = view.side * (melody ? 0.21 : 0.15);
                 Ellipse2D circle = new Ellipse2D.Double(point.getX() - size, point.getY() - size, 2 * size, 2 * size);
                 g.setColor(sounds ? Colors.PATH : Color.WHITE);
                 g.fill(circle);
-                g.setColor(sounds ? Colors.PATH : Colors.LINE);
-                g.setStroke(Colors.line(view.side * 0.012));
+                g.setColor(melody ? Color.WHITE : sounds ? Colors.PATH : Colors.LINE);
+                g.setStroke(Colors.line(view.side * (melody ? 0.03 : 0.012)));
                 g.draw(circle);
                 g.setColor(sounds ? Color.WHITE : Colors.TEXT);
-                g.setFont(Colors.font(view.side * 0.14, true));
+                g.setFont(Colors.font(view.side * (melody ? 0.19 : 0.14), true));
                 Colors.center(g, name.toString(), point.getX(), point.getY());
             }
         }

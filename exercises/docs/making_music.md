@@ -192,6 +192,16 @@ map.show();
 
 Now the chords are triangles, and you see which ones are neighbors. [A walk over Euler's map](level-2/2_eulers_map/eulers_map.md) explains it.
 
+**A melody on top:** a chord sounds all at once, but `addAt` adds notes at a beat that you choose. Put this before `map.show()`, and import `Note`. On the map, you can follow the big dots:
+
+```java
+Note[] melody = {PitchClass.C.inOctave(5), PitchClass.E.inOctave(5),
+        PitchClass.B.inOctave(4), PitchClass.G.inOctave(4)};
+for (int i = 0; i < melody.length; i++) {
+    map.addAt(i, 1, melody[i]);
+}
+```
+
 ## A whole piece
 
 The library has whole pieces too, with all their voices. Put these lines in a `main`, and import `Piece` and `Pieces` from `jquanta.music.pieces`, and `PieceSound` and `PieceSheet` from `jquanta.music.visuals`:

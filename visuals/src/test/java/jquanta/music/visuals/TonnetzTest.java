@@ -1,5 +1,6 @@
 package jquanta.music.visuals;
 
+import jquanta.common.sound.Instrument;
 import jquanta.music.Chord;
 import jquanta.music.ChordQuality;
 import jquanta.music.Note;
@@ -7,6 +8,7 @@ import jquanta.music.PitchClass;
 import jquanta.music.visuals.Tonnetz.Triangle;
 import org.junit.jupiter.api.Test;
 
+import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.util.List;
 import java.util.Optional;
@@ -14,6 +16,7 @@ import java.util.stream.Stream;
 
 import static jquanta.music.PitchClass.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TonnetzTest {
@@ -66,19 +69,64 @@ public class TonnetzTest {
                 new Tonnetz().chordAt(560, 280, 1120, 560, List.of(step(Chord.minor(E)))));
     }
 
+    /** A broken chord sounds above a long one, also with another instrument. The next chord doesn't move. */
+    @Test
+    public void testNotesSoundTogetherWithTheChords() {
+        TonnetzAnimation map = new TonnetzAnimation("Broken chords", 90);
+        map.add(4, Chord.minor(A), List.of(A.inOctave(2), A.inOctave(3)));
+        map.addAt(0, 1, A.inOctave(4));
+        // This one goes on during the next chord
+        map.addAt(1, 5, C.inOctave(5), E.inOctave(5));
+        map.add(4, Chord.minor(D), List.of(D.inOctave(2), D.inOctave(3)));
+        for (int i = 0; i < 2; i++) {
+            assertEquals(List.of(45, 57, 69), map.notesAt(0.5));
+            assertEquals(List.of(45, 57, 72, 76), map.notesAt(3.5));
+            assertEquals(List.of(38, 50, 72, 76), map.notesAt(4.5));
+            assertEquals(List.of(38, 50), map.notesAt(6.5));
+            assertEquals(List.of(), map.notesAt(8));
+            map.setInstrument(Instrument.STRINGS);
+        }
+        assertThrows(IllegalArgumentException.class, () -> map.addAt(0, 1));
+        assertThrows(IllegalArgumentException.class, () -> map.addAt(-1, 1, A.inOctave(4)));
+        assertThrows(IllegalArgumentException.class, () -> map.addAt(0, 0, A.inOctave(4)));
+        // A mistake adds nothing
+        assertEquals(List.of(45, 57, 69), map.notesAt(0.5));
+    }
+
+    /** The dot of a melody note is bigger, but only while it sounds. */
+    @Test
+    public void testTheMelodyStandsOut() {
+        TonnetzAnimation map = new TonnetzAnimation("Broken chords", 90);
+        map.add(4, Chord.minor(A));
+        int without = dots(map, 0.5);
+        map.addAt(0, 1, C.inOctave(5));
+        assertTrue(dots(map, 0.5) > without, dots(map, 0.5) + " and " + without);
+        assertEquals(without, dots(map, 1.5));
+    }
+
+    /** How many points of the picture have the color of a note that sounds. */
+    private static int dots(TonnetzAnimation map, double beat) {
+        return count(map, beat, Colors.PATH);
+    }
+
+    private static int count(TonnetzAnimation map, double beat, Color color) {
+        BufferedImage image = new BufferedImage(1120, 560, BufferedImage.TYPE_INT_RGB);
+        map.draw(image.createGraphics(), 1120, 560, beat);
+        int count = 0;
+        for (int x = 0; x < 1120; x++) {
+            for (int y = 0; y < 560; y++) {
+                count += image.getRGB(x, y) == color.getRGB() ? 1 : 0;
+            }
+        }
+        return count;
+    }
+
     @Test
     public void testTheAnimationDrawsWhatSounds() {
         TonnetzAnimation map = new TonnetzAnimation("A walk", 90);
         map.add(2, Chord.major(C));
         map.add(2, Chord.minor(E));
-        BufferedImage image = new BufferedImage(1120, 560, BufferedImage.TYPE_INT_RGB);
-        map.draw(image.createGraphics(), 1120, 560, 0.5);
-        int now = 0;
-        for (int x = 0; x < 1120; x++) {
-            for (int y = 0; y < 560; y++) {
-                now += image.getRGB(x, y) == Colors.NOW.getRGB() ? 1 : 0;
-            }
-        }
+        int now = count(map, 0.5, Colors.NOW);
         // One triangle has this color, and not the whole map
         assertTrue(now > 2000 && now < 12_000, "" + now);
         assertEquals("A walk", map.panel().getAccessibleContext().getAccessibleName());

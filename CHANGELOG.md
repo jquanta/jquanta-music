@@ -29,6 +29,7 @@ Not released yet.
 - `PieceSheet` shows a piece as sheet music, or only its first bars. Four exercises have a picture of it.
 - `ChordQuality` has 23 more kinds of chords, so 34 in total: such as Esus4, Csus2, C5, C6, Cadd9, C9, C7♭9 and C13. [Making your own music](https://jquanta.dev/music/exercises/docs/making_music.html) has the whole list.
 - `setDirection(Direction.DOWN)` makes the voices of `ChordAnimation` and `TonnetzAnimation` go down from chord to chord, and `Direction.UP` makes them go up.
+- `addAt` plays notes together with the chords of `TonnetzAnimation`, such as a melody or a broken chord. Their dots on the map get bigger, so you can follow them.
 - On the circle of fifths, the ball waits during a chord that has no place on the wheel, such as Esus4. Before, it went away.
 - The upper voices of an animation always stay above the lowest one.
 

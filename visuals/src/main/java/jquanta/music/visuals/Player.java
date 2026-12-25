@@ -52,6 +52,8 @@ final class Player implements Turns.Piece {
     private final double beatsPerMinute;
     private final Picture picture;
     private final List<Step> steps = new ArrayList<>();
+    /// Notes that sound together with the chords, such as a melody.
+    private final List<Extra> extras = new ArrayList<>();
 
     private Instrument instrument = Instrument.PIANO;
     private Direction direction = Direction.ANY;
@@ -61,6 +63,14 @@ final class Player implements Turns.Piece {
     private SimpleSound clickedSound;
     /// The window is open, but the first sound isn't there yet.
     private boolean starting;
+
+    /// Notes that are not a step of the music, from a beat until some beats later.
+    private record Extra(double start, double beats, List<Note> notes) {
+
+        boolean soundsAt(double beat) {
+            return beat >= start && beat < start + beats;
+        }
+    }
 
     Player(String title, double beatsPerMinute, Picture picture) {
         this.title = title;
@@ -80,9 +90,15 @@ final class Player implements Turns.Piece {
                         + chord.notes() + ".");
             }
         }
-        double start = sound.beats();
-        sound.add(beats, Note.midi(notes));
+        double start = steps.isEmpty() ? 0 : steps.getLast().end();
+        sound.addAt(start, beats, Note.midi(notes));
         steps.add(new Step(chord, start, beats, List.copyOf(notes)));
+    }
+
+    /// Adds notes that sound together with the chords. The next chord still comes right after the last one.
+    void addAt(double start, double beats, List<Note> notes) {
+        sound.addAt(start, beats, Note.midi(notes));
+        extras.add(new Extra(start, beats, List.copyOf(notes)));
     }
 
     void setDirection(Direction direction) {
@@ -92,7 +108,13 @@ final class Player implements Turns.Piece {
     void setInstrument(Instrument instrument) {
         this.instrument = instrument;
         this.sound = new SimpleSound(instrument, beatsPerMinute);
-        steps.forEach(step -> sound.add(step.beats(), Note.midi(step.notes())));
+        steps.forEach(step -> sound.addAt(step.start(), step.beats(), Note.midi(step.notes())));
+        extras.forEach(extra -> sound.addAt(extra.start(), extra.beats(), Note.midi(extra.notes())));
+    }
+
+    /// The numbers of the notes that sound at this beat.
+    List<Integer> notesAt(double beat) {
+        return sound.notesAt(beat);
     }
 
     List<Step> steps() {
@@ -164,8 +186,10 @@ final class Player implements Turns.Piece {
         Colors.smooth(g);
         g.setColor(Colors.BACKGROUND);
         g.fillRect(0, 0, width, height);
-        List<Integer> down = clicked != null ? clickedSound.notesAt(clickedSound.beat()) : sound.notesAt(beat);
-        picture.draw(g, width, height, new Moment(steps, beat, clicked, down));
+        List<Integer> down = clicked != null ? clickedSound.notesAt(clickedSound.beat()) : notesAt(beat);
+        List<Note> melody = clicked != null ? List.of() : extras.stream().filter(extra -> extra.soundsAt(beat))
+                .flatMap(extra -> extra.notes().stream()).toList();
+        picture.draw(g, width, height, new Moment(steps, beat, clicked, down, melody));
     }
 
     private void click(int x, int y, int width, int height) {
