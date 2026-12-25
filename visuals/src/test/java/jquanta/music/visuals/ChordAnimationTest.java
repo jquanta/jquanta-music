@@ -1,6 +1,7 @@
 package jquanta.music.visuals;
 
 import jquanta.common.sound.Instrument;
+import jquanta.music.Arpeggio;
 import jquanta.music.Chord;
 import jquanta.music.ChordQuality;
 import jquanta.music.Direction;
@@ -11,8 +12,10 @@ import org.junit.jupiter.api.Test;
 
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 import javax.swing.JPanel;
 
 import static jquanta.music.PitchClass.*;
@@ -48,6 +51,60 @@ public class ChordAnimationTest {
             }
         }
         return false;
+    }
+
+    private static List<List<Integer>> everyHalfBeat(ChordAnimation music, double from, double to) {
+        List<List<Integer>> notes = new ArrayList<>();
+        for (double beat = from; beat < to; beat += 0.5) {
+            notes.add(music.notesAt(beat + 0.25));
+        }
+        return notes;
+    }
+
+    /** Four notes up and back are seven notes, and the last one is longer: eight halves of a beat. */
+    @Test
+    public void testAnArpeggioPlaysOneNoteAtATime() {
+        ChordAnimation music = new ChordAnimation("Broken chords", Scale.minor(A), 100);
+        Chord chord = Chord.minor(A);
+        music.addArpeggio(4, chord, List.of(A.inOctave(2), A.inOctave(3)), chord.notesFrom(A.inOctave(4), 4), Arpeggio.UP_AND_DOWN);
+        music.add(4, Chord.minor(D), List.of(D.inOctave(3)));
+        assertEquals(Stream.of(69, 72, 76, 81, 76, 72, 69, 69).map(note -> List.of(45, 57, note)).toList(), everyHalfBeat(music, 0, 4));
+        assertEquals(List.of(50), music.notesAt(4));
+        assertTrue(differ(picture(music, 0.25), picture(music, 0.75)));
+    }
+
+    /** The notes that Java chooses are the same as in the chord that sounds all at once, and so is the way to the next chord. */
+    @Test
+    public void testAnArpeggioHasTheSameVoicesAsAChord() {
+        ChordAnimation together = new ChordAnimation("Together", Scale.minor(A), 100);
+        ChordAnimation broken = new ChordAnimation("Broken", Scale.minor(A), 100);
+        for (ChordAnimation music : List.of(together, broken)) {
+            music.setDirection(Direction.DOWN);
+        }
+        for (Chord chord : List.of(Chord.minor(A), Chord.minor(D), new Chord(B, ChordQuality.HALF_DIMINISHED_SEVENTH), Chord.major(E))) {
+            double start = together.steps().size() * 4;
+            together.add(4, chord);
+            broken.addArpeggio(4, chord, Arpeggio.UP);
+            List<Integer> all = together.notesAt(start);
+            for (int i = 0; i < 4; i++) {
+                int next = i < 3 ? all.get(i + 1) : all.get(1) + 12;
+                assertEquals(List.of(all.getFirst(), next), broken.notesAt(start + i));
+            }
+        }
+    }
+
+    @Test
+    public void testAMistakeInAnArpeggioAddsNothing() {
+        ChordAnimation music = new ChordAnimation("Nothing", C_MAJOR, 100);
+        Chord c = Chord.major(C);
+        List<Note> low = List.of(C.inOctave(3));
+        List<Note> high = c.notesFrom(C.inOctave(4), 4);
+        assertThrows(IllegalArgumentException.class, () -> music.addArpeggio(4, c, low, List.of(), Arpeggio.UP));
+        assertThrows(IllegalArgumentException.class, () -> music.addArpeggio(4, c, List.of(), high, Arpeggio.UP));
+        assertThrows(IllegalArgumentException.class, () -> music.addArpeggio(4, c, low, List.of(D.inOctave(4)), Arpeggio.UP));
+        assertThrows(IllegalArgumentException.class, () -> music.addArpeggio(0, c, low, high, Arpeggio.UP));
+        assertEquals(List.of(), music.steps());
+        assertEquals(List.of(), music.notesAt(0));
     }
 
     @Test

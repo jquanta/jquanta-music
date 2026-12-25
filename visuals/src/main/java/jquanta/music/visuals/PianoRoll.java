@@ -6,8 +6,10 @@ import java.awt.Shape;
 import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
+import java.util.IntSummaryStatistics;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Stream;
 import jquanta.music.Note;
 
 /// Draws the notes on a piano that stands on its side: high notes are at the top, and time goes to the right. Each voice has
@@ -19,6 +21,9 @@ final class PianoRoll {
     static final double PIANO_WIDTH = 58;
     /// A note fills this part of its time. The rest is for the line to the next note.
     private static final double BAR = 0.72;
+    /// Notes on top of the chords have no lines between them, so they need less space.
+    private static final double EXTRA_BAR = 0.9;
+    private static final Color EXTRA = Colors.voice(3);
     private static final Set<Integer> BLACK_KEYS = Set.of(1, 3, 6, 8, 10);
 
     private PianoRoll() {
@@ -48,8 +53,10 @@ final class PianoRoll {
         List<Step> steps = moment.steps();
         double beat = moment.beat();
         List<Integer> down = moment.down();
-        int lowest = steps.stream().flatMap(step -> step.notes().stream()).mapToInt(Note::midi).min().orElse(60) - 2;
-        int highest = steps.stream().flatMap(step -> step.notes().stream()).mapToInt(Note::midi).max().orElse(72) + 2;
+        IntSummaryStatistics keys = Stream.concat(steps.stream().map(Step::notes), moment.extras().stream().map(Extra::notes))
+                .flatMap(List::stream).mapToInt(Note::midi).summaryStatistics();
+        int lowest = keys.getCount() == 0 ? 58 : keys.getMin() - 2;
+        int highest = keys.getCount() == 0 ? 74 : keys.getMax() + 2;
         lowest = Math.min(lowest, down.stream().min(Integer::compare).orElse(lowest));
         highest = Math.max(highest, down.stream().max(Integer::compare).orElse(highest));
         double row = area.getHeight() / (highest - lowest + 1);
@@ -70,6 +77,14 @@ final class PianoRoll {
         for (int i = 0; i < steps.size(); i++) {
             Step next = i + 1 < steps.size() ? steps.get(i + 1) : null;
             drawStep(g, steps.get(i), next, beat, time, area.getMaxY() + lowest * row, row);
+        }
+        for (Extra extra : moment.extras()) {
+            double x = time.x(extra.start());
+            double width = extra.beats() * time.beatWidth() * EXTRA_BAR;
+            for (Note note : extra.notes()) {
+                drawBar(g, new Rectangle2D.Double(x, area.getMaxY() + (lowest - note.midi() - 1) * row, width, row), note, EXTRA,
+                        extra.soundsAt(beat), beat >= extra.end());
+            }
         }
         double now = time.x(beat);
         g.setColor(Colors.PATH);
@@ -109,19 +124,26 @@ final class PianoRoll {
                 g.setStroke(Colors.line(Math.min(row * 0.22, 4)));
                 g.draw(new Line2D.Double(x + width, y + row / 2, time.x(step.end()), nextY + row / 2));
             }
-            Shape bar = new RoundRectangle2D.Double(x, y + row * 0.06, width, row * 0.88, row * 0.5, row * 0.5);
-            g.setColor(sounds || beat < step.start() ? color : new Color(color.getRed(), color.getGreen(), color.getBlue(), 150));
-            g.fill(bar);
-            if (sounds) {
-                g.setColor(Colors.NOW);
-                g.setStroke(Colors.line(2.5));
-                g.draw(bar);
-            }
-            g.setColor(Color.WHITE);
-            g.setFont(Colors.font(Math.clamp(row * 0.72, 6, 15), true));
-            if (g.getFontMetrics().stringWidth(note.toString()) < width - 4) {
-                Colors.center(g, note.toString(), x + width / 2, y + row / 2);
-            }
+            drawBar(g, new Rectangle2D.Double(x, y, width, row), note, color, sounds, beat >= step.end());
+        }
+    }
+
+    /// One note. It has a border while it sounds, and is lighter when it is over.
+    private static void drawBar(Graphics2D g, Rectangle2D place, Note note, Color color, boolean sounds, boolean over) {
+        double row = place.getHeight();
+        Shape bar = new RoundRectangle2D.Double(place.getX(), place.getY() + row * 0.06, place.getWidth(), row * 0.88, row * 0.5,
+                row * 0.5);
+        g.setColor(over ? new Color(color.getRed(), color.getGreen(), color.getBlue(), 150) : color);
+        g.fill(bar);
+        if (sounds) {
+            g.setColor(Colors.NOW);
+            g.setStroke(Colors.line(2.5));
+            g.draw(bar);
+        }
+        g.setColor(Color.WHITE);
+        g.setFont(Colors.font(Math.clamp(row * 0.72, 6, 15), true));
+        if (g.getFontMetrics().stringWidth(note.toString()) < place.getWidth() - 4) {
+            Colors.center(g, note.toString(), place.getCenterX(), place.getCenterY());
         }
     }
 }
