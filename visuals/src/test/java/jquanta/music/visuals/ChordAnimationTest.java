@@ -1,13 +1,18 @@
 package jquanta.music.visuals;
 
 import jquanta.common.sound.Instrument;
+import jquanta.music.Accidental;
 import jquanta.music.Arpeggio;
 import jquanta.music.Chord;
 import jquanta.music.ChordQuality;
 import jquanta.music.Direction;
+import jquanta.music.Interval;
+import jquanta.music.Letter;
 import jquanta.music.Note;
+import jquanta.music.PitchClass;
 import jquanta.music.Progression;
 import jquanta.music.Scale;
+import jquanta.music.ScaleKind;
 import org.junit.jupiter.api.Test;
 
 import java.awt.Graphics2D;
@@ -15,6 +20,7 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import javax.swing.JPanel;
 
@@ -266,6 +272,59 @@ public class ChordAnimationTest {
         assertEquals(Optional.empty(), wheel.chordAt(0, -110, 0, 0, 100));
         // In G♭ major, the bottom of the wheel is called G♭
         assertEquals(Optional.of(Chord.major(G_FLAT)), new ChordWheel(Scale.major(G_FLAT)).chordAt(0, 90, 0, 0, 100));
+    }
+
+    /** The chords get smaller, to make room for the sharps and flats around them. */
+    @Test
+    public void testAClickFindsTheChordInsideTheKeySignatures() {
+        ChordWheel wheel = new ChordWheel(C_MAJOR);
+        wheel.addSignatures();
+        assertEquals(Optional.empty(), wheel.chordAt(0, -90, 0, 0, 100));
+        assertEquals(Optional.of(Chord.major(C)), wheel.chordAt(0, -90 * 0.76, 0, 0, 100));
+        assertEquals(Optional.of(Chord.minor(A)), wheel.chordAt(0, -60 * 0.76, 0, 0, 100));
+    }
+
+    /** The sharps and flats belong to the name that you read next to them. */
+    @Test
+    public void testTheKeySignatures() {
+        assertEquals(List.of(C, G, D, A, E, B, F_SHARP, D_FLAT, A_FLAT, E_FLAT, B_FLAT, F), signatures(C_MAJOR));
+        assertEquals(G_FLAT, signatures(Scale.major(G_FLAT)).get(6));
+        assertEquals(C_SHARP, signatures(Scale.major(F_SHARP)).get(7));
+        // G♯ is a chord of C♯ major, but a key with eight sharps doesn't exist
+        assertEquals(A_FLAT, signatures(Scale.major(C_SHARP)).get(8));
+    }
+
+    private static List<PitchClass> signatures(Scale key) {
+        ChordWheel wheel = new ChordWheel(key);
+        return IntStream.range(0, 12).mapToObj(wheel::signature).toList();
+    }
+
+    @Test
+    public void testTheKeySignaturesAreInThePicture() {
+        ChordAnimation music = fourChords();
+        BufferedImage without = picture(music, 2);
+        music.addKeySignatures();
+        BufferedImage with = picture(music, 2);
+        // At the top, in the corner next to the clef: the key of the music is blue
+        assertEquals(Colors.IN_KEY.getRGB(), with.getRGB(244, 40));
+        assertFalse(without.getRGB(244, 40) == with.getRGB(244, 40));
+    }
+
+    /** All keys with up to seven sharps or flats. */
+    @Test
+    public void testThePictureOfEveryKey() {
+        PitchClass major = new PitchClass(Letter.C, Accidental.FLAT);
+        for (int i = 0; i < 15; i++) {
+            PitchClass minor = major.minus(Interval.MINOR_THIRD);
+            for (Scale key : List.of(Scale.major(major), Scale.minor(minor), new Scale(minor, ScaleKind.HARMONIC_MINOR))) {
+                ChordAnimation music = new ChordAnimation(key.toString(), key, 100);
+                key.chords().forEach(chord -> music.add(1, chord));
+                music.addKeySignatures();
+                picture(music, 4);
+            }
+            major = major.plus(Interval.PERFECT_FIFTH);
+        }
+        assertEquals(new PitchClass(Letter.G, Accidental.SHARP), major);
     }
 
     /** What is in the window can be made and drawn without a screen. */

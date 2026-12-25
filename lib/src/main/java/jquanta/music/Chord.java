@@ -37,12 +37,24 @@ public record Chord(PitchClass root, ChordQuality quality) {
             return Optional.empty();
         }
         for (ChordQuality quality : ChordQuality.values()) {
-            List<PitchClass> chord = quality.intervals().stream().map(notes.getFirst()::plus).toList();
-            if (chord.equals(notes)) {
+            if (fits(quality, notes)) {
                 return Optional.of(new Chord(notes.getFirst(), quality));
             }
         }
         return Optional.empty();
+    }
+
+    /// Are these the notes of this kind of chord? It only looks at the distances. If you make the chord first, that goes wrong on a
+    /// B♯: some kinds of chords would need a note with three sharps there.
+    private static boolean fits(ChordQuality quality, List<PitchClass> notes) {
+        List<Interval> intervals = quality.intervals();
+        PitchClass root = notes.getFirst();
+        return intervals.size() == notes.size() && IntStream.range(0, notes.size()).allMatch(i -> {
+            PitchClass note = notes.get(i);
+            int semitones = note.semitonesAboveC() - root.semitonesAboveC();
+            return note.letter() == root.letter().plus(intervals.get(i).steps())
+                    && Math.floorMod(semitones - intervals.get(i).semitones(), Interval.OCTAVE.semitones()) == 0;
+        });
     }
 
     /// The names of the notes, from the root up.
