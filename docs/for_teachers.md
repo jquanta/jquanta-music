@@ -1,6 +1,6 @@
 # For teachers: choose a music exercise
 
-**Seven exercises in which students discover harmony by programming it, and by listening. This page helps you choose one, prepare it and discuss it.**
+**Eight exercises in which students discover harmony by programming it, and by listening. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers](https://jquanta.dev/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
 
@@ -34,6 +34,7 @@ Short on time? After the step in the last column, students have the answer to th
 | [1. The chord that wants to go home](../exercises/docs/level-2/1_going_home/going_home.md) | The chord V7, the leading note, the tritone | Types from a library, streams, giving a method to another method | Step 3 |
 | [2. A walk over Euler's map](../exercises/docs/level-2/2_eulers_map/eulers_map.md) | Changing key, chords that share notes | `Map`, `Queue`, finding the shortest way | Step 3 |
 | [3. Why 12 keys?](../exercises/docs/level-2/3_twelve_keys/twelve_keys.md) | Octaves and fifths, tuning. Powers and logarithms | Loops, `Math`, a chart | Step 4 |
+| [4. One pattern, a whole piece](../exercises/docs/level-2/4_one_pattern/one_pattern.md) | Broken chords, tension in a whole piece, a pedal point | Arrays, going through pairs, charts | Step 5 |
 
 ### Level 3: from about 17 years old
 
@@ -47,7 +48,7 @@ Short on time? After the step in the last column, students have the answer to th
 **Do these first:** it helps to do
 
 - Four chords before all the others
-- The chord that wants to go home before A walk over Euler's map, and before Four voices, like Bach
+- The chord that wants to go home before A walk over Euler's map, before One pattern, a whole piece, and before Four voices, like Bach
 
 Why 12 keys? and Why do some chords clash? also fit in a maths or a physics lesson.
 
@@ -60,6 +61,7 @@ Why 12 keys? and Why do some chords clash? also fit in a maths or a physics less
 | The chord that wants to go home | Sing a song together, and stop one note too early | Nothing |
 | A walk over Euler's map | Draw the map on the floor. Three students stand on the notes of a chord. For the next chord, only one may move | Chalk, a large floor |
 | Why 12 keys? | Look inside a piano, and measure two strings that are an octave apart. Is one twice as long? Why not exactly? | A piano |
+| One pattern, a whole piece | Five students each get one note. They play or sing in the order of the pattern, and change their notes when you say so | Five instruments, five bells, or a piano |
 | Four voices, like Bach | Sing the four voices of the best row, with one group for each color | The program, and four groups that dare |
 | Why do some chords clash? | Sing one long note together. Then let half of the class slide up very slowly | Nothing |
 
@@ -75,6 +77,7 @@ Why 12 keys? and Why do some chords clash? also fit in a maths or a physics less
 
 **Can you put music in numbers?**
 
+- **One pattern, a whole piece, step 5:** the chart shows two peaks. Do you hear them too, if you don't look at the chart?
 - **The chord that wants to go home, step 4:** why 1 point for a tritone, and not 2? How would you find out which one is better?
 - **Four voices, like Bach, step 5:** the best row has the smallest number. Is it also the most beautiful one? What would you count?
 - **Bright or dark?, step 3:** somebody has 7 of 10 right. Would you believe that they hear it? What would you do to be more sure?
