@@ -3,7 +3,6 @@ package jquanta.music.visuals;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeSet;
 import java.util.stream.Stream;
 import jquanta.common.sound.Clef;
 import jquanta.common.sound.SheetMusic;
@@ -27,8 +26,7 @@ public final class PieceSheet {
 
     /// The whole piece.
     ///
-    /// A note with a fermata has the sign of it, and sounds twice as long, just like in [PieceSound]. But sheet music can't wait
-    /// at a rest. So above a rest with a fermata, it only says "hold".
+    /// A note or a rest with a fermata has the sign of it, and lasts twice as long, just like in [PieceSound].
     public static SheetMusic of(Piece piece) {
         return of(piece, piece.title(), piece.beats());
     }
@@ -60,33 +58,31 @@ public final class PieceSheet {
         }
         // A piano has no names before its staves, and one player doesn't need a name either
         boolean named = staves.size() > 1 && !staves.keySet().stream().allMatch(name -> name.endsWith(" hand"));
-        // Often all voices have the fermata, but the word comes only once
-        TreeSet<Double> heldRests = new TreeSet<>();
         staves.forEach((name, voices) -> {
             SheetMusic.Staff staff = sheet.addStaff(named ? name : "", clef(voices));
             for (Voice voice : voices) {
+                // One rest is enough for the whole staff, so only the first voice writes them
+                boolean first = voice == voices.getFirst();
                 for (TimedNotes moment : voice.notes()) {
                     double beats = Math.min(moment.end(), end) - moment.start();
                     if (beats <= 0) {
                         break;
                     }
-                    boolean held = moment.held() && moment.end() <= end;
-                    if (!moment.isRest()) {
+                    if (moment.isRest() && !first) {
+                        continue;
+                    }
+                    if (moment.isRest()) {
+                        staff.addRest(beats * quarters);
+                    } else {
                         String[] notes = moment.notes().stream().map(Note::toString).toArray(String[]::new);
                         staff.addAt(moment.start() * quarters, beats * quarters, notes);
-                        if (held) {
-                            staff.hold();
-                        }
-                    } else if (held) {
-                        heldRests.add(moment.start() * quarters);
+                    }
+                    if (moment.held() && moment.end() <= end) {
+                        staff.hold();
                     }
                 }
             }
-            if (staff.beats() < end * quarters) {
-                staff.addRest(end * quarters - staff.beats());
-            }
         });
-        heldRests.forEach(beat -> sheet.addText(beat, "hold"));
         if (end < piece.beats()) {
             sheet.noEndLine();
         }
@@ -102,8 +98,15 @@ public final class PieceSheet {
         return key.tonic() + (key.kind() == ScaleKind.MAJOR ? "" : "m");
     }
 
-    /// Low voices get a bass clef, and all others a treble clef. Sheet music doesn't have the clef of the viola.
+    /// The clef that the file names for the first voice. Without one, or with one that sheet music doesn't have, low voices get a
+    /// bass clef, and all others a treble clef.
     private static Clef clef(List<Voice> voices) {
+        String named = voices.getFirst().clef();
+        for (Clef clef : Clef.values()) {
+            if (clef.name().equalsIgnoreCase(named)) {
+                return clef;
+            }
+        }
         double average = voices.stream().flatMap(voice -> voice.notes().stream()).flatMap(moment -> moment.notes().stream())
                 .mapToInt(Note::midi).average().orElse(MIDDLE_C);
         return average >= MIDDLE_C - 1 ? Clef.TREBLE : Clef.BASS;

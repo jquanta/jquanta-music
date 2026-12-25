@@ -209,6 +209,11 @@ give them the same name up to a comma:
 <code>name=&quot;Left hand, high notes&quot;</code> and
 <code>name=&quot;Left hand, low notes&quot;</code>. More than two on one staff
 don&#39;t fit.</p>
+<p>The line of a voice can also name its clef:
+<code>V:3 clef=alto name=&quot;Viola&quot;</code>. You can use
+<code>treble</code>, <code>alto</code> and <code>bass</code>. Without a
+clef, <code>PieceSheet</code> chooses one: treble for high notes, and
+bass for low ones.</p>
 <p><code>Pieces.byComposer()</code> and <code>Pieces.byGenre()</code>
 give you all pieces in groups.</p>
 <h2 id="the-lines-at-the-top">The lines at the top</h2>
@@ -321,8 +326,8 @@ until the end of the bar</td>
 <td>The end of a bar, and the end of the piece</td>
 </tr>
 <tr>
-<td><code>!fermata!C</code></td>
-<td>A note that is held for longer</td>
+<td><code>!fermata!C</code> <code>!fermata!z</code></td>
+<td>A note or a rest that is held for longer</td>
 </tr>
 <tr>
 <td><code>C | DEFG | ABc |]</code></td>

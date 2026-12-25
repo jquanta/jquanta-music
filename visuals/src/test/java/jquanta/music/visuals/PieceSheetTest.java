@@ -4,7 +4,9 @@ import org.junit.jupiter.api.Test;
 
 import java.awt.image.BufferedImage;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import jquanta.common.sound.Clef;
 import jquanta.common.sound.Instrument;
@@ -65,9 +67,10 @@ public class PieceSheetTest {
         expected.setTime(2, 4);
         expected.setKey("Cm");
         String[] names = {"Violin 1", "Violin 2", "Viola", "Cello"};
+        Clef[] clefs = {Clef.TREBLE, Clef.TREBLE, Clef.ALTO, Clef.BASS};
         String[] notes = {"G4 Eb4 F4 D4", "G4 Eb4 F4 D4", "G3 Eb3 F3 D3", "G2 Eb2 F2 D2"};
         for (int i = 0; i < 4; i++) {
-            SheetMusic.Staff staff = expected.addStaff(names[i], i < 3 ? Clef.TREBLE : Clef.BASS);
+            SheetMusic.Staff staff = expected.addStaff(names[i], clefs[i]);
             String[] four = notes[i].split(" ");
             staff.addRest(0.5);
             staff.add(0.5, four[0]);
@@ -137,27 +140,55 @@ public class PieceSheetTest {
         assertSamePicture(part, PieceSheet.of(piece, 1));
     }
 
-    /// Chopin has a fermata above a rest. Sheet music can't wait there, so it says "hold", and only once.
+    /// Chopin has a fermata above a rest. Every staff has the sign, and nobody plays for twice as long.
     @Test
     public void testARestWithAFermata() {
         SheetMusic expected = new SheetMusic("A test", 100);
         SheetMusic.Staff high = expected.addStaff("1", Clef.TREBLE);
         high.add(2, "C5");
         high.addRest(2);
+        high.hold();
         SheetMusic.Staff low = expected.addStaff("2", Clef.TREBLE);
         low.add(2, "E4");
         low.addRest(2);
-        expected.addText(2, "hold");
+        low.hold();
         SheetMusic actual = PieceSheet.of(piece("4/4", "1/4=100", "C", "[V:1] c2 !fermata!z2 |\n[V:2] E2 !fermata!z2 |"));
         assertSamePicture(expected, actual);
     }
 
-    /// The same notes, but nobody waits at a rest.
-    private static Piece withoutHeldRests(Piece piece) {
-        List<Voice> voices = piece.voices().stream().map(voice -> new Voice(voice.name(), voice.notes().stream()
-                .map(n -> new TimedNotes(n.start(), n.beats(), n.notes(), n.held() && !n.isRest())).toList())).toList();
-        return new Piece(piece.title(), piece.composer(), piece.year(), piece.genre(), piece.source(), piece.beatsPerMinute(),
-                piece.meter(), piece.key(), piece.upbeat(), voices);
+    /// Only the first voice on a staff writes rests, so it needs the fermatas above the rests of the others too.
+    @Test
+    public void testTheFirstVoiceOnAStaffHasAllHeldRests() {
+        for (Piece piece : Pieces.all()) {
+            Map<String, Voice> first = new HashMap<>();
+            for (Voice voice : piece.voices()) {
+                List<TimedNotes> inFirst = first.computeIfAbsent(voice.name().replaceAll(",.*", ""), name -> voice).notes();
+                for (TimedNotes moment : voice.notes()) {
+                    if (moment.isRest() && moment.held()) {
+                        assertTrue(inFirst.contains(moment), piece.title() + ", " + voice.name() + ", beat " + moment.start());
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    public void testTheFileChoosesTheClef() {
+        assertClef(Clef.ALTO, "V:1 clef=alto\nC4 |");
+        assertClef(Clef.BASS, "V:1 clef=bass\nc4 |");
+        assertClef(Clef.TREBLE, "V:1 clef=treble\nC,4 |");
+        // Without a clef, or with one that sheet music doesn't have, the notes choose it
+        assertClef(Clef.TREBLE, "C4 |");
+        assertClef(Clef.BASS, "C,4 |");
+        assertClef(Clef.TREBLE, "V:1 clef=tenor\nC4 |");
+        assertClef(Clef.BASS, "V:1 clef=tenor\nC,4 |");
+    }
+
+    private static void assertClef(Clef clef, String notes) {
+        Piece piece = piece("4/4", "1/4=100", "C", notes);
+        SheetMusic expected = new SheetMusic("A test", 100);
+        expected.addStaff(clef).add(4, piece.voices().getFirst().notes().getFirst().notes().getFirst().toString());
+        assertSamePicture(expected, PieceSheet.of(piece));
     }
 
     /// Every piece fits on paper, and it sounds the same as [PieceSound], also where everybody waits.
@@ -168,7 +199,7 @@ public class PieceSheetTest {
             OnPaper.picture(sheet, WIDTH);
             double quarters = 4.0 / piece.meter().beatNote();
             SimpleSound sound = OnPaper.sound(sheet);
-            SimpleSound expected = PieceSound.of(withoutHeldRests(piece), Instrument.PIANO);
+            SimpleSound expected = PieceSound.of(piece, Instrument.PIANO);
             // A rest at the end counts only in the sheet music
             assertTrue(expected.beats() * quarters < sound.beats() + 1e-6, piece.title());
             assertEquals(piece.beats() * quarters, sheet.beats(), 1e-6, piece.title());
