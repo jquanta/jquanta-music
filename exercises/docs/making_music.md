@@ -171,6 +171,6 @@ It waits until the music of the first window is over. Click **Stop** in the firs
 
 ## Use it in the exercises
 
-- **`SimpleSound`:** [Four chords](level-1/1_four_chords/four_chords.md), [Bright or dark?](level-1/2_bright_or_dark/bright_or_dark.md) and [Three violins, one melody](level-1/3_three_violins/three_violins.md), where notes sound at the same time
+- **`SimpleSound`:** [Four chords](level-1/1_four_chords/four_chords.md), [Bright or dark?](level-1/2_bright_or_dark/bright_or_dark.md) and [Three violins, one melody](level-1/3_three_violins/three_violins.md), where notes sound at the same time. In [How far can you get with four notes?](level-2/5_four_notes/four_notes.md), a whole piece comes from a file
 - **`ChordAnimation`:** [The chord that wants to go home](level-2/1_going_home/going_home.md) and [Four voices, like Bach](level-3/1_four_voices/four_voices.md)
 - **`TonnetzAnimation`:** [A walk over Euler's map](level-2/2_eulers_map/eulers_map.md)
