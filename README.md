@@ -7,6 +7,7 @@
 | [Four chords](exercises/docs/level-1/1_four_chords/four_chords.md) | 1 | Many pop songs use the same four chords. Why do they sound so good together? |
 | [Bright or dark?](exercises/docs/level-1/2_bright_or_dark/bright_or_dark.md) | 1 | Only one key is different. Why does one chord sound bright, and the other one dark? |
 | [Three violins, one melody](exercises/docs/level-1/3_three_violins/three_violins.md) | 1 | How can three violins play the same melody at different times, and still fit? |
+| [Two hands that disagree](exercises/docs/level-1/4_two_hands/two_hands.md) | 1 | Three taps with one hand, two with the other. Each hand is easy, so why is it so hard together? |
 | [The chord that wants to go home](exercises/docs/level-2/1_going_home/going_home.md) | 2 | How can a chord make you wait for the end? |
 | [A walk over Euler's map](exercises/docs/level-2/2_eulers_map/eulers_map.md) | 2 | How do you go to another key, without a bump? |
 | [Why 12 keys?](exercises/docs/level-2/3_twelve_keys/twelve_keys.md) | 2 | Why do the notes start again after 12 keys, and not after 10 or 20? |

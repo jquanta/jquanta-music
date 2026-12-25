@@ -13,6 +13,7 @@ Not released yet.
 - [How far can you get with four notes?](https://jquanta.dev/music/exercises/docs/level-2/5_four_notes/four_notes.html): let a program find the most famous motif in the world, in the opening of Beethoven's Fifth
 - [Can dice write a waltz?](https://jquanta.dev/music/exercises/docs/level-2/6_dice_waltz/dice_waltz.html): play a game of more than 200 years old, count its 46 quadrillion waltzes, and find the secret plan
 - [Sad in tiny steps](https://jquanta.dev/music/exercises/docs/level-3/3_tiny_steps/tiny_steps.html): follow the chords of a famous prelude by Chopin, do an experiment about sad music, and find one of 3 billion slides
+- [Two hands that disagree](https://jquanta.dev/music/exercises/docs/level-1/4_two_hands/two_hands.html): the rhythm 3 against 2. Why is it so hard to tap, and what do you hear if it goes very fast?
 
 ### The pages
 
