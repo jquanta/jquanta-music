@@ -197,6 +197,20 @@ List<Note> right = chord.notesFrom(PitchClass.A.inOctave(4), 4);
 music.addArpeggio(4, chord, left, right, Arpeggio.UP_AND_DOWN);
 ```
 
+## The sharps and flats of every key
+
+On paper, a key has its sharps or flats at the start of every line. Musicians call them the *key signature*. This line puts them around the wheel. Write it above `music.show()`:
+
+```java
+music.addKeySignatures();
+```
+
+![The wheel with all chords, and around it a ring with twelve short staves. At the top, C has no sharps or flats. To the right, every key has one sharp more. To the left, every key has one flat more](making_music_keys.png)
+
+- **Start at the top.** C has no sharps or flats. Every step clockwise is one sharp more, and every step the other way is one flat more. At the bottom they meet: a key with six sharps has the same notes on the piano as one with six flats.
+- **Major and minor share them.** F and Dm are in the same slice, so F major and D minor both have one flat.
+- **Your own key** is blue.
+
 ## See the sheet music too
 
 Put this line above `music.show()`:

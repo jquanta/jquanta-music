@@ -146,6 +146,19 @@ public final class ChordAnimation {
         this.tension = tension;
     }
 
+    /// Adds a ring around the circle of fifths, with the sharps or flats that every key has on paper. Musicians call them the key
+    /// signature. The one of your key is blue.
+    ///
+    /// Every step clockwise from C is one sharp more, and every step the other way is one flat more. A major key and the minor key
+    /// next to it have the same ones: C and Am have none.
+    ///
+    /// ```
+    /// music.addKeySignatures();
+    /// ```
+    public void addKeySignatures() {
+        wheel.addSignatures();
+    }
+
     /// Shows the music as sheet music too, in a window of its own below this one. The notes that sound are red. It opens with
     /// [#show()], and has the names of the chords above it. An arpeggio has the left hand on the lower staff, and the right hand on
     /// the upper one. It is always in 4/4: four beats in a bar.

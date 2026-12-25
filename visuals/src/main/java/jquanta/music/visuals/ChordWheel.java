@@ -12,21 +12,33 @@ import java.awt.geom.QuadCurve2D;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.IntStream;
+import jquanta.common.sound.Clef;
+import jquanta.common.sound.SheetMusic;
 import jquanta.music.Chord;
 import jquanta.music.ChordQuality;
 import jquanta.music.Interval;
 import jquanta.music.PitchClass;
 import jquanta.music.Progression;
 import jquanta.music.Scale;
+import jquanta.music.ScaleKind;
 
 /// Draws the circle of fifths. Each step clockwise is a perfect fifth up. Outside are the major chords, then the minor chords
 /// that share the most notes with them, and inside the diminished ones. The chords of one key are always next to each other.
+///
+/// Around the chords, there can be one more ring, with the sharps or flats of every key.
 final class ChordWheel {
 
     private static final List<PitchClass> CIRCLE = List.of(C, G, D, A, E, B, F_SHARP, D_FLAT, A_FLAT, E_FLAT, B_FLAT, F);
     private static final double SECTOR = 360.0 / CIRCLE.size();
 
-    /// The rings from the outside to the inside. The radius is a part of the radius of the whole wheel.
+    /// With the ring of sharps and flats, the chords get this part of the radius.
+    private static final double CHORDS = 0.76;
+    /// The middle of the ring of sharps and flats, and how high a staff is, as parts of the radius.
+    private static final double SIGNATURE = 0.885;
+    private static final double STAFF = 0.085;
+
+    /// The rings from the outside to the inside. The radius is a part of the radius of all chords together.
     enum Ring {
         MAJOR(ChordQuality.MAJOR, 1.00, 0.74, 0.115),
         MINOR(ChordQuality.MINOR, 0.74, 0.50, 0.085),
@@ -60,13 +72,24 @@ final class ChordWheel {
     }
 
     private final Scale key;
+    private boolean signatures;
 
     ChordWheel(Scale key) {
         this.key = key;
     }
 
+    void addSignatures() {
+        signatures = true;
+    }
+
     /// Draws the wheel, the way through the chords, and the chord of this moment.
-    void draw(Graphics2D g, double centerX, double centerY, double radius, Moment moment) {
+    void draw(Graphics2D g, double centerX, double centerY, double wholeRadius, Moment moment) {
+        double radius = chordRadius(wholeRadius);
+        if (signatures) {
+            for (int sector = 0; sector < CIRCLE.size(); sector++) {
+                drawSignature(g, sector, centerX, centerY, wholeRadius);
+            }
+        }
         Chord now = moment.chord().orElse(null);
         for (Ring ring : Ring.values()) {
             for (int sector = 0; sector < CIRCLE.size(); sector++) {
@@ -89,16 +112,50 @@ final class ChordWheel {
         Chord chord = nameInKey(place.ring.chord(place.sector));
         Optional<Integer> degree = key.degreeOf(chord);
         Color color = isAt(place, now) ? Colors.NOW : degree.isEmpty() ? Colors.OTHER : degree.get() == 1 ? Colors.HOME : Colors.IN_KEY;
-        double outside = place.ring.outside * radius;
-        double inside = place.ring.inside * radius;
-        double start = 90 - place.sector * SECTOR - SECTOR / 2;
-        Area area = new Area(new Arc2D.Double(x - outside, y - outside, 2 * outside, 2 * outside, start, SECTOR, Arc2D.PIE));
-        area.subtract(new Area(new Ellipse2D.Double(x - inside, y - inside, 2 * inside, 2 * inside)));
+        Area area = area(place.sector, x, y, place.ring.inside * radius, place.ring.outside * radius);
         g.setColor(color);
         g.fill(area);
         g.setColor(Color.WHITE);
         g.setStroke(Colors.line(radius * 0.008));
         g.draw(area);
+    }
+
+    /// One sector of a ring.
+    private static Area area(int sector, double x, double y, double inside, double outside) {
+        double start = 90 - sector * SECTOR - SECTOR / 2;
+        Area area = new Area(new Arc2D.Double(x - outside, y - outside, 2 * outside, 2 * outside, start, SECTOR, Arc2D.PIE));
+        area.subtract(new Area(new Ellipse2D.Double(x - inside, y - inside, 2 * inside, 2 * inside)));
+        return area;
+    }
+
+    /// The sharps or flats of the major key and the minor key in this sector. Those of the key of the music are on blue.
+    private void drawSignature(Graphics2D g, int sector, double x, double y, double radius) {
+        Area area = area(sector, x, y, CHORDS * radius, radius);
+        g.setColor(sector == home() ? Colors.IN_KEY : Color.WHITE);
+        g.fill(area);
+        g.setColor(Colors.LINE);
+        g.setStroke(Colors.line(radius * 0.004));
+        g.draw(area);
+        Point2D middle = at(sector, SIGNATURE, x, y, radius);
+        SheetMusic.drawKey(g, Clef.TREBLE, signature(sector).toString(), middle.getX(), middle.getY(), STAFF * radius);
+    }
+
+    /// The major key whose sharps or flats are in this sector. It has the name of the major chord there. Only if that key would
+    /// need more than seven sharps or flats, it is the same key of the piano with the simpler name: A♭, and not G♯.
+    PitchClass signature(int sector) {
+        PitchClass name = nameInKey(Ring.MAJOR.chord(sector)).root();
+        boolean canBeWritten = Scale.major(name).notes().stream().allMatch(note -> Math.abs(note.accidental().semitones()) <= 1);
+        return canBeWritten ? name : CIRCLE.get(sector);
+    }
+
+    /// The sector of the key of the music. A minor key has the sharps or flats of the major key that is a minor third higher.
+    private int home() {
+        PitchClass major = key.kind() == ScaleKind.MAJOR ? key.tonic() : key.tonic().plus(Interval.MINOR_THIRD);
+        return IntStream.range(0, CIRCLE.size()).filter(sector -> CIRCLE.get(sector).soundsLike(major)).findFirst().orElseThrow();
+    }
+
+    private double chordRadius(double wholeRadius) {
+        return signatures ? CHORDS * wholeRadius : wholeRadius;
     }
 
     private void drawName(Graphics2D g, Place place, double x, double y, double radius, Chord now) {
@@ -181,8 +238,8 @@ final class ChordWheel {
     }
 
     /// The chord at this point of the picture, or nothing.
-    Optional<Chord> chordAt(double pointX, double pointY, double centerX, double centerY, double radius) {
-        double distance = Math.hypot(pointX - centerX, pointY - centerY) / radius;
+    Optional<Chord> chordAt(double pointX, double pointY, double centerX, double centerY, double wholeRadius) {
+        double distance = Math.hypot(pointX - centerX, pointY - centerY) / chordRadius(wholeRadius);
         double degrees = Math.toDegrees(Math.atan2(pointX - centerX, centerY - pointY));
         int sector = Math.floorMod(Math.round(degrees / SECTOR), CIRCLE.size());
         for (Ring ring : Ring.values()) {
@@ -236,16 +293,16 @@ final class ChordWheel {
     }
 
     private static Point2D middle(Place place, double x, double y, double radius) {
-        return at(place, (place.ring.outside + place.ring.inside) / 2, x, y, radius);
+        return at(place.sector, (place.ring.outside + place.ring.inside) / 2, x, y, radius);
     }
 
     /// The point where the way goes through: near the inner side, so that you can still read the name.
     private static Point2D dot(Place place, double x, double y, double radius) {
-        return at(place, place.ring.inside + 0.035, x, y, radius);
+        return at(place.sector, place.ring.inside + 0.035, x, y, radius);
     }
 
-    private static Point2D at(Place place, double part, double x, double y, double radius) {
-        double angle = Math.toRadians(place.sector * SECTOR);
+    private static Point2D at(int sector, double part, double x, double y, double radius) {
+        double angle = Math.toRadians(sector * SECTOR);
         return new Point2D.Double(x + Math.sin(angle) * part * radius, y - Math.cos(angle) * part * radius);
     }
 

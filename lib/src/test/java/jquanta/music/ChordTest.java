@@ -49,6 +49,9 @@ public class ChordTest {
             Chord chord = new Chord(D, quality);
             assertEquals(Optional.of(chord), Chord.of(chord.notes()));
         }
+        // The last chord of C♯ major starts on a B♯, where some kinds of chords can't be written
+        assertEquals("[B♯, D♯, F♯, A♯]", Scale.major(C_SHARP).seventhChord(7).notes().toString());
+        assertEquals(ChordQuality.HALF_DIMINISHED_SEVENTH, Scale.major(C_SHARP).seventhChord(7).quality());
         assertEquals(Optional.empty(), Chord.of(List.of(C, D, E)));
         assertEquals(Optional.empty(), Chord.of(List.of()));
     }

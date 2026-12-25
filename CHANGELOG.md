@@ -31,6 +31,8 @@ Not released yet.
 - `setDirection(Direction.DOWN)` makes the voices of `ChordAnimation` and `TonnetzAnimation` go down from chord to chord, and `Direction.UP` makes them go up.
 - `addArpeggio` plays a chord one note at a time, on the chord wheel and on Euler's map: up, down, or there and back. You can choose the notes for both hands, and `Chord.notesFrom` helps with that.
 - `addScore` opens a second window with the same music as sheet music. The notes that sound are red, on the wheel or the map and on paper at the same time.
+- `addKeySignatures` puts a ring around the circle of fifths, with the sharps or flats that every key has on paper.
+- C♯ major works. Before, asking for its last chord was an error, and so was a `ChordAnimation` in that key.
 - `addAt` plays notes together with the chords of an animation, such as a melody. On the map, the note of now has a bigger dot.
 - On the circle of fifths, the ball waits during a chord that has no place on the wheel, such as Esus4. Before, it went away.
 - The upper voices of an animation always stay above the lowest one.
