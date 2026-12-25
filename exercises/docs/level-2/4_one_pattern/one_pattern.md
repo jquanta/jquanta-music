@@ -285,4 +285,4 @@ The notes are facts. We compared two copies of the piece, typed by different peo
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-**Next:** [Four voices, like Bach](../../level-3/1_four_voices/four_voices.md)
+**Next:** [How far can you get with four notes?](../5_four_notes/four_notes.md)

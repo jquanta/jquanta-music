@@ -10,6 +10,7 @@ Not released yet.
 
 - [Three violins, one melody](https://jquanta.dev/music/exercises/docs/level-1/3_three_violins/three_violins.html): in Pachelbel's Canon, three violins play the same melody at different times. Why does it still fit?
 - [One pattern, a whole piece](https://jquanta.dev/music/exercises/docs/level-2/4_one_pattern/one_pattern.html): one of Bach's best-known pieces is made of one simple pattern. How can that be enough for a whole piece?
+- [How far can you get with four notes?](https://jquanta.dev/music/exercises/docs/level-2/5_four_notes/four_notes.html): let a program find the most famous motif in the world, in the opening of Beethoven's Fifth
 
 ### The pages
 
