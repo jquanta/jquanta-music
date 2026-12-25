@@ -10,6 +10,15 @@ Not released yet.
 
 - [One pattern, a whole piece](https://jquanta.dev/music/exercises/docs/level-2/4_one_pattern/one_pattern.html): one of Bach's best-known pieces is made of one simple pattern. How can that be enough for a whole piece?
 
+### The pages
+
+- [Add a piece](https://jquanta.dev/music/docs/add_a_piece.html): how to add a piece of your own, as one text file.
+
+### The library
+
+- `Pieces` has whole pieces of music, by composer and by genre. The first one is Bach's Prelude in C. Each piece is one text file in abc, and `AbcReader` tells you the line if there is a mistake in it.
+- `PieceSound` plays a whole piece, with all its voices.
+
 ## 0.1.0 (25 December 2026)
 
 The first version: seven exercises about harmony, and three pictures that move with the music.

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Add a piece</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">
+:root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+header { display: none; }
+.home { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; text-decoration: none; }
+.home:hover { border-color: var(--accent); }
+nav:first-of-type { margin-bottom: 1.75rem; }
+nav:last-of-type { margin-top: 3rem; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; border-radius: 10px; }
+table { border-collapse: collapse; margin: 1.25rem 0; width: 100%; display: table; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code); padding: .12em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { font-size: .95em; }
+li { margin: .3rem 0; }
+details { background: var(--box); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .5rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--accent); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+code span.fu, code span.va, code span.ot, code span.op, code span.cn, code span.pp, code span.ex { color: var(--text); }
+code span.kw, code span.cf { color: light-dark(#a3327c, #f08cc8); font-weight: 600; }
+code span.dt, code span.bu, code span.im { color: light-dark(#1f5fa8, #82b7f5); }
+code span.st, code span.ch { color: light-dark(#2f7a36, #8fd396); }
+code span.dv, code span.fl { color: light-dark(#a85a00, #f0b36b); }
+code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
+@media (max-width: 34rem) { h1 { font-size: 1.9rem; } th, td { padding: .45rem .4rem; } table { display: block; overflow-x: auto; } }
+</style>
+  <script>
+    // Light or dark, if you have chosen one on the homepage
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<nav><a class="home" href="../index.html">← JQuanta Music</a></nav>
+<h1 id="add-a-piece">Add a piece</h1>
+<p><strong>Every piece in JQuanta Music is one text file. So you can add
+your own, and you don&#39;t have to change the program.</strong></p>
+<p>The files are written in <strong>abc</strong>, a way to type music
+that people have used for more than 25 years. The letter <code>C</code>
+is the note C. Many programs and websites can show it as sheet music, so
+you can check what you typed.</p>
+<p>This is a whole file:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode abc"><code class="sourceCode abc"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">%abc-2.1</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fl">X:1</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fl">T:Frère Jacques</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fl">C:Traditional</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fl">%%year 1811</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fl">%%genre folk</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fl">S:Typed from memory, only as an example</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fl">Z:Your name</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fl">M:4/4</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fl">L:1/4</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fl">Q:1/4=120</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fl">K:C</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>CDEC <span class="ch">|</span> CDEC <span class="ch">|</span> EFG2 <span class="ch">|</span> EFG2 <span class="ch">|</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>G/A/G/F/ EC <span class="ch">|</span> G/A/G/F/ EC <span class="ch">|</span> CG,C2 <span class="ch">|</span> CG,C2 <span class="ch">|]</span></span></code></pre></div>
+<h2 id="four-steps">Four steps</h2>
+<ol type="1">
+<li><strong>Choose a piece that you may use.</strong> The composer must
+have died long enough ago. In many countries, that&#39;s 70 years. And type
+the notes yourself from an old score: somebody&#39;s file or a new edition
+can have rights of its own.</li>
+<li><strong>Make a file</strong> in
+<code>lib/src/main/resources/jquanta/music/pieces</code>. Its folders
+are the genre and the composer, such as
+<code>classical/bach/prelude_in_c.abc</code>. Is it a new genre or
+composer? Then make a new folder. That&#39;s all.</li>
+<li><strong>Add its name to <code>list.txt</code></strong>, in the same
+folder as the genres: <code>classical/bach/prelude_in_c</code>.</li>
+<li><strong>Run the tests.</strong> They read every file. If a bar has
+too many beats or too few, they tell you which one.</li>
+</ol>
+<p>The tests can&#39;t hear a wrong note. So compare your notes with a
+second score, and listen:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Piece piece <span class="op">=</span> Pieces<span class="op">.</span><span class="fu">get</span><span class="op">(</span><span class="st">&quot;classical/bach/prelude_in_c&quot;</span><span class="op">);</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>PieceSound<span class="op">.</span><span class="fu">of</span><span class="op">(</span>piece<span class="op">,</span> <span class="bu">Instrument</span><span class="op">.</span><span class="fu">PIANO</span><span class="op">).</span><span class="fu">play</span><span class="op">();</span></span></code></pre></div>
+<p><code>Pieces.byComposer()</code> and <code>Pieces.byGenre()</code>
+give you all pieces in groups.</p>
+<h2 id="the-lines-at-the-top">The lines at the top</h2>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it tells</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T:</code></td>
+<td>The title</td>
+<td><code>T:Prelude in C</code></td>
+</tr>
+<tr>
+<td><code>C:</code></td>
+<td>The composer, or <code>Traditional</code></td>
+<td><code>C:Johann Sebastian Bach</code></td>
+</tr>
+<tr>
+<td><code>%%year</code></td>
+<td>The year when it was finished or first printed</td>
+<td><code>%%year 1722</code></td>
+</tr>
+<tr>
+<td><code>%%genre</code></td>
+<td>The kind of music, the same as the folder</td>
+<td><code>%%genre classical</code></td>
+</tr>
+<tr>
+<td><code>S:</code></td>
+<td>Where the notes come from</td>
+<td><code>S:The first edition</code></td>
+</tr>
+<tr>
+<td><code>Z:</code></td>
+<td>Who typed them</td>
+<td><code>Z:Your name</code></td>
+</tr>
+<tr>
+<td><code>M:</code></td>
+<td>The meter: how many beats are in a bar</td>
+<td><code>M:3/4</code></td>
+</tr>
+<tr>
+<td><code>L:</code></td>
+<td>How long a note without a number is</td>
+<td><code>L:1/8</code></td>
+</tr>
+<tr>
+<td><code>Q:</code></td>
+<td>The tempo: here 120 quarter notes in a minute</td>
+<td><code>Q:1/4=120</code></td>
+</tr>
+<tr>
+<td><code>K:</code></td>
+<td>The key: <code>K:G</code> is major, and <code>K:Em</code> is minor.
+This is the last line before the notes</td>
+<td><code>K:Em</code></td>
+</tr>
+</tbody>
+</table>
+<p>All of them are needed. Abc has no line for the year and the genre,
+so those two are our own. Other programs skip them.</p>
+<h2 id="the-notes">The notes</h2>
+<table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C, C c c&#39;</code></td>
+<td>The same note in four octaves. <code>C</code> is the C in the middle
+of the piano</td>
+</tr>
+<tr>
+<td><code>^F _B =F</code></td>
+<td>F sharp, B flat, and F without a sharp or flat. The sign counts
+until the end of the bar</td>
+</tr>
+<tr>
+<td><code>C2 C/ C3/2</code></td>
+<td>Two times as long, half as long, one and a half times as long</td>
+</tr>
+<tr>
+<td><code>z z2 Z</code></td>
+<td>A rest, a longer rest, and a rest of a whole bar</td>
+</tr>
+<tr>
+<td><code>[CEG]2</code></td>
+<td>Three notes together. The length comes after the last bracket</td>
+</tr>
+<tr>
+<td><code>C2- C</code></td>
+<td>A tie: one long note</td>
+</tr>
+<tr>
+<td><code>(3CDE</code></td>
+<td>A triplet: three notes in the time of two</td>
+</tr>
+<tr>
+<td><code>|</code> and <code>|]</code></td>
+<td>The end of a bar, and the end of the piece</td>
+</tr>
+<tr>
+<td><code>!fermata!C</code></td>
+<td>A note that is held for longer</td>
+</tr>
+<tr>
+<td><code>C | DEFG | ABc |]</code></td>
+<td>An upbeat: the first bar may be short. Then the last bar may be
+short too</td>
+</tr>
+<tr>
+<td><code>V:1</code> or <code>[V:1]</code></td>
+<td>What comes next is for voice 1. All voices need the same number of
+bars</td>
+</tr>
+<tr>
+<td><code>% text</code></td>
+<td>Something for people. The program skips it</td>
+</tr>
+</tbody>
+</table>
+<p>Our reader knows only this part of abc. For anything else, such as
+repeats and grace notes, it stops with an error, and tells you the line.
+That&#39;s better than music with the wrong notes. Write a repeat as normal
+bars.</p>
+<p>One thing is stricter than in other programs. Is there a sharp in a
+bar, and the same letter in another octave? Then that one needs a sign
+too, because programs don&#39;t agree about what it is.</p>
+<h2 id="where-the-program-is">Where the program is</h2>
+<ul>
+<li><code>Piece</code> is the music itself. It doesn&#39;t know about
+abc.</li>
+<li><code>AbcReader</code> makes a <code>Piece</code> from the text of a
+file.</li>
+<li><code>Pieces</code> knows the list, and finds the files.</li>
+</ul>
+<p>So if you want to read another kind of file, you write another
+reader. The rest stays the same.</p>
+<p>The rules of abc are on <a href="https://abcnotation.com/wiki/abc:standard:v2.1">abcnotation.com</a>.</p>
+<nav><a class="home" href="../index.html">← JQuanta Music</a></nav>
+</body>
+</html>

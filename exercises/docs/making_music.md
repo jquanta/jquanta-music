@@ -120,6 +120,18 @@ map.show();
 
 Now the chords are triangles, and you see which ones are neighbors. [A walk over Euler's map](level-2/2_eulers_map/eulers_map.md) explains it.
 
+## A whole piece
+
+The library has whole pieces too, with all their voices. Put these lines in a `main`, and import `Piece` and `Pieces` from `jquanta.music.pieces`, and `PieceSound` from `jquanta.music.visuals`:
+
+```java
+Piece piece = Pieces.get("classical/bach/prelude_in_c");
+System.out.println(piece.title() + ", " + piece.bars() + " bars");
+PieceSound.of(piece, Instrument.PIANO).play();
+```
+
+`Pieces.names()` gives you the list. Every piece is a small text file, so you can also [add a piece](../../docs/add_a_piece.md) yourself.
+
 ## It doesn't work!
 
 <details>
