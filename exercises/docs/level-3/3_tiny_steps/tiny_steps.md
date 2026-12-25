@@ -45,7 +45,7 @@ The left hand plays the same chord again and again, and then changes it a little
 
 ![Sheet music of a short bar and the first five bars. The melody at the top has two notes in every bar. Below it, the left hand repeats chords of three notes, and most of the time only one note of the chord changes](tiny_steps_score.png)
 
-For the whole piece, use `PieceSheet.of(PRELUDE).show()`.
+For the whole piece, use `PieceSheet.of(PRELUDE).show()`. `PieceSheet` is in `jquanta.music.visuals`.
 
 Make a list of all chords in bars 1 to 12. Leave out a chord if it's the same as the one before.
 
