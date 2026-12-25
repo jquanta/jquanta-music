@@ -12,9 +12,6 @@ import java.util.stream.IntStream;
 /// @param to   the notes of the second chord, for the same voices in the same order
 public record VoiceLeading(List<Note> from, List<Note> to) {
 
-    /// A voice can move this many semitones when [#smoothest] looks for the best notes.
-    private static final int FARTHEST = 9;
-
     /// Checks that every voice has a note in both chords.
     ///
     /// @throws IllegalArgumentException if there are no voices, or one chord has more notes than the other
@@ -39,32 +36,60 @@ public record VoiceLeading(List<Note> from, List<Note> to) {
             throw new IllegalArgumentException("The chord " + chord + " has " + chord.notes().size() + " notes, but there are only "
                     + from.size() + " voices.");
         }
+        return smoothest(from, chord.notes());
+    }
+
+    /// The same for notes that you choose. For example, you can leave out a note of a chord that has more notes than there are
+    /// voices.
+    ///
+    /// @param from  the notes that sound now, from low to high
+    /// @param names the notes that have to sound next, in any order
+    /// @throws IllegalArgumentException if there are no names or more names than voices, or the first notes are not from low
+    ///                                  to high
+    public static VoiceLeading smoothest(List<Note> from, List<PitchClass> names) {
+        return smoothest(from, names, Direction.ANY);
+    }
+
+    /// The same, but all voices go in one direction, or keep their note. If you choose [Direction#DOWN] for chord after chord,
+    /// you hear the music go down.
+    ///
+    /// @param from      the notes that sound now, from low to high
+    /// @param names     the notes that have to sound next, in any order
+    /// @param direction which way the voices may go
+    /// @throws IllegalArgumentException if there are no names or more names than voices, the first notes are not from low to
+    ///                                  high, or there is no way in this direction
+    public static VoiceLeading smoothest(List<Note> from, List<PitchClass> names, Direction direction) {
+        if (names.isEmpty() || from.size() < names.size()) {
+            throw new IllegalArgumentException("Give 1 to " + from.size() + " names, one for each voice at most, not " + names + ".");
+        }
         if (!from.stream().sorted().toList().equals(from)) {
             throw new IllegalArgumentException("Give the notes from low to high, not as " + from + ".");
         }
         List<VoiceLeading> all = new ArrayList<>();
-        search(from, chord, new ArrayList<>(), all);
+        search(from, names.stream().distinct().toList(), direction, new ArrayList<>(), all);
         return all.stream().min(Comparator.comparingInt(VoiceLeading::movement).thenComparingInt(VoiceLeading::largestLeap))
-                .orElseThrow(() -> new IllegalArgumentException("There is no smooth way from " + from + " to " + chord + "."));
+                .orElseThrow(() -> new IllegalArgumentException("There is no smooth way from " + from + " to " + names + "."));
     }
 
-    /// Tries every note of the chord for the next voice, and then the same for the voices after it.
-    private static void search(List<Note> from, Chord chord, List<Note> chosen, List<VoiceLeading> all) {
+    /// Tries every name for the next voice, and then the same for the voices after it.
+    private static void search(List<Note> from, List<PitchClass> names, Direction direction, List<Note> chosen,
+            List<VoiceLeading> all) {
         int voice = chosen.size();
         if (voice == from.size()) {
-            if (chosen.stream().map(Note::pitchClass).distinct().count() == chord.notes().size()) {
+            if (chosen.stream().map(Note::pitchClass).distinct().count() == names.size()) {
                 all.add(new VoiceLeading(from, chosen));
             }
             return;
         }
         Note now = from.get(voice);
-        for (PitchClass name : chord.notes()) {
+        for (PitchClass name : names) {
             for (int octave = now.octave() - 1; octave <= now.octave() + 1; octave++) {
                 Note next = name.inOctave(octave);
                 boolean higherThanTheLast = chosen.isEmpty() || next.midi() > chosen.getLast().midi();
-                if (higherThanTheLast && next.minus(now).size() <= FARTHEST) {
+                Interval move = next.minus(now);
+                if (higherThanTheLast && move.size() <= direction.farthest() && direction.allows(move.semitones())) {
                     chosen.add(next);
-                    search(from, chord, chosen, all);
+                    search(from, names, direction, chosen, all);
                     chosen.removeLast();
                 }
             }

@@ -51,6 +51,10 @@ public class TonnetzTest {
         assertEquals(Optional.empty(), Tonnetz.closest(new Chord(B, ChordQuality.DIMINISHED), C_MAJOR));
         List<Triangle> walk = Tonnetz.walk(List.of(step(Chord.major(F)), step(new Chord(B, ChordQuality.DIMINISHED))));
         assertEquals(walk.getFirst(), walk.getLast());
+        for (ChordQuality quality : List.of(ChordQuality.SUSPENDED_FOURTH, ChordQuality.POWER,
+                ChordQuality.DOMINANT_SEVENTH_FLAT_FIFTH)) {
+            assertEquals(Optional.empty(), Tonnetz.closest(new Chord(E, quality), C_MAJOR));
+        }
         // G7 is at the triangle of G
         assertEquals(Tonnetz.closest(Chord.major(G), C_MAJOR), Tonnetz.closest(new Chord(G, ChordQuality.DOMINANT_SEVENTH), C_MAJOR));
     }
