@@ -1,10 +1,13 @@
 package jquanta.music.exercises.level1;
 
+import java.awt.Color;
 import java.util.Arrays;
 import java.util.Random;
 
 import jquanta.common.charts.SimpleChart;
+import jquanta.common.sound.Clef;
 import jquanta.common.sound.Instrument;
+import jquanta.common.sound.SheetMusic;
 import jquanta.common.sound.SimpleSound;
 
 /** Solution of the exercise in exercises/docs/level-1/3_three_violins/three_violins.md. */
@@ -29,9 +32,15 @@ public class ThreeViolins {
             {55, 59, 62}, {62, 66, 69}, {55, 59, 62}, {57, 61, 64}
     };
 
+    /** On paper, every part of the melody has its own color. */
+    private static final Color[] COLORS = {
+            new Color(0xC97A00), new Color(0x2F6FB5), new Color(0x3F8A2E), new Color(0xB8431F)
+    };
+
     public static void main(String[] args) {
         // Three violins, each one 8 beats after the one before it
         canon(8).play();
+        sheet().show();
 
         for (int part = 0; part < MELODY.length; part++) {
             System.out.println("Part " + (part + 1) + ": " + howManyFit(MELODY[part], 0) + " of "
@@ -70,6 +79,27 @@ public class ThreeViolins {
             addViolin(sound, violin * late);
         }
         return sound;
+    }
+
+    /** The first 10 bars as sheet music. Then the first violin is ready with its four parts. */
+    static SheetMusic sheet() {
+        SheetMusic sheet = new SheetMusic("Pachelbel's Canon, the start", BEATS_PER_MINUTE);
+        sheet.setKey("D");
+        for (int violin = 1; violin <= 3; violin++) {
+            SheetMusic.Staff staff = sheet.addStaff("Violin " + violin, Clef.TREBLE);
+            staff.addRest(8 * violin);
+            for (int part = 0; part <= 4 - violin; part++) {
+                staff.setColor(staff.beats(), 8, COLORS[part]);
+                for (int key : MELODY[part]) {
+                    staff.add(8.0 / MELODY[part].length, key);
+                }
+            }
+        }
+        SheetMusic.Staff bass = sheet.addStaff("Bass", Clef.BASS);
+        for (int i = 0; i < 5 * BASS.length; i++) {
+            bass.add(1, BASS[i % BASS.length]);
+        }
+        return sheet;
     }
 
     /** Adds the eight low notes, this many times. */

@@ -34,6 +34,7 @@ public class FourNotes {
         addVoice(alone, OPENING.voices().getFirst());
         alone.play();
         PieceSound.of(OPENING, Instrument.STRINGS).play();
+        PieceSheet.of(OPENING).show();
 
         // Steps 3 and 4: find the motif, and count
         int motifs = 0;

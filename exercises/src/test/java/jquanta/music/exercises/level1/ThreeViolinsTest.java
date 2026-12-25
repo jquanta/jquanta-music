@@ -43,6 +43,12 @@ public class ThreeViolinsTest {
         assertEquals(List.of(45, 69, 73, 76), sound.notesAt(25.1).stream().sorted().toList());
     }
 
+    /** The sheet music has 10 bars of 4 beats. A bar more or less in one of the staves would change that. */
+    @Test
+    public void testTheSheetMusic() {
+        assertEquals(40, ThreeViolins.sheet().beats(), 1e-9);
+    }
+
     /** Step 4: 44 of the 48 notes fit. */
     @Test
     public void testHowManyNotesFit() {
