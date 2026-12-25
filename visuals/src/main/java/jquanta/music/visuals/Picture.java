@@ -15,4 +15,10 @@ interface Picture {
     ///
     /// @param steps the music, because a picture can choose its place by it
     Optional<Chord> chordAt(int x, int y, int width, int height, List<Step> steps);
+
+    /// The chord of only the first three notes, such as G for G7. A picture has a place for those. It is empty for a chord such
+    /// as C5, which has two notes, or C7♭5, because C, E and G♭ are no chord on their own.
+    static Optional<Chord> firstThree(Chord chord) {
+        return chord.notes().size() < 3 ? Optional.empty() : Chord.of(chord.notes().subList(0, 3));
+    }
 }

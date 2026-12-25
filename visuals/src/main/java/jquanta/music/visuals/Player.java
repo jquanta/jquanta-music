@@ -11,6 +11,7 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Stream;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -23,6 +24,7 @@ import javax.swing.WindowConstants;
 import jquanta.common.sound.Instrument;
 import jquanta.common.sound.SimpleSound;
 import jquanta.music.Chord;
+import jquanta.music.Direction;
 import jquanta.music.Interval;
 import jquanta.music.Note;
 import jquanta.music.PitchClass;
@@ -37,6 +39,8 @@ final class Player implements Turns.Piece {
     private static final int FIRST_OCTAVE = 4;
     /// The lowest voice stays below the others, so it goes no higher than this.
     private static final Note HIGHEST_LOW_VOICE = PitchClass.E_FLAT.inOctave(3);
+    /// The other voices go no higher than this.
+    private static final Note HIGHEST_VOICE = PitchClass.C.inOctave(6);
     /// A chord that you click sounds this many beats.
     private static final double CLICK_BEATS = 2;
     private static final int MILLIS_PER_PICTURE = 16;
@@ -50,6 +54,7 @@ final class Player implements Turns.Piece {
     private final List<Step> steps = new ArrayList<>();
 
     private Instrument instrument = Instrument.PIANO;
+    private Direction direction = Direction.ANY;
     private SimpleSound sound;
     /// A chord that somebody clicked, and its sound.
     private Chord clicked;
@@ -80,6 +85,10 @@ final class Player implements Turns.Piece {
         steps.add(new Step(chord, start, beats, List.copyOf(notes)));
     }
 
+    void setDirection(Direction direction) {
+        this.direction = Objects.requireNonNull(direction, "Choose a direction, such as DOWN.");
+    }
+
     void setInstrument(Instrument instrument) {
         this.instrument = instrument;
         this.sound = new SimpleSound(instrument, beatsPerMinute);
@@ -92,21 +101,62 @@ final class Player implements Turns.Piece {
 
     /// The lowest voice plays the root. The others play the rest of the chord, and move as little as possible.
     private List<Note> nextNotes(Chord chord) {
-        // Of a chord with four notes, the lowest voice has the root already, so the others need only the other three
-        Chord upper = chord.notes().size() > UPPER_VOICES ? Chord.of(chord.notes().subList(1, 4)).orElseThrow() : chord;
-        List<Note> before = steps.isEmpty() ? List.of() : steps.getLast().notes();
-        List<Note> high = before.size() == UPPER_VOICES + 1
-                ? VoiceLeading.smoothest(before.subList(1, before.size()), upper).to()
-                : closest(upper);
+        List<PitchClass> upper = upperNames(chord);
         Note root = chord.root().inOctave(FIRST_OCTAVE - 1);
         Note low = root.midi() > HIGHEST_LOW_VOICE.midi() ? root.minus(Interval.OCTAVE) : root;
+        List<Note> before = steps.isEmpty() ? List.of() : steps.getLast().notes();
+        List<Note> high = before.size() == UPPER_VOICES + 1
+                ? VoiceLeading.smoothest(before.subList(1, before.size()), upper, direction).to()
+                : start(upper);
+        if (high.getFirst().midi() <= low.midi() || high.getLast().midi() > HIGHEST_VOICE.midi()) {
+            high = start(upper);
+        }
         return Stream.concat(Stream.of(low), high.stream()).toList();
     }
 
-    /// The first chord starts near the C in the middle of the piano: G or higher starts an octave lower.
-    private static List<Note> closest(Chord chord) {
-        boolean high = chord.root().inOctave(FIRST_OCTAVE).midi() > PitchClass.F_SHARP.inOctave(FIRST_OCTAVE).midi();
-        return chord.notes(high ? FIRST_OCTAVE - 1 : FIRST_OCTAVE);
+    /// What the voices above the lowest one play. In a chord of four notes or more, the lowest voice has the root already. If
+    /// there are still too many notes, musicians leave out the fifth first, because you miss it the least. A major third and an
+    /// eleventh clash, so only one of them stays. Of the others, the third, the seventh and the highest one matter most.
+    static List<PitchClass> upperNames(Chord chord) {
+        if (chord.notes().size() <= UPPER_VOICES) {
+            return chord.notes();
+        }
+        List<Interval> upper = new ArrayList<>(chord.quality().intervals());
+        upper.remove(Interval.UNISON);
+        if (upper.size() > UPPER_VOICES) {
+            upper.remove(Interval.PERFECT_FIFTH);
+        }
+        if (upper.contains(Interval.MAJOR_THIRD) && upper.contains(Interval.PERFECT_ELEVENTH)) {
+            upper.remove(upper.getLast().equals(Interval.PERFECT_ELEVENTH) ? Interval.MAJOR_THIRD : Interval.PERFECT_ELEVENTH);
+        }
+        while (upper.size() > UPPER_VOICES) {
+            upper.remove(2);
+        }
+        return upper.stream().map(chord.root()::plus).toList();
+    }
+
+    /// The first notes of the upper voices. If they go down, they start an octave higher if they can.
+    private List<Note> start(List<PitchClass> names) {
+        List<Note> notes = closest(names);
+        boolean room = notes.getLast().plus(Interval.OCTAVE).midi() <= HIGHEST_VOICE.midi();
+        return direction == Direction.DOWN && room ? notes.stream().map(note -> note.plus(Interval.OCTAVE)).toList() : notes;
+    }
+
+    /// The first chord starts near the C in the middle of the piano: G or higher starts an octave lower. Every next voice is
+    /// above the last one. If there are more voices than names, the names start again.
+    private static List<Note> closest(List<PitchClass> names) {
+        boolean high = names.getFirst().inOctave(FIRST_OCTAVE).midi() > PitchClass.F_SHARP.inOctave(FIRST_OCTAVE).midi();
+        List<Note> notes = new ArrayList<>();
+        Note next = names.getFirst().inOctave(high ? FIRST_OCTAVE - 1 : FIRST_OCTAVE);
+        for (int voice = 0; voice < UPPER_VOICES; voice++) {
+            while (!notes.isEmpty() && next.midi() <= notes.getLast().midi()) {
+                next = next.plus(Interval.OCTAVE);
+            }
+            notes.add(next);
+            PitchClass name = names.get((voice + 1) % names.size());
+            next = name.inOctave(next.octave());
+        }
+        return notes;
     }
 
     /// Draws everything as it is at this beat.
@@ -124,7 +174,7 @@ final class Player implements Turns.Piece {
             TURNS.take(this);
             clicked = found;
             clickedSound = new SimpleSound(instrument, beatsPerMinute);
-            clickedSound.add(CLICK_BEATS, Note.midi(closest(found)));
+            clickedSound.add(CLICK_BEATS, Note.midi(closest(found.notes())));
             clickedSound.start();
         });
     }

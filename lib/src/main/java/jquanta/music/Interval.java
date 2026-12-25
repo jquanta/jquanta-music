@@ -43,6 +43,18 @@ public record Interval(int steps, int semitones) {
     public static final Interval MAJOR_SEVENTH = new Interval(6, 11);
     /// Twelve keys further, to the next note with the same name.
     public static final Interval OCTAVE = new Interval(7, 12);
+    /// An octave and one key, as from G to the A♭ above the next G.
+    public static final Interval MINOR_NINTH = new Interval(8, 13);
+    /// An octave and two keys, as from C to the D above the next C.
+    public static final Interval MAJOR_NINTH = new Interval(8, 14);
+    /// An octave and three keys, as from E to the F♯♯ above the next E. It sounds the same as an octave and a minor third.
+    public static final Interval AUGMENTED_NINTH = new Interval(8, 15);
+    /// An octave and five keys, as from C to the F above the next C.
+    public static final Interval PERFECT_ELEVENTH = new Interval(10, 17);
+    /// An octave and six keys, as from C to the F♯ above the next C.
+    public static final Interval AUGMENTED_ELEVENTH = new Interval(10, 18);
+    /// An octave and nine keys, as from C to the A above the next C.
+    public static final Interval MAJOR_THIRTEENTH = new Interval(12, 21);
 
     /// Both distances together.
     public Interval plus(Interval other) {

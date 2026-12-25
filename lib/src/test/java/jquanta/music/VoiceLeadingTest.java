@@ -40,11 +40,35 @@ public class VoiceLeadingTest {
         for (PitchClass root : Scale.major(A_FLAT).notes()) {
             for (ChordQuality quality : ChordQuality.values()) {
                 Chord chord = new Chord(root, quality);
+                if (chord.notes().size() > four.size()) {
+                    assertThrows(IllegalArgumentException.class, () -> VoiceLeading.smoothest(four, chord));
+                    continue;
+                }
                 List<Note> to = VoiceLeading.smoothest(four, chord).to();
                 assertEquals(to.stream().sorted().toList(), to);
                 assertTrue(to.stream().map(Note::pitchClass).toList().containsAll(chord.notes()), chord.toString());
             }
         }
+    }
+
+    /** A C9 has five notes. Three voices can sing it without the C and the G. */
+    @Test
+    public void testNotesThatYouChoose() {
+        assertEquals(List.of(D.inOctave(4), E.inOctave(4), B_FLAT.inOctave(4)),
+                VoiceLeading.smoothest(C_MAJOR, List.of(E, B_FLAT, D)).to());
+        assertThrows(IllegalArgumentException.class, () -> VoiceLeading.smoothest(C_MAJOR, List.<PitchClass>of()));
+        assertThrows(IllegalArgumentException.class, () -> VoiceLeading.smoothest(C_MAJOR, List.of(C, E, G, B)));
+    }
+
+    /** From C to F, the G would go up to A. If it may not, everybody else goes down too. */
+    @Test
+    public void testOneDirection() {
+        List<PitchClass> f = Chord.major(F).notes();
+        assertEquals(List.of(C.inOctave(4), F.inOctave(4), A.inOctave(4)), VoiceLeading.smoothest(C_MAJOR, f).to());
+        assertEquals(List.of(A.inOctave(3), C.inOctave(4), F.inOctave(4)),
+                VoiceLeading.smoothest(C_MAJOR, f, Direction.DOWN).to());
+        assertEquals(List.of(C.inOctave(4), F.inOctave(4), A.inOctave(4)),
+                VoiceLeading.smoothest(C_MAJOR, f, Direction.UP).to());
     }
 
     /** All voices one step up: the fifth between C and G stays a fifth, which old composers avoided. */

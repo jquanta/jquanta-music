@@ -39,6 +39,69 @@ public class ChordTest {
         assertEquals(Optional.empty(), Chord.of(List.of()));
     }
 
+    /** The notes that a songbook gives for every kind of chord on a C. */
+    @Test
+    public void testEveryKindOfChordOnC() {
+        String right = """
+                C: C E G
+                Cm: C E♭ G
+                Cdim: C E♭ G♭
+                Caug: C E G♯
+                Csus2: C D G
+                Csus4: C F G
+                C5: C G
+                C6: C E G A
+                Cm6: C E♭ G A
+                C6/9: C E G A D
+                Cadd9: C E G D
+                Cm(add9): C E♭ G D
+                C7: C E G B♭
+                Cmaj7: C E G B
+                Cm7: C E♭ G B♭
+                Cm7♭5: C E♭ G♭ B♭
+                Cdim7: C E♭ G♭ B♭♭
+                Cm(maj7): C E♭ G B
+                Cmaj7♯5: C E G♯ B
+                C7♯5: C E G♯ B♭
+                C7♭5: C E G♭ B♭
+                C7sus4: C F G B♭
+                C9: C E G B♭ D
+                Cmaj9: C E G B D
+                Cm9: C E♭ G B♭ D
+                C7♭9: C E G B♭ D♭
+                C7♯9: C E G B♭ D♯
+                C11: C E G B♭ D F
+                Cmaj11: C E G B D F
+                Cm11: C E♭ G B♭ D F
+                Cmaj7♯11: C E G B F♯
+                C13: C E G B♭ D F A
+                Cmaj13: C E G B D F A
+                Cm13: C E♭ G B♭ D F A
+                """;
+        StringBuilder ours = new StringBuilder();
+        for (ChordQuality quality : ChordQuality.values()) {
+            Chord chord = new Chord(C, quality);
+            ours.append(chord).append(": ")
+                    .append(String.join(" ", chord.notes().stream().map(PitchClass::toString).toList())).append("\n");
+        }
+        assertEquals(right, ours.toString());
+    }
+
+    /** The ninth is above the octave, and not next to the root. */
+    @Test
+    public void testANinthIsHigh() {
+        assertEquals(List.of(C.inOctave(3), E.inOctave(3), G.inOctave(3), D.inOctave(4)),
+                new Chord(C, ChordQuality.ADDED_NINTH).notes(3));
+        assertEquals(A.inOctave(4), new Chord(C, ChordQuality.DOMINANT_THIRTEENTH).notes(3).getLast());
+    }
+
+    /** Esus4 and Asus2 have the same notes, but another root. */
+    @Test
+    public void testTheFirstNoteIsTheRoot() {
+        assertEquals("Esus4", Chord.of(List.of(E, A, B)).orElseThrow().toString());
+        assertEquals("Asus2", Chord.of(List.of(A, B, E)).orElseThrow().toString());
+    }
+
     @Test
     public void testSounds() {
         assertTrue(Chord.major(A).hasSoundOf(D_FLAT));
