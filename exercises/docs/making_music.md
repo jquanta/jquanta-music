@@ -106,6 +106,78 @@ This window opens:
 - **Click a chord** on the wheel to hear it.
 - Java chooses the notes, so that every voice moves as little as possible. You can also choose them yourself: `music.add(4, chord, notes)`.
 
+## More chords
+
+`Chord.major` and `Chord.minor` make the two chords that you hear most. For all other chords, say which kind you want. This is a row of chords that many songs use: Am, Dm, G, C, F, Bm7♭5, Esus4, E. Put it above the `main` of `ChordExample`, and import `java.util.List`:
+
+```java
+static final List<Chord> WELL_KNOWN = List.of(
+        Chord.minor(PitchClass.A),
+        Chord.minor(PitchClass.D),
+        Chord.major(PitchClass.G),
+        Chord.major(PitchClass.C),
+        Chord.major(PitchClass.F),
+        new Chord(PitchClass.B, ChordQuality.HALF_DIMINISHED_SEVENTH),
+        new Chord(PitchClass.E, ChordQuality.SUSPENDED_FOURTH),
+        Chord.major(PitchClass.E));
+```
+
+And these lines go in the `main`. Import `ChordQuality` and `Direction` from `jquanta.music` too:
+
+```java
+Scale key = Scale.minor(PitchClass.A);
+ChordAnimation music = new ChordAnimation("Going down", key, 80);
+music.setDirection(Direction.DOWN);
+for (Chord chord : WELL_KNOWN) {
+    music.add(2, chord);
+}
+music.show();
+```
+
+- **Which way?** With `Direction.DOWN`, no voice above the lowest one goes up, so you hear and see the music go down. `Direction.UP` is the other way. Without this line, every voice takes the closest note.
+- **Which chords are there?** These are all kinds, with the notes that they have on a C:
+
+| You see | You write | The notes on a C |
+|---|---|---|
+| C | `MAJOR` | C E G |
+| Cm | `MINOR` | C E♭ G |
+| Cdim | `DIMINISHED` | C E♭ G♭ |
+| Caug | `AUGMENTED` | C E G♯ |
+| Csus2 | `SUSPENDED_SECOND` | C D G |
+| Csus4 | `SUSPENDED_FOURTH` | C F G |
+| C5 | `POWER` | C G |
+| C6 | `MAJOR_SIXTH` | C E G A |
+| Cm6 | `MINOR_SIXTH` | C E♭ G A |
+| C6/9 | `SIXTH_NINTH` | C E G A D |
+| Cadd9 | `ADDED_NINTH` | C E G D |
+| Cm(add9) | `MINOR_ADDED_NINTH` | C E♭ G D |
+| C7 | `DOMINANT_SEVENTH` | C E G B♭ |
+| Cmaj7 | `MAJOR_SEVENTH` | C E G B |
+| Cm7 | `MINOR_SEVENTH` | C E♭ G B♭ |
+| Cm7♭5 | `HALF_DIMINISHED_SEVENTH` | C E♭ G♭ B♭ |
+| Cdim7 | `DIMINISHED_SEVENTH` | C E♭ G♭ B♭♭ |
+| Cm(maj7) | `MINOR_MAJOR_SEVENTH` | C E♭ G B |
+| Cmaj7♯5 | `AUGMENTED_MAJOR_SEVENTH` | C E G♯ B |
+| C7♯5 | `AUGMENTED_SEVENTH` | C E G♯ B♭ |
+| C7♭5 | `DOMINANT_SEVENTH_FLAT_FIFTH` | C E G♭ B♭ |
+| C7sus4 | `DOMINANT_SEVENTH_SUSPENDED_FOURTH` | C F G B♭ |
+| C9 | `DOMINANT_NINTH` | C E G B♭ D |
+| Cmaj9 | `MAJOR_NINTH` | C E G B D |
+| Cm9 | `MINOR_NINTH` | C E♭ G B♭ D |
+| C7♭9 | `DOMINANT_SEVENTH_FLAT_NINTH` | C E G B♭ D♭ |
+| C7♯9 | `DOMINANT_SEVENTH_SHARP_NINTH` | C E G B♭ D♯ |
+| C11 | `DOMINANT_ELEVENTH` | C E G B♭ D F |
+| Cmaj11 | `MAJOR_ELEVENTH` | C E G B D F |
+| Cm11 | `MINOR_ELEVENTH` | C E♭ G B♭ D F |
+| Cmaj7♯11 | `MAJOR_SEVENTH_SHARP_ELEVENTH` | C E G B F♯ |
+| C13 | `DOMINANT_THIRTEENTH` | C E G B♭ D F A |
+| Cmaj13 | `MAJOR_THIRTEENTH` | C E G B D F A |
+| Cm13 | `MINOR_THIRTEENTH` | C E♭ G B♭ D F A |
+
+Some of them have more notes than the four voices of `ChordAnimation`. Then Java does what musicians do too: it leaves out the notes that you miss the least, such as the fifth.
+
+**A chord with another low note**, such as C/E, is the chord of C with an E below it. For that, choose the notes yourself: `music.add(4, chord, notes)`.
+
 ## A walk over the map
 
 `TonnetzAnimation` works the same, but you don't need a key. Put these lines in the `main` of `ChordExample`, and import `jquanta.music.visuals.TonnetzAnimation`:

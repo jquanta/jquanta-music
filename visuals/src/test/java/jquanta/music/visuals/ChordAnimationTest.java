@@ -3,6 +3,7 @@ package jquanta.music.visuals;
 import jquanta.common.sound.Instrument;
 import jquanta.music.Chord;
 import jquanta.music.ChordQuality;
+import jquanta.music.Direction;
 import jquanta.music.Note;
 import jquanta.music.Progression;
 import jquanta.music.Scale;
@@ -82,12 +83,92 @@ public class ChordAnimationTest {
             }
         }
         for (Step step : music.steps()) {
-            assertTrue(step.chord().notes().stream().allMatch(name ->
-                    step.notes().stream().anyMatch(note -> note.pitchClass().equals(name))), step.toString());
+            assertEquals(4, step.notes().size());
+            // Four voices can't play five notes, so then some are left out
+            assertEquals(Math.min(4, step.chord().notes().size()),
+                    step.notes().stream().map(Note::pitchClass).distinct().count(), step.toString());
             assertEquals(step.notes().stream().sorted().toList(), step.notes());
         }
         picture(music, 3.9);
         picture(music, 40);
+    }
+
+    /** Every kind of chord can also be the first one. */
+    @Test
+    public void testEveryKindOfChordCanStart() {
+        for (ChordQuality quality : ChordQuality.values()) {
+            ChordAnimation music = new ChordAnimation("One", C_MAJOR, 100);
+            music.add(1, new Chord(G, quality));
+            List<Note> notes = music.steps().getFirst().notes();
+            assertEquals(4, notes.size());
+            assertEquals(notes.stream().sorted().toList(), notes);
+        }
+    }
+
+    /** What musicians leave out if a chord has more notes than there are voices. */
+    @Test
+    public void testTheNotesThatMatterMost() {
+        assertEquals(List.of(E, B_FLAT, D), Player.upperNames(new Chord(C, ChordQuality.DOMINANT_NINTH)));
+        assertEquals(List.of(E, A, D), Player.upperNames(new Chord(C, ChordQuality.SIXTH_NINTH)));
+        assertEquals(List.of(B_FLAT, D, F), Player.upperNames(new Chord(C, ChordQuality.DOMINANT_ELEVENTH)));
+        assertEquals(List.of(E_FLAT, B_FLAT, F), Player.upperNames(new Chord(C, ChordQuality.MINOR_ELEVENTH)));
+        assertEquals(List.of(E, B_FLAT, A), Player.upperNames(new Chord(C, ChordQuality.DOMINANT_THIRTEENTH)));
+        assertEquals(List.of(E_FLAT, B_FLAT, A), Player.upperNames(new Chord(C, ChordQuality.MINOR_THIRTEENTH)));
+    }
+
+    /** Esus4 has no place on the wheel, so the ball waits at B° and then goes to E. */
+    @Test
+    public void testAChordWithoutAPlaceStaysWhereTheMusicWas() {
+        ChordAnimation music = new ChordAnimation("Wait", C_MAJOR, 100);
+        music.add(2, new Chord(E, ChordQuality.SUSPENDED_FOURTH));
+        music.add(2, new Chord(B, ChordQuality.HALF_DIMINISHED_SEVENTH));
+        music.add(2, new Chord(E, ChordQuality.SUSPENDED_FOURTH));
+        music.add(2, Chord.major(E));
+        var way = ChordWheel.way(music.steps());
+        assertTrue(way.get(0).isEmpty());
+        assertEquals(new ChordWheel.Place(ChordWheel.Ring.DIMINISHED, 0), way.get(1).orElseThrow());
+        assertEquals(way.get(1), way.get(2));
+        assertEquals(new ChordWheel.Place(ChordWheel.Ring.MAJOR, 4), way.get(3).orElseThrow());
+        picture(music, 1);
+        picture(music, 5.5);
+    }
+
+    /** A well-known row of chords, in which every root is a fifth below the last one. */
+    @Test
+    public void testDownAndUp() {
+        for (Direction direction : List.of(Direction.DOWN, Direction.UP)) {
+            ChordAnimation music = new ChordAnimation("One way", Scale.minor(A), 100);
+            music.setDirection(direction);
+            List.of(Chord.minor(A), Chord.minor(D), Chord.major(G), Chord.major(C), Chord.major(F),
+                    new Chord(B, ChordQuality.HALF_DIMINISHED_SEVENTH), new Chord(E, ChordQuality.SUSPENDED_FOURTH),
+                    Chord.major(E)).forEach(chord -> music.add(2, chord));
+            List<Step> steps = music.steps();
+            for (int i = 1; i < steps.size(); i++) {
+                for (int voice = 1; voice < 4; voice++) {
+                    int move = steps.get(i).notes().get(voice).minus(steps.get(i - 1).notes().get(voice)).semitones();
+                    assertTrue(direction == Direction.DOWN ? move <= 0 : move >= 0, steps.toString());
+                }
+            }
+        }
+    }
+
+    /** Whatever the chords are, there is a way, and all voices stay above the lowest one. */
+    @Test
+    public void testThereIsAlwaysAWay() {
+        for (Direction direction : Direction.values()) {
+            ChordAnimation music = new ChordAnimation("Long", C_MAJOR, 100);
+            music.setDirection(direction);
+            for (ChordQuality first : ChordQuality.values()) {
+                for (ChordQuality second : ChordQuality.values()) {
+                    music.add(1, new Chord(E_FLAT, first));
+                    music.add(1, new Chord(A, second));
+                }
+            }
+            for (Step step : music.steps()) {
+                assertEquals(step.notes().stream().sorted().distinct().toList(), step.notes());
+                assertTrue(step.notes().getLast().midi() <= C.inOctave(6).midi(), step.toString());
+            }
+        }
     }
 
     @Test

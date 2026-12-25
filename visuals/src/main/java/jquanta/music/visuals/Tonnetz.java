@@ -116,7 +116,7 @@ final class Tonnetz implements Picture {
 
     /// The triangle of this chord that is closest to another one. It is empty if the chord is not major or minor.
     static Optional<Triangle> closest(Chord chord, Triangle from) {
-        ChordQuality quality = Chord.of(chord.notes().subList(0, 3)).orElseThrow().quality();
+        ChordQuality quality = Picture.firstThree(chord).map(Chord::quality).orElse(null);
         if (quality != ChordQuality.MAJOR && quality != ChordQuality.MINOR) {
             return Optional.empty();
         }

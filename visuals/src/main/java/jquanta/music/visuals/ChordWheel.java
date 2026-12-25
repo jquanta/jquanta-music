@@ -9,6 +9,7 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.QuadCurve2D;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import jquanta.music.Chord;
@@ -26,7 +27,7 @@ final class ChordWheel {
     private static final double SECTOR = 360.0 / CIRCLE.size();
 
     /// The rings from the outside to the inside. The radius is a part of the radius of the whole wheel.
-    private enum Ring {
+    enum Ring {
         MAJOR(ChordQuality.MAJOR, 1.00, 0.74, 0.115),
         MINOR(ChordQuality.MINOR, 0.74, 0.50, 0.085),
         DIMINISHED(ChordQuality.DIMINISHED, 0.50, 0.32, 0.055);
@@ -55,7 +56,7 @@ final class ChordWheel {
     }
 
     /// One place on the wheel.
-    private record Place(Ring ring, int sector) {
+    record Place(Ring ring, int sector) {
     }
 
     private final Scale key;
@@ -123,9 +124,10 @@ final class ChordWheel {
     /// A line from chord to chord, and a ball that goes along it. The ball leaves just before the next chord starts.
     private void drawWay(Graphics2D g, double x, double y, double radius, List<Step> steps, double beat) {
         Point2D ball = null;
+        List<Optional<Place>> way = way(steps);
         for (int i = 0; i < steps.size(); i++) {
             Step step = steps.get(i);
-            Optional<Place> from = place(step.chord());
+            Optional<Place> from = way.get(i);
             if (from.isEmpty()) {
                 continue;
             }
@@ -133,7 +135,7 @@ final class ChordWheel {
             if (step.soundsAt(beat)) {
                 ball = start;
             }
-            Optional<Place> to = i + 1 < steps.size() ? place(steps.get(i + 1).chord()) : Optional.empty();
+            Optional<Place> to = i + 1 < steps.size() ? way.get(i + 1) : Optional.empty();
             if (to.isEmpty() || to.equals(from)) {
                 continue;
             }
@@ -198,10 +200,10 @@ final class ChordWheel {
                 .filter(own -> own.quality() == chord.quality() && own.root().soundsLike(chord.root())).findFirst().orElse(simple);
     }
 
-    /// Where this chord is on the wheel. A chord of four notes, such as G7, is at the place of its first three notes. An
-    /// augmented chord has no place.
+    /// Where this chord is on the wheel. A chord of more notes, such as G7, is at the place of its first three notes. A chord
+    /// that is not major, minor or diminished, such as Esus4, has no place.
     private static Optional<Place> place(Chord chord) {
-        Chord three = Chord.of(chord.notes().subList(0, 3)).orElseThrow();
+        Chord three = Picture.firstThree(chord).orElse(chord);
         for (Ring ring : Ring.values()) {
             for (int sector = 0; sector < CIRCLE.size(); sector++) {
                 Chord here = ring.chord(sector);
@@ -211,6 +213,18 @@ final class ChordWheel {
             }
         }
         return Optional.empty();
+    }
+
+    /// The places of the music, one for every step. A chord without a place stays where the music was.
+    static List<Optional<Place>> way(List<Step> steps) {
+        List<Optional<Place>> way = new ArrayList<>();
+        Optional<Place> now = Optional.empty();
+        for (Step step : steps) {
+            Optional<Place> last = now;
+            now = place(step.chord()).or(() -> last);
+            way.add(now);
+        }
+        return way;
     }
 
     private String numeral(Chord chord) {
