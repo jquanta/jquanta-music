@@ -287,4 +287,4 @@ So how can three violins play the same melody at different times, and still fit?
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-**Next:** [The chord that wants to go home](../../level-2/1_going_home/going_home.md)
+**Next:** [Two hands that disagree](../4_two_hands/two_hands.md)
