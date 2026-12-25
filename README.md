@@ -12,6 +12,7 @@
 | [Why 12 keys?](exercises/docs/level-2/3_twelve_keys/twelve_keys.md) | 2 | Why do the notes start again after 12 keys, and not after 10 or 20? |
 | [One pattern, a whole piece](exercises/docs/level-2/4_one_pattern/one_pattern.md) | 2 | One of Bach's best-known pieces is made of one simple pattern. How can that be enough? |
 | [How far can you get with four notes?](exercises/docs/level-2/5_four_notes/four_notes.md) | 2 | Beethoven's Fifth begins with three short notes and a long one. How can they be enough for a whole orchestra? |
+| [Can dice write a waltz?](exercises/docs/level-2/6_dice_waltz/dice_waltz.md) | 2 | Sixteen throws with two dice, and you have a waltz. How can luck sound like real music? |
 | [Four voices, like Bach](exercises/docs/level-3/1_four_voices/four_voices.md) | 3 | Can Java write music for four singers, as smoothly as possible? |
 | [Why do some chords clash?](exercises/docs/level-3/2_why_clash/why_clash.md) | 3 | Can you calculate which notes melt together, and which ones fight? |
 

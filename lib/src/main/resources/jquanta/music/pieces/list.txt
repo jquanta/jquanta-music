@@ -1,2 +1,3 @@
 classical/bach/prelude_in_c
 classical/beethoven/symphony_5_opening
+classical/unknown/dice_waltz
