@@ -304,4 +304,4 @@ So why is it so hard together?
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-**Next:** [The chord that wants to go home](../../level-2/1_going_home/going_home.md)
+**Next:** [Twelve bars](../5_twelve_bars/twelve_bars.md)
