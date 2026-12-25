@@ -1,6 +1,6 @@
 # For teachers: choose a music exercise
 
-**Eleven exercises in which students discover harmony by programming it, and by listening. This page helps you choose one, prepare it and discuss it.**
+**Twelve exercises in which students discover harmony by programming it, and by listening. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers](https://jquanta.dev/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
 
@@ -45,6 +45,7 @@ Short on time? After the step in the last column, students have the answer to th
 |---|---|---|---|
 | [1. Four voices, like Bach](../exercises/docs/level-3/1_four_voices/four_voices.md) | Four-part harmony, and its rules | `record`, searching, dynamic programming | Step 4 |
 | [2. Why do some chords clash?](../exercises/docs/level-3/2_why_clash/why_clash.md) | Consonance and dissonance, overtones | `record`, going through pairs, charts | Step 3 |
+| [3. Sad in tiny steps](../exercises/docs/level-3/3_tiny_steps/tiny_steps.md) | Chords that slide in half steps, music and feelings | A method as a parameter, an experiment, recursion with a memory | Step 3 |
 
 **They are new to Java:** begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Four chords: it starts with an empty file, but the page helps with every step. [Making your own music](../exercises/docs/making_music.md) has small programs that are complete.
 
@@ -68,6 +69,7 @@ Why 12 keys? and Why do some chords clash? also fit in a maths or a physics less
 | One pattern, a whole piece | Five students each get one note. They play or sing in the order of the pattern, and change their notes when you say so | Five instruments, five bells, or a piano |
 | How far can you get with four notes? | Clap the motif. Then let four groups throw it to each other, in the order of the text picture in step 5 | Nothing |
 | Can dice write a waltz? | Throw real dice, sixteen times, and look up the bars in the table. Then play your waltz with the program | Two dice |
+| Sad in tiny steps | Do the experiment of step 3 with the whole class. Everybody writes down a number for each version, before anybody talks | Paper, and the program of one student |
 | Four voices, like Bach | Sing the four voices of the best row, with one group for each color | The program, and four groups that dare |
 | Why do some chords clash? | Sing one long note together. Then let half of the class slide up very slowly | Nothing |
 
@@ -87,6 +89,7 @@ Why 12 keys? and Why do some chords clash? also fit in a maths or a physics less
 - **One pattern, a whole piece, step 5:** the chart shows two peaks. Do you hear them too, if you don't look at the chart?
 - **How far can you get with four notes?, step 3:** the program finds what we told it to find. Which rule would you choose for the motif, and how many do you find then?
 - **Can dice write a waltz?, step 5:** who made the waltz: the dice, the player, or the person who wrote the 176 bars?
+- **Sad in tiny steps, step 3:** can you test a feeling? How many listeners do you need, and what must stay the same?
 - **The chord that wants to go home, step 4:** why 1 point for a tritone, and not 2? How would you find out which one is better?
 - **Four voices, like Bach, step 5:** the best row has the smallest number. Is it also the most beautiful one? What would you count?
 - **Bright or dark?, step 3:** somebody has 7 of 10 right. Would you believe that they hear it? What would you do to be more sure?
