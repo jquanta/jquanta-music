@@ -99,6 +99,8 @@ public class ThreeViolins {
         for (int i = 0; i < 5 * BASS.length; i++) {
             bass.add(1, BASS[i % BASS.length]);
         }
+        // The canon goes on after this
+        sheet.noEndLine();
         return sheet;
     }
 
