@@ -95,7 +95,7 @@ alone.play();
 
 Violin 1 has holes: in bars 6, 7 and 11, it plays nothing at all. But together, you hear one melody that goes on and on. **Nobody in the orchestra plays that melody.** It jumps from one group to the next, and your ears put it together. You can see that on paper:
 
-![Sheet music of the first ten bars. First, all four groups play the same rhythm together. Then violin 2 begins alone in bar 6, the viola follows in bar 7, and violin 1 in bar 8](four_notes_score.png)
+![Sheet music of the first ten bars. First, all four groups play the same rhythm together, with a fermata in bars 2 and 5. Then violin 2 begins alone in bar 6, the viola follows in bar 7, and violin 1 in bar 8](four_notes_score.png)
 
 In bar 6, violin 2 has the three short notes. In bar 7, it's the viola, and in bar 8 violin 1. The others play a long note, or wait.
 
@@ -107,7 +107,7 @@ Beethoven wrote a special sign above some of the long notes, a **fermata**. It m
 PieceSound.of(OPENING, Instrument.STRINGS).play();
 ```
 
-And `PieceSheet` shows all 21 bars as sheet music. At a fermata, it says "hold". But if you play the music in that window, it doesn't wait there.
+In the picture in the answer, you see it in bars 2 and 5: a bow with a dot below it. `PieceSheet` shows all 21 bars as sheet music, and plays them too. The notes that you hear turn red, and everybody waits at a fermata:
 
 ```java
 PieceSheet.of(OPENING).show();

@@ -43,4 +43,15 @@ public class PieceSoundTest {
         assertEquals(List.of(64), sound.notesAt(6.5));
         assertEquals(List.of(60, 64), sound.notesAt(8.5));
     }
+
+    /// In bar 23 of Chopin's prelude, the fermata is above a rest. The silence is twice as long then.
+    @Test
+    public void testAFermataAboveARest() {
+        SimpleSound sound = PieceSound.of(Pieces.get("classical/chopin/prelude_e_minor"), Instrument.PIANO);
+        // The upbeat has half a beat, and 22 bars have 2 beats each
+        assertEquals(List.of(46, 48, 55, 64), sound.notesAt(45.4).stream().sorted().toList());
+        assertEquals(List.of(), sound.notesAt(45.6));
+        assertEquals(List.of(), sound.notesAt(47.4));
+        assertEquals(List.of(35, 47, 52, 54, 59, 64), sound.notesAt(47.6).stream().sorted().toList());
+    }
 }
