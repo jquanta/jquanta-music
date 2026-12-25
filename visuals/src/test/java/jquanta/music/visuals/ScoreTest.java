@@ -67,10 +67,10 @@ public class ScoreTest {
         SheetMusic.Staff left = expected.addStaff(Clef.BASS);
         expected.addText(0, "Am");
         expected.addText(4, "E");
-        for (String note : "A4 C5 E5 A5 E5 C5".split(" ")) {
+        right.addRest(0.5);
+        for (String note : "A4 C5 E5 A5 E5 C5 A4".split(" ")) {
             right.add(0.5, note);
         }
-        right.add(1, "A4");
         for (String note : "E4 G#4 B4 E5".split(" ")) {
             right.add(1, note);
         }
