@@ -61,14 +61,16 @@ public class ChordAnimationTest {
         return notes;
     }
 
-    /** Four notes up and back are seven notes, and the last one is longer: eight halves of a beat. */
+    /** The left hand starts, and four notes up and back are seven notes: eight halves of a beat. */
     @Test
     public void testAnArpeggioPlaysOneNoteAtATime() {
         ChordAnimation music = new ChordAnimation("Broken chords", Scale.minor(A), 100);
         Chord chord = Chord.minor(A);
         music.addArpeggio(4, chord, List.of(A.inOctave(2), A.inOctave(3)), chord.notesFrom(A.inOctave(4), 4), Arpeggio.UP_AND_DOWN);
         music.add(4, Chord.minor(D), List.of(D.inOctave(3)));
-        assertEquals(Stream.of(69, 72, 76, 81, 76, 72, 69, 69).map(note -> List.of(45, 57, note)).toList(), everyHalfBeat(music, 0, 4));
+        List<List<Integer>> expected = new ArrayList<>(List.of(List.of(45, 57)));
+        Stream.of(69, 72, 76, 81, 76, 72, 69).map(note -> List.of(45, 57, note)).forEach(expected::add);
+        assertEquals(expected, everyHalfBeat(music, 0, 4));
         assertEquals(List.of(50), music.notesAt(4));
         assertTrue(differ(picture(music, 0.25), picture(music, 0.75)));
     }

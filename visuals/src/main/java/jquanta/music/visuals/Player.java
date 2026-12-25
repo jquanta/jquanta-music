@@ -138,10 +138,11 @@ final class Player implements Turns.Piece {
         addStep(beats, chord, held);
         score.addLeft(start, beats, held);
         List<Note> order = arpeggio.order(broken);
-        // If it comes back, the last note is twice as long. So four notes up and back fill a bar of eight short notes
-        double each = beats / (order.size() + (arpeggio.comesBack() ? 1 : 0));
+        // If it comes back, the held notes start alone. So these and four notes up and back fill a bar of eight short notes
+        int alone = arpeggio.comesBack() ? 1 : 0;
+        double each = beats / (alone + order.size());
         for (int i = 0; i < order.size(); i++) {
-            double from = start + i * each;
+            double from = start + (alone + i) * each;
             double length = i == order.size() - 1 ? start + beats - from : each;
             addExtra(from, length, List.of(order.get(i)));
             score.addRight(from, length, List.of(order.get(i)));
