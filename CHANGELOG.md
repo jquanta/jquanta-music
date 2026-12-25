@@ -2,26 +2,28 @@
 
 Every version of JQuanta Music, newest first. The version on top, with "Not released yet", is the one that is being made: add a line there for every change that you notice when you use it. Start a version with one sentence that sums it up: the page Development shows it on the line of that version.
 
-## 0.1.0
+## 0.2.0
 
 Not released yet.
+
+## 0.1.0 (25 December 2026)
 
 The first version: seven exercises about harmony, and three pictures that move with the music.
 
 ### The exercises
 
-- [Four chords](exercises/docs/level-1/1_four_chords/four_chords.md): why do the four chords of many pop songs sound so good together?
-- [Bright or dark?](exercises/docs/level-1/2_bright_or_dark/bright_or_dark.md): only one key is different. Why does one chord sound bright, and the other one dark?
-- [The chord that wants to go home](exercises/docs/level-2/1_going_home/going_home.md): how can a chord make you wait for the end?
-- [A walk over Euler's map](exercises/docs/level-2/2_eulers_map/eulers_map.md): how do you go to another key, without a bump?
-- [Why 12 keys?](exercises/docs/level-2/3_twelve_keys/twelve_keys.md): why do the notes start again after 12 keys, and not after 10 or 20?
-- [Four voices, like Bach](exercises/docs/level-3/1_four_voices/four_voices.md): can Java write music for four singers, as smoothly as possible?
-- [Why do some chords clash?](exercises/docs/level-3/2_why_clash/why_clash.md): can you calculate which notes melt together, and which ones fight?
+- [Four chords](https://jquanta.dev/music/exercises/docs/level-1/1_four_chords/four_chords.html): why do the four chords of many pop songs sound so good together?
+- [Bright or dark?](https://jquanta.dev/music/exercises/docs/level-1/2_bright_or_dark/bright_or_dark.html): only one key is different. Why does one chord sound bright, and the other one dark?
+- [The chord that wants to go home](https://jquanta.dev/music/exercises/docs/level-2/1_going_home/going_home.html): how can a chord make you wait for the end?
+- [A walk over Euler's map](https://jquanta.dev/music/exercises/docs/level-2/2_eulers_map/eulers_map.html): how do you go to another key, without a bump?
+- [Why 12 keys?](https://jquanta.dev/music/exercises/docs/level-2/3_twelve_keys/twelve_keys.html): why do the notes start again after 12 keys, and not after 10 or 20?
+- [Four voices, like Bach](https://jquanta.dev/music/exercises/docs/level-3/1_four_voices/four_voices.html): can Java write music for four singers, as smoothly as possible?
+- [Why do some chords clash?](https://jquanta.dev/music/exercises/docs/level-3/2_why_clash/why_clash.html): can you calculate which notes melt together, and which ones fight?
 
 ### The pages
 
-- [Making your own music](exercises/docs/making_music.md): small, complete examples for a melody, a row of chords and a walk over the map.
-- [For teachers](docs/for_teachers.md): which exercise fits your lesson, what to do for real, and questions to discuss.
+- [Making your own music](https://jquanta.dev/music/exercises/docs/making_music.html): small, complete examples for a melody, a row of chords and a walk over the map.
+- [For teachers](https://jquanta.dev/music/docs/for_teachers.html): which exercise fits your lesson, what to do for real, and questions to discuss.
 
 ### The library
 
