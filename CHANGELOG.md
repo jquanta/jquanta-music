@@ -23,7 +23,7 @@ Not released yet.
 
 ### The library
 
-- `Pieces` has whole pieces of music, by composer and by genre. The first one is Bach's Prelude in C. Each piece is one text file in abc, and `AbcReader` tells you the line if there is a mistake in it.
+- `Pieces` has whole pieces of music, by composer and by genre: Bach's Prelude in C, the opening of Beethoven's Fifth, a prelude by Chopin, 176 bars for a dice waltz, and eight folk songs. Each piece is one text file in abc, and `AbcReader` tells you the line if there is a mistake in it.
 - `PieceSound` plays a whole piece, with all its voices.
 
 ## 0.1.0 (25 December 2026)
