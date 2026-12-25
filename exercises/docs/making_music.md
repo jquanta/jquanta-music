@@ -178,6 +178,25 @@ Some of them have more notes than the four voices of `ChordAnimation`. Then Java
 
 **A chord with another low note**, such as C/E, is the chord of C with an E below it. For that, choose the notes yourself: `music.add(4, chord, notes)`.
 
+## One note at a time
+
+Piano players often break a chord: the left hand holds a low note, and the right hand plays the chord one note at a time. That is an *arpeggio*. It works for `ChordAnimation` and `TonnetzAnimation`. Write this instead of `music.add(2, chord)`, and import `Arpeggio`:
+
+```java
+music.addArpeggio(4, chord, Arpeggio.UP_AND_DOWN);
+```
+
+- **Which way?** Choose `UP`, `DOWN`, `UP_AND_DOWN` or `DOWN_AND_UP`. For the chord Am, `UP_AND_DOWN` is A C E A E C A. The low note starts alone, and these seven notes follow it.
+- **Do you want to choose the notes yourself?** Say what each hand plays. Here, the left hand holds two A's, and the right hand has four notes of the chord, from A4 up. Import `Note` too:
+
+```java
+Chord chord = Chord.minor(PitchClass.A);
+List<Note> left = List.of(PitchClass.A.inOctave(2),
+        PitchClass.A.inOctave(3));
+List<Note> right = chord.notesFrom(PitchClass.A.inOctave(4), 4);
+music.addArpeggio(4, chord, left, right, Arpeggio.UP_AND_DOWN);
+```
+
 ## A walk over the map
 
 `TonnetzAnimation` works the same, but you don't need a key. Put these lines in the `main` of `ChordExample`, and import `jquanta.music.visuals.TonnetzAnimation`:
@@ -191,6 +210,16 @@ map.show();
 ```
 
 Now the chords are triangles, and you see which ones are neighbors. [A walk over Euler's map](level-2/2_eulers_map/eulers_map.md) explains it.
+
+**A melody on top:** a chord sounds all at once, but `addAt` adds notes at a beat that you choose. Put this before `map.show()`, and import `Note`. On the map, you can follow the big dots:
+
+```java
+Note[] melody = {PitchClass.C.inOctave(5), PitchClass.E.inOctave(5),
+        PitchClass.B.inOctave(4), PitchClass.G.inOctave(4)};
+for (int i = 0; i < melody.length; i++) {
+    map.addAt(i, 1, melody[i]);
+}
+```
 
 ## A whole piece
 

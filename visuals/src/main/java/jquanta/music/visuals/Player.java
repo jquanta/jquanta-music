@@ -23,6 +23,7 @@ import javax.swing.Timer;
 import javax.swing.WindowConstants;
 import jquanta.common.sound.Instrument;
 import jquanta.common.sound.SimpleSound;
+import jquanta.music.Arpeggio;
 import jquanta.music.Chord;
 import jquanta.music.Direction;
 import jquanta.music.Interval;
@@ -52,6 +53,10 @@ final class Player implements Turns.Piece {
     private final double beatsPerMinute;
     private final Picture picture;
     private final List<Step> steps = new ArrayList<>();
+    /// Notes that sound together with the chords, such as a melody.
+    private final List<Extra> extras = new ArrayList<>();
+    /// The last notes of all voices, from low to high. The next chord goes on from here.
+    private List<Note> voices = List.of();
 
     private Instrument instrument = Instrument.PIANO;
     private Direction direction = Direction.ANY;
@@ -74,15 +79,59 @@ final class Player implements Turns.Piece {
     }
 
     void add(double beats, Chord chord, List<Note> notes) {
+        check(chord, notes);
+        double start = end();
+        sound.addAt(start, beats, Note.midi(notes));
+        steps.add(new Step(chord, start, beats, List.copyOf(notes)));
+        voices = List.copyOf(notes);
+    }
+
+    private static void check(Chord chord, List<Note> notes) {
         for (Note note : notes) {
             if (!chord.hasSoundOf(note.pitchClass())) {
                 throw new IllegalArgumentException("The note " + note + " is not in the chord " + chord + ", which has "
                         + chord.notes() + ".");
             }
         }
-        double start = sound.beats();
-        sound.add(beats, Note.midi(notes));
-        steps.add(new Step(chord, start, beats, List.copyOf(notes)));
+    }
+
+    /// Where the next chord comes.
+    private double end() {
+        return steps.isEmpty() ? 0 : steps.getLast().end();
+    }
+
+    /// The lowest voice plays the root all the time. The others play one after another, with the lowest of them an octave higher
+    /// as the last one.
+    void addArpeggio(double beats, Chord chord, Arpeggio arpeggio) {
+        List<Note> notes = nextNotes(chord);
+        List<Note> broken = new ArrayList<>(notes.subList(1, notes.size()));
+        broken.add(broken.getFirst().plus(Interval.OCTAVE));
+        addArpeggio(beats, chord, notes.subList(0, 1), broken.stream().distinct().sorted().toList(), arpeggio);
+        voices = notes;
+    }
+
+    void addArpeggio(double beats, Chord chord, List<Note> held, List<Note> broken, Arpeggio arpeggio) {
+        if (broken.isEmpty()) {
+            throw new IllegalArgumentException("An arpeggio needs notes that sound one after another.");
+        }
+        check(chord, broken);
+        double start = end();
+        add(beats, chord, held);
+        List<Note> order = arpeggio.order(broken);
+        // If it comes back, the held notes start alone. So these and four notes up and back fill a bar of eight short notes
+        int alone = arpeggio.comesBack() ? 1 : 0;
+        double each = beats / (alone + order.size());
+        for (int i = 0; i < order.size(); i++) {
+            double from = start + (alone + i) * each;
+            addAt(from, i == order.size() - 1 ? start + beats - from : each, List.of(order.get(i)));
+        }
+        voices = List.of();
+    }
+
+    /// Adds notes that sound together with the chords. The next chord still comes right after the last one.
+    void addAt(double start, double beats, List<Note> notes) {
+        sound.addAt(start, beats, Note.midi(notes));
+        extras.add(new Extra(start, beats, List.copyOf(notes)));
     }
 
     void setDirection(Direction direction) {
@@ -92,7 +141,13 @@ final class Player implements Turns.Piece {
     void setInstrument(Instrument instrument) {
         this.instrument = instrument;
         this.sound = new SimpleSound(instrument, beatsPerMinute);
-        steps.forEach(step -> sound.add(step.beats(), Note.midi(step.notes())));
+        steps.forEach(step -> sound.addAt(step.start(), step.beats(), Note.midi(step.notes())));
+        extras.forEach(extra -> sound.addAt(extra.start(), extra.beats(), Note.midi(extra.notes())));
+    }
+
+    /// The numbers of the notes that sound at this beat.
+    List<Integer> notesAt(double beat) {
+        return sound.notesAt(beat);
     }
 
     List<Step> steps() {
@@ -104,9 +159,8 @@ final class Player implements Turns.Piece {
         List<PitchClass> upper = upperNames(chord);
         Note root = chord.root().inOctave(FIRST_OCTAVE - 1);
         Note low = root.midi() > HIGHEST_LOW_VOICE.midi() ? root.minus(Interval.OCTAVE) : root;
-        List<Note> before = steps.isEmpty() ? List.of() : steps.getLast().notes();
-        List<Note> high = before.size() == UPPER_VOICES + 1
-                ? VoiceLeading.smoothest(before.subList(1, before.size()), upper, direction).to()
+        List<Note> high = voices.size() == UPPER_VOICES + 1
+                ? VoiceLeading.smoothest(voices.subList(1, voices.size()), upper, direction).to()
                 : start(upper);
         if (high.getFirst().midi() <= low.midi() || high.getLast().midi() > HIGHEST_VOICE.midi()) {
             high = start(upper);
@@ -164,8 +218,8 @@ final class Player implements Turns.Piece {
         Colors.smooth(g);
         g.setColor(Colors.BACKGROUND);
         g.fillRect(0, 0, width, height);
-        List<Integer> down = clicked != null ? clickedSound.notesAt(clickedSound.beat()) : sound.notesAt(beat);
-        picture.draw(g, width, height, new Moment(steps, beat, clicked, down));
+        List<Integer> down = clicked != null ? clickedSound.notesAt(clickedSound.beat()) : notesAt(beat);
+        picture.draw(g, width, height, new Moment(steps, beat, clicked, down, extras));
     }
 
     private void click(int x, int y, int width, int height) {
