@@ -8,6 +8,7 @@ import java.util.function.ToDoubleFunction;
 import javax.swing.JPanel;
 import jquanta.common.sound.Instrument;
 import jquanta.music.Chord;
+import jquanta.music.Direction;
 import jquanta.music.Note;
 import jquanta.music.Progression;
 import jquanta.music.Scale;
@@ -71,6 +72,13 @@ public final class ChordAnimation {
     /// @param progression the chords
     public void add(double beats, Progression progression) {
         progression.chords().forEach(chord -> add(beats, chord));
+    }
+
+    /// Chooses which way the voices go, for the chords that you add after this. With [Direction#DOWN], no voice above the lowest
+    /// one goes up. If there is no room anymore, they start again at the other side. Without this, every voice takes the
+    /// closest note, up or down.
+    public void setDirection(Direction direction) {
+        player.setDirection(direction);
     }
 
     /// Chooses the instrument. Without this, it is a piano. In the window, you can still choose another one.
