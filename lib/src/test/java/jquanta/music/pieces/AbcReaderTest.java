@@ -143,6 +143,18 @@ public class AbcReaderTest {
     }
 
     @Test
+    public void testLoudAndSoft() {
+        assertEquals(List.of(), read("C", "C4 |").voices().getFirst().loudness());
+        assertEquals(List.of(new LoudnessChange(0, 0, "p"), new LoudnessChange(4, 4, "ff"), new LoudnessChange(9, 2, "pp")),
+                read("C", "!p!C4 | !<(!D4 | !<)!!ff!E !>(!z2 !>)!!pp!F |").voices().getFirst().loudness());
+        // The long names, a sign before a chord, and the start of the next change at the end of the last one
+        assertEquals(List.of(new LoudnessChange(0, 2, "f"), new LoudnessChange(2, 1, "mp")),
+                read("C", "!crescendo(!C2 !diminuendo(!!f!!crescendo)![CE] !diminuendo)!!mp!C |").voices().getFirst().loudness());
+        // Every voice has its own signs
+        assertEquals(List.of(1, 0), read("C", "[V:1] !mf!C4 |\n[V:2] C4 |").voices().stream().map(v -> v.loudness().size()).toList());
+    }
+
+    @Test
     public void testAVoiceKeepsTheClefOfTheFile() {
         Piece piece = read("C", """
                 V:1 clef=alto name="Viola"
@@ -186,7 +198,16 @@ public class AbcReaderTest {
                 {d}CDEF |               ~ doesn't know {d}CDEF
                 (CD) E2 |               ~ doesn't know (CD)
                 "Am"CDEF |              ~ doesn't know "Am"CDEF
-                !trill!C4 |             ~ doesn't know !trill!C4
+                !trill!C4 |             ~ doesn't know !trill!
+                !pppp!C4 |              ~ doesn't know !pppp!
+                !p!!f!C4 |              ~ a note can't be p and f
+                !<(!C2 !<)!D2 |         ~ how loud is it after !<)!?
+                !<(!C2 !f!D2 |          ~ the music gets louder here. If that is over, write !<)!!f!
+                !<(!C2 !>(!D2 |         ~ the music gets louder or softer already
+                !<(!C2 !>)!!p!D2 |      ~ there is no !>(! before this !>)!
+                !f!C2 !<)!!ff!D2 |      ~ there is no !<(! before this !<)!
+                !f!!<(!C2 !<)!!p!D2 |   ~ the music can't get louder from f to p
+                C4 !p! |                ~ there is no note behind the last sign for loud or soft
                 .C4 |                   ~ doesn't know .C4
                 C | FGAB | CD |         ~ the last bar and the upbeat are together 3 beats
                 (5CDEFG |               ~ doesn't know (5C
@@ -228,6 +249,11 @@ public class AbcReaderTest {
     @Test
     public void testVoicesOfDifferentLengths() {
         assertTrue(mistake(START + "K:C\n[V:1] C4 | C4 |\n[V:2] C4 |").contains("voice 2 has 1 bars"));
+    }
+
+    @Test
+    public void testAChangeWithoutAnEnd() {
+        assertTrue(mistake(START + "K:C\n!>(!C4 |").contains("in voice 1, there is no !>)! after the last !>(!"));
     }
 
     @Test

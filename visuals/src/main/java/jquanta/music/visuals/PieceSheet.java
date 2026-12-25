@@ -5,10 +5,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 import jquanta.common.sound.Clef;
+import jquanta.common.sound.Loudness;
 import jquanta.common.sound.SheetMusic;
 import jquanta.music.Note;
 import jquanta.music.Scale;
 import jquanta.music.ScaleKind;
+import jquanta.music.pieces.LoudnessChange;
 import jquanta.music.pieces.Piece;
 import jquanta.music.pieces.TimedNotes;
 import jquanta.music.pieces.Voice;
@@ -60,6 +62,9 @@ public final class PieceSheet {
         boolean named = staves.size() > 1 && !staves.keySet().stream().allMatch(name -> name.endsWith(" hand"));
         staves.forEach((name, voices) -> {
             SheetMusic.Staff staff = sheet.addStaff(named ? name : "", clef(voices));
+            // Two voices on one staff often get louder together, and then one sign is enough
+            voices.stream().flatMap(voice -> voice.loudness().stream()).distinct().filter(change -> change.start() < end)
+                    .forEach(change -> addLoudness(staff, change, quarters));
             for (Voice voice : voices) {
                 // One rest is enough for the whole staff, so only the first voice writes them
                 boolean first = voice == voices.getFirst();
@@ -87,6 +92,15 @@ public final class PieceSheet {
             sheet.noEndLine();
         }
         return sheet;
+    }
+
+    private static void addLoudness(SheetMusic.Staff staff, LoudnessChange change, double quarters) {
+        Loudness to = Loudness.of(change.to());
+        if (change.beats() == 0) {
+            staff.setLoudnessAt(change.start() * quarters, to);
+        } else {
+            staff.changeLoudnessAt(change.start() * quarters, change.beats() * quarters, to);
+        }
     }
 
     private static List<Voice> together(List<Voice> some, List<Voice> others) {
