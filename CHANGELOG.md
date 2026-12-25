@@ -8,6 +8,7 @@ Not released yet.
 
 ### The exercises
 
+- [Three violins, one melody](https://jquanta.dev/music/exercises/docs/level-1/3_three_violins/three_violins.html): in Pachelbel's Canon, three violins play the same melody at different times. Why does it still fit?
 - [One pattern, a whole piece](https://jquanta.dev/music/exercises/docs/level-2/4_one_pattern/one_pattern.html): one of Bach's best-known pieces is made of one simple pattern. How can that be enough for a whole piece?
 
 ### The pages
