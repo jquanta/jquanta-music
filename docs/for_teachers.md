@@ -1,6 +1,6 @@
 # For teachers: choose a music exercise
 
-**Eight exercises in which students discover harmony by programming it, and by listening. This page helps you choose one, prepare it and discuss it.**
+**Nine exercises in which students discover harmony by programming it, and by listening. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers](https://jquanta.dev/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
 
@@ -26,6 +26,7 @@ Short on time? After the step in the last column, students have the answer to th
 |---|---|---|---|
 | [1. Four chords](../exercises/docs/level-1/1_four_chords/four_chords.md) | The major scale, chords with three notes | Lists, loops, `record`, counting 100,000 tries | Step 6 |
 | [2. Bright or dark?](../exercises/docs/level-1/2_bright_or_dark/bright_or_dark.md) | Major and minor | Lists, random numbers, `record`. Is it luck? | Step 4 |
+| [3. Three violins, one melody](../exercises/docs/level-1/3_three_violins/three_violins.md) | A canon, a bass that repeats, notes of a chord | Arrays, loops, `%`, counting, a chart | Step 5 |
 
 ### Level 2: from about 15 years old
 
@@ -58,6 +59,7 @@ Why 12 keys? and Why do some chords clash? also fit in a maths or a physics less
 |---|---|---|
 | Four chords | Repeat the four chords, and let the class find songs that fit | A piano or a guitar, or the program |
 | Bright or dark? | Play ten chords for the class. Everybody writes down what they hear. Compare the results with luck | The program, paper |
+| Three violins, one melody | Sing Frère Jacques in three groups. Then let the second group start one beat after the first one | Nothing |
 | The chord that wants to go home | Sing a song together, and stop one note too early | Nothing |
 | A walk over Euler's map | Draw the map on the floor. Three students stand on the notes of a chord. For the next chord, only one may move | Chalk, a large floor |
 | Why 12 keys? | Look inside a piano, and measure two strings that are an octave apart. Is one twice as long? Why not exactly? | A piano |
@@ -72,6 +74,7 @@ Why 12 keys? and Why do some chords clash? also fit in a maths or a physics less
 **What do you hear?**
 
 - **Bright or dark?, step 6:** the scale says happy, and the speed says sad. Which one wins? Does everybody agree?
+- **Three violins, one melody, step 6:** all notes of your part fit. So why does one part sound better than another one?
 - **The chord that wants to go home, step 6:** for the model, Am is just as much home as C. What do your ears know that the model doesn't?
 - **Why do some chords clash?, step 1:** C and E sound nice, and two octaves lower they growl. What does that tell you about "nice" chords?
 
