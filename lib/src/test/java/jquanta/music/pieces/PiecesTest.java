@@ -64,6 +64,18 @@ public class PiecesTest {
         assertEquals("[C4]", piece.bar(piece.voices().getLast(), 1).getFirst().notes().toString());
     }
 
+    /** The theme starts in the viola, then goes to violin 2, and then to violin 1: each time an octave higher. */
+    @Test
+    public void testBeethovenAllegretto() {
+        Piece piece = Pieces.get("classical/beethoven/symphony_7_allegretto");
+        assertEquals(72, piece.bars());
+        assertEquals(144, piece.beats());
+        assertEquals(5, piece.voices().size());
+        assertEquals("[E3]", piece.bar(piece.voices().get(2), 1).getFirst().notes().toString());
+        assertEquals("[E4]", piece.bar(piece.voices().get(1), 25).getFirst().notes().toString());
+        assertEquals("[E5]", piece.bar(piece.voices().get(0), 49).getFirst().notes().toString());
+    }
+
     /** The example on the page Add a piece really works. */
     @Test
     public void testTheExampleOnThePage() throws IOException {

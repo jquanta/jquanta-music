@@ -1,5 +1,6 @@
 classical/bach/prelude_in_c
 classical/beethoven/symphony_5_opening
+classical/beethoven/symphony_7_allegretto
 classical/chopin/prelude_e_minor
 classical/unknown/dice_waltz
 folk/traditional/au_clair_de_la_lune
