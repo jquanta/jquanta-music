@@ -1,0 +1,32 @@
+%abc-2.1
+X:1
+T:Symphony No. 5, the opening
+C:Ludwig van Beethoven
+%%year 1808
+%%genre classical
+S:Bars 1 to 21 of the public-domain score of Mutopia, compared with a version for piano. Strings only, without the double bass
+Z:JQuanta
+M:2/4
+L:1/8
+Q:1/4=216
+%%score 1 2 3 4
+V:1 clef=treble name="Violin 1"
+V:2 clef=treble name="Violin 2"
+V:3 clef=alto name="Viola"
+V:4 clef=bass name="Cello"
+K:Cm
+% Bars 1 to 5
+[V:1] zGGG | !fermata!E4 | zFFF | D4- | !fermata!D4 |
+[V:2] zGGG | !fermata!E4 | zFFF | D4- | !fermata!D4 |
+[V:3] zG,G,G, | !fermata!E,4 | zF,F,F, | D,4- | !fermata!D,4 |
+[V:4] zG,,G,,G,, | !fermata!E,,4 | zF,,F,,F,, | D,,4- | !fermata!D,,4 |
+% Bars 6 to 13
+[V:1] Z | Z | zeee | c4- | c2z2 | Z | zfff | d4- |
+[V:2] zGGG | E4- | E4- | E4- | EGGG | D4- | D4 | G4- |
+[V:3] Z | zAAA | G4- | G4- | G2z2 | zAAA | G4 | D4- |
+[V:4] Z | C4- | C4- | C4- | C4 | =B,4- | =B,4- | =B,4- |
+% Bars 14 to 21. In the last bar, violin 1 also plays the three notes of violin 2
+[V:1] dggf | e4 | dggf | e4 | dggf | e2z2 | [A,^Fc]2z2 | !fermata!g4 |]
+[V:2] G4- | GEEF | G4- | GEEF | GddG | [CGe]2z2 | [A,^Fc]2z2 | [G,D=B]2z2 |]
+[V:3] D4 | EEEF | G4- | GEEF | G3D | E2z2 | A,2z2 | G,2z2 |]
+[V:4] =B,4 | C4 | =B,4 | C4 | =B,B,B,B, | C2z2 | A,,2z2 | G,,2z2 |]

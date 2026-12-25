@@ -1,6 +1,6 @@
 # For teachers: choose a music exercise
 
-**Seven exercises in which students discover harmony by programming it, and by listening. This page helps you choose one, prepare it and discuss it.**
+**Fifteen exercises in which students discover how music works, by programming it and by listening. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers](https://jquanta.dev/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
 
@@ -10,7 +10,7 @@
 
 **Nobody has to play an instrument or read music.** A note is the number of a piano key, and Java plays it. The names come later, when students need them. And you don't have to be a musician yourself. In a class with musicians, let them explain what they hear.
 
-**The exercises are about harmony:** which notes sound good together, and why one chord leads to the next. How sound itself works, with waves and vibrating strings, belongs to physics. Only the last exercise needs a little of that, and it explains it.
+**Most exercises are about harmony:** which notes sound good together, and why one chord leads to the next. A few are about rhythm and melody. How sound itself works, with waves and vibrating strings, belongs to physics. Only *Two hands that disagree*, *Why 12 keys?* and *Why do some chords clash?* need a little of that, and they explain it.
 
 **You need sound.** Give every student headphones, or one pair for two. Without them, a class with thirty different songs is hard to work in. The computer needs no other software: the sounds are in Java already.
 
@@ -26,6 +26,9 @@ Short on time? After the step in the last column, students have the answer to th
 |---|---|---|---|
 | [1. Four chords](../exercises/docs/level-1/1_four_chords/four_chords.md) | The major scale, chords with three notes | Lists, loops, `record`, counting 100,000 tries | Step 6 |
 | [2. Bright or dark?](../exercises/docs/level-1/2_bright_or_dark/bright_or_dark.md) | Major and minor | Lists, random numbers, `record`. Is it luck? | Step 4 |
+| [3. Three violins, one melody](../exercises/docs/level-1/3_three_violins/three_violins.md) | A canon, a bass that repeats, notes of a chord | Arrays, loops, `%`, counting, a chart | Step 5 |
+| [4. Two hands that disagree](../exercises/docs/level-1/4_two_hands/two_hands.md) | Rhythm, 3 against 2, from rhythm to tone | Loops, text, `%`, whole numbers and numbers with a point, a chart | Step 5 |
+| [5. Twelve bars](../exercises/docs/level-1/5_twelve_bars/twelve_bars.md) | The blues, a bass, the shuffle, the minor pentatonic scale | Arrays, loops, `%`, counting, random numbers | Step 4 |
 
 ### Level 2: from about 15 years old
 
@@ -34,6 +37,9 @@ Short on time? After the step in the last column, students have the answer to th
 | [1. The chord that wants to go home](../exercises/docs/level-2/1_going_home/going_home.md) | The chord V7, the leading note, the tritone | Types from a library, streams, giving a method to another method | Step 3 |
 | [2. A walk over Euler's map](../exercises/docs/level-2/2_eulers_map/eulers_map.md) | Changing key, chords that share notes | `Map`, `Queue`, finding the shortest way | Step 3 |
 | [3. Why 12 keys?](../exercises/docs/level-2/3_twelve_keys/twelve_keys.md) | Octaves and fifths, tuning. Powers and logarithms | Loops, `Math`, a chart | Step 4 |
+| [4. One pattern, a whole piece](../exercises/docs/level-2/4_one_pattern/one_pattern.md) | Broken chords, tension in a whole piece, a pedal point | Arrays, going through pairs, charts | Step 5 |
+| [5. How far can you get with four notes?](../exercises/docs/level-2/5_four_notes/four_notes.md) | A motif, rhythm, voices that take turns | Lists of records, finding a pattern, counting | Step 4 |
+| [6. Can dice write a waltz?](../exercises/docs/level-2/6_dice_waltz/dice_waltz.md) | A waltz, a row of chords under every melody | A table with two dimensions, chance, big numbers, an experiment | Step 4 |
 
 ### Level 3: from about 17 years old
 
@@ -41,15 +47,17 @@ Short on time? After the step in the last column, students have the answer to th
 |---|---|---|---|
 | [1. Four voices, like Bach](../exercises/docs/level-3/1_four_voices/four_voices.md) | Four-part harmony, and its rules | `record`, searching, dynamic programming | Step 4 |
 | [2. Why do some chords clash?](../exercises/docs/level-3/2_why_clash/why_clash.md) | Consonance and dissonance, overtones | `record`, going through pairs, charts | Step 3 |
+| [3. Sad in tiny steps](../exercises/docs/level-3/3_tiny_steps/tiny_steps.md) | Chords that slide in half steps, music and feelings | A method as a parameter, an experiment, recursion with a memory | Step 3 |
+| [4. The song machine](../exercises/docs/level-3/4_song_machine/song_machine.md) | Melodies, upbeats, songs with a plan | Maps with lists as keys, records, chance, learning from examples | Step 3 |
 
 **They are new to Java:** begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Four chords: it starts with an empty file, but the page helps with every step. [Making your own music](../exercises/docs/making_music.md) has small programs that are complete.
 
 **Do these first:** it helps to do
 
 - Four chords before all the others
-- The chord that wants to go home before A walk over Euler's map, and before Four voices, like Bach
+- The chord that wants to go home before A walk over Euler's map, One pattern, a whole piece, Can dice write a waltz? and Four voices, like Bach
 
-Why 12 keys? and Why do some chords clash? also fit in a maths or a physics lesson.
+Two hands that disagree, Why 12 keys? and Why do some chords clash? also fit in a maths or a physics lesson.
 
 ## Do it for real
 
@@ -57,9 +65,17 @@ Why 12 keys? and Why do some chords clash? also fit in a maths or a physics less
 |---|---|---|
 | Four chords | Repeat the four chords, and let the class find songs that fit | A piano or a guitar, or the program |
 | Bright or dark? | Play ten chords for the class. Everybody writes down what they hear. Compare the results with luck | The program, paper |
+| Three violins, one melody | Sing Frère Jacques in three groups. Then let the second group start one beat after the first one | Nothing |
+| Two hands that disagree | Half of the class claps 2, the other half claps 3. Then everybody tries both, with two hands on the table | Nothing |
+| Twelve bars | Let the program play the band. In turns, everybody sings or plays a question, the same question again, and an answer | The program. If you have them: instruments with the notes C, E♭, F, G and B♭ |
 | The chord that wants to go home | Sing a song together, and stop one note too early | Nothing |
 | A walk over Euler's map | Draw the map on the floor. Three students stand on the notes of a chord. For the next chord, only one may move | Chalk, a large floor |
 | Why 12 keys? | Look inside a piano, and measure two strings that are an octave apart. Is one twice as long? Why not exactly? | A piano |
+| One pattern, a whole piece | Five students each get one note. They play or sing in the order of the pattern, and change their notes when you say so | Five instruments, five bells, or a piano |
+| How far can you get with four notes? | Clap the motif. Then let four groups throw it to each other, in the order of the text picture in step 5 | Nothing |
+| Can dice write a waltz? | Throw real dice, sixteen times, and look up the bars in the table. Then play your waltz with the program | Two dice |
+| Sad in tiny steps | Do the experiment of step 3 with the whole class. Everybody writes down a number for each version, before anybody talks | Paper, and the program of one student |
+| The song machine | Everybody writes one note on a piece of paper, and only sees the note before it. Then sing the result. Do it again, and now everybody sees the last three notes | Paper, and a piano or a xylophone |
 | Four voices, like Bach | Sing the four voices of the best row, with one group for each color | The program, and four groups that dare |
 | Why do some chords clash? | Sing one long note together. Then let half of the class slide up very slowly | Nothing |
 
@@ -70,11 +86,19 @@ Why 12 keys? and Why do some chords clash? also fit in a maths or a physics less
 **What do you hear?**
 
 - **Bright or dark?, step 6:** the scale says happy, and the speed says sad. Which one wins? Does everybody agree?
+- **Three violins, one melody, step 6:** all notes of your part fit. So why does one part sound better than another one?
 - **The chord that wants to go home, step 6:** for the model, Am is just as much home as C. What do your ears know that the model doesn't?
+- **Twelve bars, step 4:** the note that rubs is one of the best. When is a note wrong?
 - **Why do some chords clash?, step 1:** C and E sound nice, and two octaves lower they growl. What does that tell you about "nice" chords?
+- **The song machine, the last question:** who made the new song: the people of the old songs, the machine, or the person who wrote the program?
 
 **Can you put music in numbers?**
 
+- **Two hands that disagree, step 5:** the program counts steps. Is that the same as how hard it is to tap? How would you measure that?
+- **One pattern, a whole piece, step 5:** the chart shows two peaks. Do you hear them too, if you don't look at the chart?
+- **How far can you get with four notes?, step 3:** the program finds what we told it to find. Which rule would you choose for the motif, and how many do you find then?
+- **Can dice write a waltz?, step 5:** who made the waltz: the dice, the player, or the person who wrote the 176 bars?
+- **Sad in tiny steps, step 3:** can you test a feeling? How many listeners do you need, and what must stay the same?
 - **The chord that wants to go home, step 4:** why 1 point for a tritone, and not 2? How would you find out which one is better?
 - **Four voices, like Bach, step 5:** the best row has the smallest number. Is it also the most beautiful one? What would you count?
 - **Bright or dark?, step 3:** somebody has 7 of 10 right. Would you believe that they hear it? What would you do to be more sure?

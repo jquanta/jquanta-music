@@ -1,0 +1,84 @@
+%abc-2.1
+X:1
+T:176 bars for a waltz with dice
+C:Unknown
+%%year 1793
+%%genre classical
+S:The dice game of Hummel and Simrock, often credited to Mozart. Two copies, compared with two printed editions, one of them by Karl Heinz Taubert, 1956
+Z:JQuanta
+M:3/8
+L:1/16
+Q:1/8=180
+%%score {1 2}
+V:1 clef=treble name="Right hand"
+V:2 clef=bass name="Left hand"
+K:C
+% Not a piece to play from start to end: the dice choose 16 of these bars. Without the trills. Eleven bars
+% end in two ways, and this is the second way. Copies don't agree about the last bass note of bar 122
+% (here G, or D) and about the fifth one of bar 138 (here C, or C sharp)
+% Bars 1 to 8
+[V:1] f2d2g2 | A2^FGBg | g2c2e2 | g2d4 | [GBdg]4z2 | G2c2e2 | ecegc'g | c4z2 |
+[V:2] F,2D,2G,2 | [B,,G,]4z2 | [C,E,]4z2 | G,,B,,G,2B,,2 | G,,2B,G,^F,E, | [C,E,]4z2 | [C,G,]4z2 | C,2G,,2C,,2 |
+% Bars 9 to 16
+[V:1] [ce]2[Bd]2z2 | BABcdB | ecBAG^F | [Ec]2[Ec]2[Ec]2 | c2G2E2 | c4z2 | e2gec2 | a2^f2d2 |
+[V:2] G,4G,,2 | G,4z2 | C,2D,2D,,2 | C,2C,2C,2 | [E,G,]4z2 | C,2G,,2C,,2 | [C,G,]4[C,E,]2 | [D,^F,]4[C,F,]2 |
+% Bars 17 to 24
+[V:1] cGceGc | G2c2e2 | ece2g2 | g2bd'd2 | cegdA^f | e2c2G2 | fedefg | [GBdg]4z2 |
+[V:2] [E,G,]4z2 | [C,E,]4[C,G,]2 | [C,G,]4[C,E,]2 | B,,4z2 | C,2D,2D,,2 | C,4z2 | F,E,D,E,F,G, | G,,2B,G,^F,E, |
+% Bars 25 to 32
+[V:1] D^FAd^fa | [ce]2[ce]2[ce]2 | fefdcB | ^fdAafd | BdgdB2 | [GBdg]4z2 | ecG2e2 | G2c2e2 |
+[V:2] D,4C,2 | C,E,G,E,CC, | [G,B,]4z2 | [C,A,]4z2 | G,4G,,2 | G,,2B,G,^F,E, | [C,G,]4[C,G,]2 | [C,E,]4z2 |
+% Bars 33 to 40
+[V:1] [GBdg]4z2 | ecdBG2 | A2d2^f2 | Aedg^fa | gbgdB2 | c2G2e2 | g2G2G2 | cBceGc |
+[V:2] G,,2B,G,^F,E, | G,4z2 | [D,^F,]4[C,A,]2 | C,2D,2D,,2 | [B,,D,]4z2 | [C,E,]G,[C,E,]G,[C,E,]G, | B,,D,G,D,B,,G,, | [C,E,]4z2 |
+% Bars 41 to 48
+[V:1] cBceG2 | BcdBAG | g2fedc | A2fdAB | cBcGEC | g2bgdB | g2gdb2 | e2cegc' |
+[V:2] [C,E,]4z2 | G,,4z2 | [C,E,]4z2 | F,4G,2 | [E,G,]4z2 | [B,,D,]4z2 | [B,,D,]4z2 | [C,G,]4[C,E,]2 |
+% Bars 49 to 56
+[V:1] e2c2G2 | c2ecG2 | cGecge | d^cdfGB | [ce]2[ce][df][eg]2 | [Ec]2[Ec]2[Ec]2 | g2b2d2 | dBG2z2 |
+[V:2] [C,E,]G,[C,E,]G,[C,E,]G, | [E,G,]4z2 | [C,E,]4z2 | F,4G,2 | C,4z2 | C,2C,2C,2 | [B,,D,]4z2 | [G,,G,]4G,2 |
+% Bars 57 to 64
+[V:1] e2c2G2 | g2e2c2 | g2c2e2 | g2fedc | c2ecg2 | ecBGA^F | ecBcG2 | egc'gec |
+[V:2] [C,E,]G,[C,E,]G,[C,E,]G, | [C,E,]G,[C,E,]G,[C,E,]G, | [C,E,]G,[C,E,]G,[C,E,]G, | [C,E,]4z2 | [E,G,]4z2 | C,2D,2D,,2 | C,4z2 | [C,G,]4[C,G,]2 |
+% Bars 65 to 72
+[V:1] dAd2^f2 | ^f2a2f2 | cBceGc | g2bgdg | g2e2c2 | ^f2afdf | gbd'bg2 | fedcBd |
+[V:2] [D,^F,]4z2 | [D,A,]2[D,^F,]2[C,D,]2 | [C,E,]4[E,G,]2 | B,,4z2 | [C,E,]4z2 | D,4C,2 | [B,,D,]4[B,,D,]2 | F,4G,2 |
+% Bars 73 to 80
+[V:1] g2e2c2 | c'bc'gec | [d^f]2[df]2[df]2 | c'bc'gec | gbg2d2 | c2C2z2 | c4z2 | d2A2^f2 |
+[V:2] [C,E,]G,[C,E,]G,[C,E,]G, | [C,E,]4z2 | C,2C,2C,2 | [C,E,]4[C,G,]2 | [B,,D,]4[B,,G,]2 | C,4C,,2 | C,2G,,2C,,2 | C,4z2 |
+% Bars 81 to 88
+[V:1] [GBdg]4z2 | dBG2g2 | c4z2 | cGecge | c2e2G2 | d2dgb2 | g2c2e2 | gdgbgd |
+[V:2] G,,2B,G,^F,E, | [B,,G,]4[B,,D,]2 | C,2G,,2C,,2 | [C,E,]4z2 | [E,G,]4z2 | [B,,G,]4z2 | [C,E,]4[C,G,]2 | [B,,D,]4[B,,D,]2 |
+% Bars 89 to 96
+[V:1] fed2g2 | ^fad'afa | [GBdg]4z2 | [Bd]2gbd2 | c4z2 | [GBdg]4z2 | g2e2c2 | e2c2G2 |
+[V:2] F,E,D,2G,2 | [C,A,]4[C,A,]2 | G,,2B,G,^F,E, | [G,,G,]4G,2 | C,2G,,2C,,2 | G,,2B,G,^F,E, | [C,E,]4z2 | C,4z2 |
+% Bars 97 to 104
+[V:1] g^fgdBG | c2G2e2 | ^f2a2d2 | [GBdg]4z2 | edegc'g | ^fdA2f2 | cecGE2 | edegc'g |
+[V:2] [B,,D,]4[B,,G,]2 | [C,E,]G,[C,E,]G,[C,E,]G, | [C,A,]4[C,A,]2 | G,,2B,G,^F,E, | [C,G,]4[C,E,]2 | [C,A,]4[C,A,]2 | [E,G,]4z2 | C,4z2 |
+% Bars 105 to 112
+[V:1] ^f2afdf | A2dcBA | [GBdg]4z2 | e2g2c'2 | dfdfBd | [Bd][Ac][Ac][GB][GB][^FA] | c4z2 | e2c2G2 |
+[V:2] C,4z2 | C,2D,2D,,2 | G,,2B,G,^F,E, | [C,G,]4[C,E,]2 | [F,A,]4[G,D]2 | C,2D,2D,,2 | C,2G,,2C,,2 | [C,E,]G,[C,E,]G,[C,E,]G, |
+% Bars 113 to 120
+[V:1] f2d2B2 | [Bd]2[Bd]2[Bd]2 | cGecge | dfafdB | dAd^faf | eagb^fa | ecgec'g | d'2a^fdA |
+[V:2] [G,B,]4z2 | G,2G,2G,2 | [C,E,]4z2 | F,4G,2 | [D,^F,]4z2 | C,2D,2D,,2 | [C,E,]4z2 | [D,^F,]4[C,F,]2 |
+% Bars 121 to 128
+[V:1] g2bgd2 | g^fgbd2 | [GBdg]4z2 | [Ec]2[Ec]2[Ec]2 | gedBG2 | cGceg[ce] | [GBdg]4z2 | B2d2g2 |
+[V:2] [B,,G,]4z2 | [B,,D,]2[B,,D,]2[B,,G,]2 | G,,2B,G,^F,E, | C,2C,2C,2 | G,2G,,2z2 | E,4E,C, | G,,2B,G,^F,E, | G,,4z2 |
+% Bars 129 to 136
+[V:1] ag^fgd2 | [Ec]2[Ec]2[Ec]2 | c4z2 | [ce]2[Bd][GB]G2 | d2gdBd | Ae[Bd][Ac][GB][^FA] | ^f2fda2 | c'bc'gec |
+[V:2] [B,,D,]2[B,,D,]2[B,,G,]2 | C,2C,2C,2 | C,2G,,2C,,2 | G,2G,,2z2 | [B,,G,]4z2 | C,2D,2D,,2 | [C,D,]2[C,D,]2[C,D,]2 | [C,E,]4z2 |
+% Bars 137 to 144
+[V:1] c2G2e2 | [Ad^f]2f4 | gbgbd2 | A2Ad^f2 | defdcB | c2G2e2 | g2dBG2 | g2c2e2 |
+[V:2] [C,E,]G,[C,E,]G,[C,E,]G, | D,,D,^C,D,=C,D, | B,,4z2 | [C,^F,]2[C,F,]2[C,A,]2 | [B,,G,]4G,,2 | [C,E,]4z2 | [B,,D,]4[B,,D,]2 | [C,E,]G,[C,E,]G,[C,E,]G, |
+% Bars 145 to 152
+[V:1] dfAdBd | [^Fd]2[d^f]2[fa]2 | ec'bga^f | c'bc'gec | fdA2B2 | [Gce]2e4 | c4z2 | g2fedc |
+[V:2] F,4G,2 | C,2C,2C,2 | C,2D,2D,,2 | [C,E,]4z2 | F,4G,2 | C,B,,C,D,E,^F, | C,2G,,2C,,2 | [C,E,]4z2 |
+% Bars 153 to 160
+[V:1] dA^fdaf | d^cd^faf | gbgdBG | cGecg2 | edegc'g | B2dBAG | egdcBA | cBceGc |
+[V:2] C,4z2 | C,4z2 | [B,,D,]4z2 | [E,G,]4z2 | C,4z2 | G,,4z2 | C,2D,2D,,2 | [C,E,]4[C,E,]2 |
+% Bars 161 to 168
+[V:1] [^Fd]2[Fd]2[Fd]2 | edegc'g | g^fgdBG | d2G4 | d2B2G2 | dbgdB2 | c2cde2 | g2fedc |
+[V:2] C,2C,2C,2 | [C,G,]4[C,E,]2 | [B,,D,]4z2 | G,^F,G,D,B,,G,, | B,,4z2 | [G,B,]4z2 | [C,E,]4z2 | [C,E,]4[E,G,]2 |
+% Bars 169 to 176
+[V:1] egdgA^f | c4z2 | Bcdefd | c4z2 | faA2Bd | G2c2e2 | ecBdg2 | agbgdg |]
+[V:2] C,2D,2D,,2 | C,2G,,2C,,2 | [G,,G,]4[B,,G,]2 | C,2G,,2C,,2 | F,4G,2 | [C,E,]G,[C,E,]G,[C,E,]G, | G,2G,,2z2 | [B,,D,]4[B,,D,]2 |]

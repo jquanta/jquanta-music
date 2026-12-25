@@ -186,3 +186,5 @@ The roughness is real: people hear it, and it starts in the ear. But that doesn'
 - **The Tsimane':** Josh McDermott and others, [Indifference to dissonance in native Amazonians](https://pubmed.ncbi.nlm.nih.gov/27409816/), 2016.
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+**Next:** [Sad in tiny steps](../3_tiny_steps/tiny_steps.md)

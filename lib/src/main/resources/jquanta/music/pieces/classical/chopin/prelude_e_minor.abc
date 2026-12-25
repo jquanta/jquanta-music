@@ -1,0 +1,40 @@
+%abc-2.1
+X:1
+T:Prelude in E minor, Op. 28 No. 4
+C:Frédéric Chopin
+%%year 1839
+%%genre classical
+S:The first German print (Breitkopf & Härtel, 1839), compared with the scores of Mutopia and the Humdrum project
+Z:JQuanta
+M:2/2
+L:1/8
+Q:1/4=50
+%%score {1 2}
+V:1 clef=treble name="Right hand"
+V:2 clef=bass name="Left hand"
+K:Em
+% Without the short extra notes in bars 11, 16 and 19. Chopin only wrote "Largo", very slow: the speed is our choice
+% One short bar to start with
+[V:1] B,3/2B/ |
+[V:2] z2 |
+% Bars 1 to 4
+[V:1] B6c2 | B6c2 | B6c2 | B6_B2 |
+[V:2] [G,B,E][G,B,E][G,B,E][G,B,E] [G,B,E][G,B,E][G,B,E][G,B,E] | [F,A,E][F,A,E][F,A,E][F,A,E] [F,A,_E][F,A,E][F,A,E][F,A,E] | [=F,A,_E][F,A,E][F,A,E][F,A,E] [F,A,D][F,A,D][F,^G,D][F,G,D] | [E,^G,D][E,G,D][E,G,D][E,G,D] [E,=G,D][E,G,D][E,G,^C][E,G,C] |
+% Bars 5 to 8
+[V:1] A6B2 | A6B2 | A6B3/2A/ | A6^G2- |
+[V:2] [E,G,C][E,G,C][E,G,C][E,G,C] [E,F,C][E,F,C][E,F,C][E,F,C] | [E,F,C][E,F,C][E,F,C][E,F,C] [^D,F,C][D,F,C][D,F,C][D,F,C] | [D,F,C][D,F,C][D,F,C][D,F,C] [D,F,C][D,F,C][D,F,C][D,F,C] | [D,=F,C][D,F,C][D,F,C][D,F,C] [D,F,B,][D,F,B,][D,F,B,][D,F,B,] |
+% Bars 9 to 12
+[V:1] ^G2AB dcEA | F6A2 | F6A2 | GFCB, ^DF (3=dcB |
+[V:2] [C,E,B,][C,E,B,][C,E,A,][C,E,A,] [C,E,A,][C,E,A,][C,E,A,][C,E,A,] | [B,,E,A,][B,,E,A,][B,,^D,A,][B,,D,A,] [C,E,A,][C,E,A,][C,E,A,][C,E,A,] | [B,,^D,A,][B,,D,A,][B,,D,A,][B,,D,A,] [C,E,A,][C,E,A,][C,E,A,][C,E,A,] | [B,,^D,A,]2z2 z4 |
+% Bars 13 to 16
+[V:1] B6c2 | B6c2 | B6c2 | B3/2^A/A2 g2f3/2e/ |
+[V:2] [G,B,E][G,B,E][G,B,E][G,B,E] [G,B,E][G,B,E][G,B,E][G,B,E] | [F,A,E][F,A,E][F,A,E][F,A,E] [=F,A,_E][F,A,E][F,A,E][F,A,E] | [=F,_A,_E][F,A,E][F,A,D][F,A,D] [=E,^G,D][E,G,D][E,G,D][E,G,D] | [E,G,D][E,G,D][E,G,^C][E,G,C] [^C,E,^A,][C,E,A,][=C,E,=A,][C,E,A,] |
+% Bars 17 to 20
+[V:1] e^dc'd degB | dc (3eEA F3A | F6A2 | F6-F3/2E/ |
+[V:2] [B,,,B,,][A,CFA][A,CFA][A,CFA] [G,B,^DF][G,B,E][G,B,E][G,B,E] | [A,CE][A,CE]A,,[E,F,C] [B,,E,B,][B,,E,B,][C,E,A,][C,E,A,] | [B,,E,B,][B,,E,B,][B,,E,B,][B,,E,B,] [C,E,A,][C,E,A,][C,E,A,][C,E,A,] | [B,,E,B,][B,,E,B,][B,,E,B,][B,,E,B,] [B,,^D,B,][B,,D,B,][B,,D,A,][B,,D,A,] |
+% Bars 21 to 24
+[V:1] E6F2 | E6F2 | E4 !fermata!z4 | E4 ^D4 |
+[V:2] [C,G,][C,G,][C,G,][C,G,] [C,_B,][C,B,][C,E,A,][C,E,A,] | [B,,E,A,][B,,E,A,][B,,E,^G,][B,,E,G,] [B,,E,=G,][B,,E,G,][B,,E,G,][B,,E,G,] | [_B,,C,G,]4 !fermata!z4 | [B,,,B,,E,F,B,]4 [B,,,F,,B,,^D,F,B,]4 |
+% Bar 25
+[V:1] !fermata!E8 |]
+[V:2] !fermata![E,,,E,,E,G,B,]8 |]

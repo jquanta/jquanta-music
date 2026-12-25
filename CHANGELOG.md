@@ -6,6 +6,31 @@ Every version of JQuanta Music, newest first. The version on top, with "Not rele
 
 Not released yet.
 
+### The exercises
+
+- [Three violins, one melody](https://jquanta.dev/music/exercises/docs/level-1/3_three_violins/three_violins.html): in Pachelbel's Canon, three violins play the same melody at different times. Why does it still fit?
+- [One pattern, a whole piece](https://jquanta.dev/music/exercises/docs/level-2/4_one_pattern/one_pattern.html): one of Bach's best-known pieces is made of one simple pattern. How can that be enough for a whole piece?
+- [How far can you get with four notes?](https://jquanta.dev/music/exercises/docs/level-2/5_four_notes/four_notes.html): let a program find the most famous motif in the world, in the opening of Beethoven's Fifth
+- [Can dice write a waltz?](https://jquanta.dev/music/exercises/docs/level-2/6_dice_waltz/dice_waltz.html): play a game of more than 200 years old, count its 46 quadrillion waltzes, and find the secret plan
+- [Sad in tiny steps](https://jquanta.dev/music/exercises/docs/level-3/3_tiny_steps/tiny_steps.html): follow the chords of a famous prelude by Chopin, do an experiment about sad music, and find one of 3 billion slides
+- [Two hands that disagree](https://jquanta.dev/music/exercises/docs/level-1/4_two_hands/two_hands.html): the rhythm 3 against 2. Why is it so hard to tap, and what do you hear if it goes very fast?
+- [Twelve bars](https://jquanta.dev/music/exercises/docs/level-1/5_twelve_bars/twelve_bars.html): build a small blues band, and play a solo with five notes
+- [The song machine](https://jquanta.dev/music/exercises/docs/level-3/4_song_machine/song_machine.html): a program learns from eight old folk songs, and invents new ones
+
+### The pages
+
+- [Add a piece](https://jquanta.dev/music/docs/add_a_piece.html): how to add a piece of your own, as one text file.
+
+### The library
+
+- `Pieces` has whole pieces of music, by composer and by genre: Bach's Prelude in C, the opening of Beethoven's Fifth, the opening of the Allegretto from his Seventh, a prelude by Chopin, 176 bars for a dice waltz, and eight folk songs. Each piece is one text file in abc, and `AbcReader` tells you the line if there is a mistake in it.
+- `PieceSound` plays a whole piece, with all its voices.
+- `PieceSheet` shows a piece as sheet music, or only its first bars. Four exercises have a picture of it.
+
+### Uses
+
+- JQuanta Common 0.5.0, for the sheet music.
+
 ## 0.1.0 (25 December 2026)
 
 The first version: seven exercises about harmony, and three pictures that move with the music.

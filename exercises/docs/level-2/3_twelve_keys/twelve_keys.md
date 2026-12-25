@@ -206,4 +206,4 @@ Your program can't let you hear pure fifths. The sound of `SimpleSound` has 12 e
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-**Next:** [Four voices, like Bach](../../level-3/1_four_voices/four_voices.md)
+**Next:** [One pattern, a whole piece](../4_one_pattern/one_pattern.md)

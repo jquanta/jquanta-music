@@ -120,6 +120,21 @@ map.show();
 
 Now the chords are triangles, and you see which ones are neighbors. [A walk over Euler's map](level-2/2_eulers_map/eulers_map.md) explains it.
 
+## A whole piece
+
+The library has whole pieces too, with all their voices. Put these lines in a `main`, and import `Piece` and `Pieces` from `jquanta.music.pieces`, and `PieceSound` and `PieceSheet` from `jquanta.music.visuals`:
+
+```java
+Piece piece = Pieces.get("classical/bach/prelude_in_c");
+System.out.println(piece.title() + ", " + piece.bars() + " bars");
+PieceSound.of(piece, Instrument.PIANO).play();
+PieceSheet.of(piece, 4).show();
+```
+
+`PieceSheet` writes it as sheet music. Here you see only the first 4 bars. Without the 4, you see the whole piece.
+
+`Pieces.names()` gives you the list. Every piece is a small text file, so you can also [add a piece](../../docs/add_a_piece.md) yourself.
+
 ## It doesn't work!
 
 <details>
@@ -159,6 +174,6 @@ It waits until the music of the first window is over. Click **Stop** in the firs
 
 ## Use it in the exercises
 
-- **`SimpleSound`:** [Four chords](level-1/1_four_chords/four_chords.md) and [Bright or dark?](level-1/2_bright_or_dark/bright_or_dark.md)
+- **`SimpleSound`:** [Four chords](level-1/1_four_chords/four_chords.md), [Bright or dark?](level-1/2_bright_or_dark/bright_or_dark.md) and [Three violins, one melody](level-1/3_three_violins/three_violins.md), where notes sound at the same time. [Two hands that disagree](level-1/4_two_hands/two_hands.md) is all about rhythm, and in [Twelve bars](level-1/5_twelve_bars/twelve_bars.md) you build a small blues band. In [How far can you get with four notes?](level-2/5_four_notes/four_notes.md), a whole piece comes from a file. And in [Can dice write a waltz?](level-2/6_dice_waltz/dice_waltz.md), the dice choose what you hear
 - **`ChordAnimation`:** [The chord that wants to go home](level-2/1_going_home/going_home.md) and [Four voices, like Bach](level-3/1_four_voices/four_voices.md)
 - **`TonnetzAnimation`:** [A walk over Euler's map](level-2/2_eulers_map/eulers_map.md)
