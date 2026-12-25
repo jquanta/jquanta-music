@@ -197,6 +197,16 @@ List<Note> right = chord.notesFrom(PitchClass.A.inOctave(4), 4);
 music.addArpeggio(4, chord, left, right, Arpeggio.UP_AND_DOWN);
 ```
 
+## See the sheet music too
+
+Put this line above `music.show()`:
+
+```java
+music.addScore();
+```
+
+A second window opens below the first one, with the same music on paper. The notes that sound are red in both windows, so you can learn to read them while you listen. It works for `TonnetzAnimation` too. That one has no key yet, so you say which one it is: `map.addScore(Scale.minor(PitchClass.A))`.
+
 ## A walk over the map
 
 `TonnetzAnimation` works the same, but you don't need a key. Put these lines in the `main` of `ChordExample`, and import `jquanta.music.visuals.TonnetzAnimation`:

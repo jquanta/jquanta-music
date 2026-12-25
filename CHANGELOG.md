@@ -30,13 +30,14 @@ Not released yet.
 - `ChordQuality` has 23 more kinds of chords, so 34 in total: such as Esus4, Csus2, C5, C6, Cadd9, C9, C7♭9 and C13. [Making your own music](https://jquanta.dev/music/exercises/docs/making_music.html) has the whole list.
 - `setDirection(Direction.DOWN)` makes the voices of `ChordAnimation` and `TonnetzAnimation` go down from chord to chord, and `Direction.UP` makes them go up.
 - `addArpeggio` plays a chord one note at a time, on the chord wheel and on Euler's map: up, down, or there and back. You can choose the notes for both hands, and `Chord.notesFrom` helps with that.
+- `addScore` opens a second window with the same music as sheet music. The notes that sound are red, on the wheel or the map and on paper at the same time.
 - `addAt` plays notes together with the chords of an animation, such as a melody. On the map, the note of now has a bigger dot.
 - On the circle of fifths, the ball waits during a chord that has no place on the wheel, such as Esus4. Before, it went away.
 - The upper voices of an animation always stay above the lowest one.
 
 ### Uses
 
-- JQuanta Common 0.5.0, for the sheet music.
+- JQuanta Common 0.6.0, for the sheet music.
 
 ## 0.1.0 (25 December 2026)
 

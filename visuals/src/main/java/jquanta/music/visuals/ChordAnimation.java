@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.function.ToDoubleFunction;
 import javax.swing.JPanel;
 import jquanta.common.sound.Instrument;
+import jquanta.common.sound.SheetMusic;
 import jquanta.music.Arpeggio;
 import jquanta.music.Chord;
 import jquanta.music.Direction;
@@ -33,6 +34,7 @@ public final class ChordAnimation {
     /// The curve of the tension gets this part of the height.
     private static final double CURVE_PART = 0.26;
 
+    private final Scale key;
     private final ChordWheel wheel;
     private final Player player;
     private ToDoubleFunction<Chord> tension;
@@ -44,6 +46,7 @@ public final class ChordAnimation {
     /// @param beatsPerMinute how fast it goes. Most pop songs have between 90 and 130 beats per minute
     /// @throws IllegalArgumentException if the number of beats is not between 10 and 500
     public ChordAnimation(String title, Scale key, double beatsPerMinute) {
+        this.key = key;
         this.wheel = new ChordWheel(key);
         this.player = new Player(title, beatsPerMinute, new WheelAndNotes());
     }
@@ -141,6 +144,20 @@ public final class ChordAnimation {
         this.tension = tension;
     }
 
+    /// Shows the music as sheet music too, in a window of its own below this one. The notes that sound are red. It opens with
+    /// [#show()], and has the names of the chords above it. An arpeggio has the left hand on the lower staff, and the right hand on
+    /// the upper one. It is always in 4/4: four beats in a bar.
+    ///
+    /// ```
+    /// music.addScore();
+    /// ```
+    ///
+    /// Not every length fits on paper: 0.3 beats doesn't, for example. Then [#show()] gives an [IllegalArgumentException] that
+    /// tells you why.
+    public void addScore() {
+        player.addScore(key);
+    }
+
     /// Opens the window and plays the music. If another window plays, it waits until that music is over.
     public void show() {
         player.show();
@@ -153,6 +170,10 @@ public final class ChordAnimation {
 
     List<Step> steps() {
         return player.steps();
+    }
+
+    SheetMusic sheet() {
+        return player.sheet(key);
     }
 
     JPanel panel() {
