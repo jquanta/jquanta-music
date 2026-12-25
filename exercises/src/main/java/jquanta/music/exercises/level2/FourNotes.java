@@ -13,6 +13,7 @@ import jquanta.music.pieces.Piece;
 import jquanta.music.pieces.Pieces;
 import jquanta.music.pieces.TimedNotes;
 import jquanta.music.pieces.Voice;
+import jquanta.music.visuals.PieceSheet;
 import jquanta.music.visuals.PieceSound;
 
 /** Solution of the exercise in exercises/docs/level-2/5_four_notes/four_notes.md. */
