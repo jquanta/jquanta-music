@@ -15,6 +15,7 @@
 | [Can dice write a waltz?](exercises/docs/level-2/6_dice_waltz/dice_waltz.md) | 2 | Sixteen throws with two dice, and you have a waltz. How can luck sound like real music? |
 | [Four voices, like Bach](exercises/docs/level-3/1_four_voices/four_voices.md) | 3 | Can Java write music for four singers, as smoothly as possible? |
 | [Why do some chords clash?](exercises/docs/level-3/2_why_clash/why_clash.md) | 3 | Can you calculate which notes melt together, and which ones fight? |
+| [Sad in tiny steps](exercises/docs/level-3/3_tiny_steps/tiny_steps.md) | 3 | The melody of this piece by Chopin hardly moves. So why does it sound so sad? |
 
 - **Start:** open `exercises/src/main/java/jquanta/music/exercises/level1/FourChords.java`. You need Java 25 or newer, and your sound on.
 - **Your own music:** [Making your own music](exercises/docs/making_music.md) has small, complete examples.
