@@ -51,7 +51,7 @@ The [homepage](../index.html#time) shows the history of music in rows. Every row
 1. Find the row of your piece in `index.html`, below "Music through time". Add a dot to it, with the year of the piece.
 2. Copy a card to the period with the same name. The name behind `data-piece` is the one from `list.txt`. Ask one question that people can answer with their ears.
 3. Tell why you chose it, at "Why this piece?". But don't give away the answer to your question.
-4. A browser can't read abc. So write the notes again for the homepage: `mvn -pl lib test -Dtest=MusicPageTest -Dwrite=true`.
+4. A browser can't read abc. So write the notes again for the homepage: `./mvnw -pl lib test -Dtest=MusicPageTest -Dwrite=true`.
 
 If you forget something, the tests tell you.
 
