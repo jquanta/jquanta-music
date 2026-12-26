@@ -44,6 +44,16 @@ The line of a voice can also name its clef: `V:3 clef=alto name="Viola"`. You ca
 
 `Pieces.byComposer()` and `Pieces.byGenre()` give you all pieces in groups.
 
+## On the homepage
+
+The [homepage](../index.html#time) shows a few pieces from old to new. A piece gets a place there if it has **one idea that you can really hear**. It doesn't matter who wrote it, or how famous it is.
+
+1. Copy a card in `index.html`, below "Music through time". The name behind `data-piece` is the one from `list.txt`. Ask one question that people can answer with their ears.
+2. Add a dot to the line above the cards.
+3. A browser can't read abc. So write the notes again for the homepage: `mvn -pl lib test -Dtest=MusicPageTest -Dwrite=true`.
+
+If you forget something, the tests tell you.
+
 ## The lines at the top
 
 | Line | What it tells | Example |

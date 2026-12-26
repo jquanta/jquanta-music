@@ -1,0 +1,46 @@
+%abc-2.1
+X:1
+T:Che si può fare
+C:Barbara Strozzi
+%%year 1664
+%%genre classical
+S:The first edition: Arie, opus 8, Venice, 1664, pages 100 to 102. Compared with the edition of Bernard Meylan on IMSLP
+Z:JQuanta
+M:3/2
+L:1/2
+Q:1/2=108
+%%score 1 2
+V:1 clef=treble name="Voice"
+V:2 clef=bass name="Bass"
+K:Em
+% The first part of the song, until the second verse begins. The old book gives no tempo, so this one is ours
+% Its bars are not all equally long. Here, every note of the bass has a bar of its own
+% The bass plays the same four notes 14 times. The first time, the voice is still silent
+[V:1] Z4 |
+[V:2] E,3 | D,3 | C,3 | B,,3 |
+[V:1] EGA | B2B | ze2 | ^d3/2c/B- |
+[V:2] E,3 | D,3 | C,3 | B,,3 |
+[V:1] B3 | z3 | Bef | f2f |
+[V:2] E,3 | D,3 | C,3 | B,,3 |
+[V:1] zzg | gBB | eAA | dGG |
+[V:2] E,3 | D,3 | C,3 | B,,3 |
+[V:1] c2c | cBB | BAB | B2z |
+[V:2] E,3 | D,3 | C,3 | B,,3 |
+[V:1] EGA | B2B | ze2 | ^d3/2c/B- |
+[V:2] E,3 | D,3 | C,3 | B,,3 |
+[V:1] B3 | zzB | eee | gde |
+[V:2] E,3 | D,3 | C,3 | B,,3 |
+[V:1] cec | FBG | EcA | ^DBG |
+[V:2] E,3 | D,3 | C,3 | B,,3 |
+[V:1] EEF | GF2 | FE2 | ^DG2- |
+[V:2] E,3 | D,3 | C,3 | B,,3 |
+[V:1] GFB | cB2- | B^DE | E^D^D |
+[V:2] E,3 | D,3 | C,3 | B,,3 |
+[V:1] EGA | B2B | ze2 | ^d3/2c/B- |
+[V:2] E,3 | D,3 | C,3 | B,,3 |
+[V:1] B3 | z3 | Bef | f2f |
+[V:2] E,3 | D,3 | C,3 | B,,3 |
+[V:1] zB2- | BBB | B3- | B3 |
+[V:2] E,3 | D,3 | C,3 | B,,3 |
+[V:1] B3- | B3 | z3 | z3 |]
+[V:2] E,3 | D,3 | C,3 | B,,3 |]

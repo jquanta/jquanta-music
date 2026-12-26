@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JQuanta Music</title>
-  <meta name="description" content="Music that you can play with, in Java. Exercises to discover harmony and programming.">
+  <meta name="description" content="Music that you can play with, in Java. Listen to a piece, find out why it works, and use that in music of your own.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jquanta.dev/music/">
   <meta property="og:site_name" content="JQuanta Music">
@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="exercises/docs/exercise.css">
   <link rel="stylesheet" href="https://jquanta.dev/shared/homepage.css">
   <script src="https://jquanta.dev/shared/homepage.js" defer></script>
+  <script src="docs/music/pieces.js" defer></script>
+  <script src="docs/music/player.js" defer></script>
   <style>
     /* The colors of the picture. All other styling is shared with our other sites */
     .triangle { fill: var(--box); stroke: var(--text); stroke-width: 3; stroke-linejoin: round; }
@@ -26,6 +28,31 @@
     .note.here { fill: var(--text); }
     figure text { fill: var(--text); font-size: 19px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
     figure text.here { fill: var(--bg); }
+    /* The pieces, the line of time, and the ideas */
+    .play { position: relative; display: block; width: 100%; padding: 0; margin: 0 0 .75rem; border: 1px solid var(--line); background: #f4f7fb; cursor: pointer; }
+    .play canvas { display: block; width: 100%; height: auto; }
+    .play span { position: absolute; left: .5rem; bottom: .5rem; width: 2rem; height: 2rem; border-radius: 50%; background: #b8431f; }
+    .play span::before { content: ""; position: absolute; left: .75rem; top: .55rem; border: .45rem solid transparent; border-left: .7rem solid #fff; border-right: 0; }
+    .play.on span::before { left: .65rem; top: .65rem; border: 0; width: .7rem; height: .7rem; background: #fff; }
+    .play:hover { border-color: var(--accent); }
+    .play:focus-visible, .time a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .pieces { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+    .pieces li { scroll-margin-top: 1.5rem; }
+    .pieces a { display: inline; text-decoration: underline; }
+    .pieces .when { font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--accent); }
+    .pieces details { border: 0; background: none; padding: 0; margin: .25rem 0; }
+    .pieces summary { padding: .2rem 0; }
+    .time { overflow-x: auto; }
+    .time svg { display: block; width: 100%; min-width: 40rem; }
+    .time .line { stroke: var(--soft); stroke-width: 2; }
+    .time text { fill: var(--text); font-size: 18px; font-weight: 600; text-anchor: middle; }
+    .time .year { fill: var(--soft); font-size: 15px; font-weight: 400; }
+    .time circle { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+    .time a:hover text { text-decoration: underline; }
+    .time a.on circle { r: 12px; }
+    .ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 2.5rem; margin: 1.5rem 0; }
+    .ideas h3 { margin: 0 0 .25rem; }
+    .ideas p { margin: 0 0 .4rem; line-height: 1.45; }
   </style>
   <script>
     // Light or dark, if you have chosen one here or on one of the other websites
@@ -42,8 +69,8 @@
         <h1>JQuanta Music</h1>
         <a class="stamp" href="#types"><strong>Strongly typed</strong> with notes and chords</a>
       </div>
-      <p class="lead"><strong>Music that you can play with, in Java.</strong> Why do some chords sound good together? You find out with a small program, and you hear the answer right away. You don’t have to play an instrument.</p>
-      <p class="go"><a class="main" href="exercises/docs/level-1/1_four_chords/four_chords.html">Start with exercise 1</a> <a href="https://github.com/jquanta/jquanta-music">See the code on GitHub</a></p>
+      <p class="lead"><strong>Music that you can play with, in Java.</strong> Listen to a piece, find out why it works, and use that in music of your own. You don’t have to play an instrument.</p>
+      <p class="go"><a class="main" href="exercises/docs/level-1/1_four_chords/four_chords.html">Start with exercise 1</a> <a href="#time">Listen first</a> <a href="https://github.com/jquanta/jquanta-music">See the code on GitHub</a></p>
     </div>
     <figure>
       <svg viewBox="0 0 286 292" aria-hidden="true"><path class="triangle" d="M23 42L143 42L83 145.9Z"/><text x="83" y="76.6">Am</text><path class="triangle" d="M143 42L263 42L203 145.9Z"/><text x="203" y="76.6">Em</text><path class="triangle" d="M83 145.9L203 145.9L143 249.8Z"/><text x="143" y="180.6">Cm</text><path class="triangle here" d="M83 145.9L203 145.9L143 42Z"/><text class="here" x="143" y="111.3">C</text><circle class="note" cx="23" cy="42" r="20"/><text x="23" y="42">A</text><circle class="note here" cx="143" cy="42" r="20"/><text class="here" x="143" y="42">E</text><circle class="note" cx="263" cy="42" r="20"/><text x="263" y="42">B</text><circle class="note here" cx="83" cy="145.9" r="20"/><text class="here" x="83" y="145.9">C</text><circle class="note here" cx="203" cy="145.9" r="20"/><text class="here" x="203" y="145.9">G</text><circle class="note" cx="143" cy="249.8" r="20"/><text x="143" y="249.8">E♭</text></svg>
@@ -53,33 +80,117 @@
 
   <h2 id="goal">Our goal</h2>
   <div class="text">
-    <p><strong>We want young people to discover music and programming together, because each makes the other easier to understand.</strong></p>
-    <p>You hear music every day. But why does a sad song sound sad, and why do you know that a song is almost over? If you can explain it to a computer, you understand it yourself. And a program is more fun to write if you can sing along.</p>
-    <p>That is why we want:</p>
-    <ul>
-      <li><strong>Questions first.</strong> Every exercise starts with something that you want to know, not with a rule from a music book.</li>
-      <li><strong>Your ears decide.</strong> A program can count and compare. If it is beautiful, you hear yourself.</li>
-      <li><strong>Code that you can read.</strong> Your program looks like the music that it plays, so you can see how it works.</li>
-      <li><strong>Free for everybody.</strong> Use it at home or at school, change it, and share it.</li>
-    </ul>
-    <p>It is made for learning, from about 13 years old, and for the parents and teachers who help. <a href="docs/for_teachers.html">For teachers</a> shows which exercise fits your lesson.</p>
+    <p><strong>You can listen to a piece, point out what happens, explain why it works, and use that idea in music of your own.</strong></p>
+    <p>You hear music every day. But why does a sad song sound sad, and why do you know that a song is almost over? You find out in four steps:</p>
+    <ol>
+      <li><strong>Hear.</strong> Listen and guess. Your own ears go first.</li>
+      <li><strong>See.</strong> Look at the same music in a picture. What did you miss?</li>
+      <li><strong>Change.</strong> Change one thing, and listen again. Is it still special?</li>
+      <li><strong>Make.</strong> Use the idea in something of your own.</li>
+    </ol>
+    <p>Java is your remote control: you change a few words, and you hear what happens. Do you like to program? Then you can build a lot more yourself. All of it is free, for everybody.</p>
+    <p>It is made for learning, from about 13 years old, and for the parents and teachers who help. <a href="docs/learning.html">What do you learn with music?</a> tells you more, and <a href="docs/for_teachers.html">For teachers</a> shows which exercise fits your lesson.</p>
   </div>
 
-  <h2 id="types">Types that know music</h2>
-  <div class="two">
-    <div>
-      <p>To Java, a note is just a number, and a chord is three of them. So any mistake is fine, and you only hear that something is wrong. Here, <strong>notes, chords and scales have their own types</strong>. They know which chords belong to your key, and tell you right away if yours doesn’t.</p>
-      <p>You start with numbers. When you know what a chord is, you get the type from the library.</p>
-    </div>
-    <pre><code>Scale key = Scale.major(C);
-Progression.of(key, "I ii V");
-Progression.of(key, "I II V");
+  <h2 id="time">Music through time</h2>
+  <p class="text">Everything starts with listening. Click a picture, and you hear the piece. Every stripe is a note, high notes are at the top, and every color is one voice. Listen for one thing first, and then look at what happens.</p>
+  <div class="time">
+    <svg viewBox="0 0 960 130" role="group" aria-label="The pieces on a line, from 1664 to 1902">
+      <path class="line" d="M20 65H940"/>
+      <path class="line" d="M184 59V71"/><text class="year" x="184" y="92">1700</text>
+      <path class="line" d="M358 59V71"/><text class="year" x="358" y="92">1750</text>
+      <path class="line" d="M532 59V71"/><text class="year" x="532" y="92">1800</text>
+      <path class="line" d="M706 59V71"/><text class="year" x="706" y="50">1850</text>
+      <path class="line" d="M880 59V71"/><text class="year" x="880" y="50">1900</text>
+      <a href="#che_si_puo_fare"><title>Che si può fare, Barbara Strozzi, 1664</title><circle cx="59" cy="65" r="8"/><text x="59" y="32">Strozzi</text></a>
+      <a href="#prelude_in_c"><title>Prelude in C, Johann Sebastian Bach, 1722</title><circle cx="261" cy="65" r="8"/><text x="261" y="32">Bach</text></a>
+      <a href="#symphony_5_opening"><title>Symphony No. 5, Ludwig van Beethoven, 1808</title><circle cx="560" cy="65" r="8"/><text x="567" y="32">Beethoven</text></a>
+      <a href="#symphony_7_allegretto"><title>Symphony No. 7, Ludwig van Beethoven, 1812</title><circle cx="574" cy="65" r="8"/></a>
+      <a href="#prelude_e_minor"><title>Prelude in E minor, Frédéric Chopin, 1839</title><circle cx="668" cy="65" r="8"/><text x="668" y="112">Chopin</text></a>
+      <a href="#sakura"><title>Sakura, 1888</title><circle cx="838" cy="65" r="8"/><text x="838" y="32">Sakura</text></a>
+      <a href="#the_entertainer"><title>The Entertainer, Scott Joplin, 1902</title><circle cx="887" cy="65" r="8"/><text x="887" y="112">Joplin</text></a>
+    </svg>
+  </div>
+  <ol class="cards pieces">
+    <li id="che_si_puo_fare">
+      <button class="play" type="button" data-piece="classical/strozzi/che_si_puo_fare" aria-pressed="false" aria-label="Play Che si può fare"><canvas width="640" height="360"></canvas><span></span></button>
+      <p class="when">1664</p>
+      <h3>Che si può fare</h3>
+      <p class="about">Barbara Strozzi, a song from Venice, the first part</p>
+      <p>Follow the lowest voice. What does it do?</p>
+      <details><summary>What happens?</summary><p>It has only four notes, one step down each time, and plays them 14 times. The singer doesn’t wait for it: many of her sentences start in the middle of those four notes.</p></details>
+      <p class="about">Another bass that repeats: <a href="exercises/docs/level-1/3_three_violins/three_violins.html">Three violins, one melody</a></p>
+    </li>
+    <li id="prelude_in_c">
+      <button class="play" type="button" data-piece="classical/bach/prelude_in_c" aria-pressed="false" aria-label="Play Prelude in C"><canvas width="640" height="360"></canvas><span></span></button>
+      <p class="when">1722</p>
+      <h3>Prelude in C</h3>
+      <p class="about">Johann Sebastian Bach, for keyboard</p>
+      <p>It’s the same pattern again and again. What does change?</p>
+      <details><summary>What happens?</summary><p>The chord. For 32 bars, the hands do the same thing, but almost every bar has other notes.</p></details>
+      <p class="about">Find out more: <a href="exercises/docs/level-2/4_one_pattern/one_pattern.html">One pattern, a whole piece</a></p>
+    </li>
+    <li id="symphony_5_opening">
+      <button class="play" type="button" data-piece="classical/beethoven/symphony_5_opening" aria-pressed="false" aria-label="Play Symphony No. 5"><canvas width="640" height="360"></canvas><span></span></button>
+      <p class="when">1808</p>
+      <h3>Symphony No. 5</h3>
+      <p class="about">Ludwig van Beethoven, for orchestra, the opening</p>
+      <p>Da da da DAAA. Where does it go after the first time?</p>
+      <details><summary>What happens?</summary><p>From one instrument to the next. Almost four of every five notes here belong to it.</p></details>
+      <p class="about">Find out more: <a href="exercises/docs/level-2/5_four_notes/four_notes.html">How far can you get with four notes?</a></p>
+    </li>
+    <li id="symphony_7_allegretto">
+      <button class="play" type="button" data-piece="classical/beethoven/symphony_7_allegretto" aria-pressed="false" aria-label="Play Symphony No. 7"><canvas width="640" height="360"></canvas><span></span></button>
+      <p class="when">1812</p>
+      <h3>Symphony No. 7</h3>
+      <p class="about">Ludwig van Beethoven, for orchestra, the start of the second part</p>
+      <p>It starts very softly. What happens to the tune?</p>
+      <details><summary>What happens?</summary><p>Nothing: you hear the same tune four times. But every time more instruments join, and at the end they all play loudly.</p></details>
+      <p class="about">Find out more: <a href="exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.html">From a whisper to a storm</a></p>
+    </li>
+    <li id="prelude_e_minor">
+      <button class="play" type="button" data-piece="classical/chopin/prelude_e_minor" aria-pressed="false" aria-label="Play Prelude in E minor"><canvas width="640" height="360"></canvas><span></span></button>
+      <p class="when">1839</p>
+      <h3>Prelude in E minor</h3>
+      <p class="about">Frédéric Chopin, for piano</p>
+      <p>The melody hardly moves. So what does?</p>
+      <details><summary>What happens?</summary><p>The chords below it. They slide down in tiny steps, most of the time one finger after the other.</p></details>
+      <p class="about">Find out more: <a href="exercises/docs/level-3/3_tiny_steps/tiny_steps.html">Sad in tiny steps</a></p>
+    </li>
+    <li id="sakura">
+      <button class="play" type="button" data-piece="folk/traditional/sakura" aria-pressed="false" aria-label="Play Sakura"><canvas width="640" height="360"></canvas><span></span></button>
+      <p class="when">1888</p>
+      <h3>Sakura</h3>
+      <p class="about">A song from Japan, for a singer and a koto. The song is in a book of 1888, and nobody knows who made it</p>
+      <p>How many different notes does the singer need?</p>
+      <details><summary>What happens?</summary><p>Only five: A, B, C, E and F. And you hear the first two bars again near the end.</p></details>
+      <p class="about">Find out more: <a href="exercises/docs/level-1/7_cherry_blossoms/cherry_blossoms.html">Cherry blossoms</a></p>
+    </li>
+    <li id="the_entertainer">
+      <button class="play" type="button" data-piece="ragtime/joplin/the_entertainer" aria-pressed="false" aria-label="Play The Entertainer"><canvas width="640" height="360"></canvas><span></span></button>
+      <p class="when">1902</p>
+      <h3>The Entertainer</h3>
+      <p class="about">Scott Joplin, ragtime for piano, the first part</p>
+      <p>Tap along with the low notes, in the left hand. Where do the high notes come?</p>
+      <details><summary>What happens?</summary><p>Often just between two taps. The left hand is as steady as a clock, and the right hand plays around it. That is called <strong>syncopation</strong>.</p></details>
+      <p class="about">Another rhythm for two hands: <a href="exercises/docs/level-1/4_two_hands/two_hands.html">Two hands that disagree</a></p>
+    </li>
+  </ol>
+  <p class="text"><strong>How do we choose?</strong> Every piece here has one idea that you can really hear, and you can play it right away. That is the only rule. The exercises have more kinds of music: <a href="exercises/docs/level-1/3_three_violins/three_violins.html">a canon</a>, <a href="exercises/docs/level-1/5_twelve_bars/twelve_bars.html">a blues</a>, <a href="exercises/docs/level-1/1_four_chords/four_chords.html">four chords from pop songs</a>, and <a href="exercises/docs/level-2/6_dice_waltz/dice_waltz.html">a waltz made with dice</a>. Do you miss a piece? <a href="docs/add_a_piece.html">Add it yourself</a>.</p>
 
-IllegalArgumentException: Chord number 2
-of C major is Dm, so write ii and not II.</code></pre>
+  <h2 id="ideas">What do you want to know?</h2>
+  <p class="text">These ideas are in songs of now just as well as in music of 300 years ago. <a href="docs/learning.html">Read what you learn here</a>.</p>
+  <div class="ideas">
+    <div><h3>Home and tension</h3><p>Why do you want to know how it goes on?</p><p class="about"><a href="exercises/docs/level-1/1_four_chords/four_chords.html">Four chords</a> · <a href="exercises/docs/level-1/5_twelve_bars/twelve_bars.html">Twelve bars</a> · <a href="exercises/docs/level-2/1_going_home/going_home.html">The chord that wants to go home</a> · <a href="exercises/docs/level-2/2_eulers_map/eulers_map.html">A walk over Euler’s map</a></p></div>
+    <div><h3>Color and feeling</h3><p>Why does it sound bright, dark or harsh?</p><p class="about"><a href="exercises/docs/level-1/2_bright_or_dark/bright_or_dark.html">Bright or dark?</a> · <a href="exercises/docs/level-3/2_why_clash/why_clash.html">Why do some chords clash?</a> · <a href="exercises/docs/level-3/3_tiny_steps/tiny_steps.html">Sad in tiny steps</a></p></div>
+    <div><h3>Repeating and changing</h3><p>How can a small idea be enough for a whole piece?</p><p class="about"><a href="exercises/docs/level-2/4_one_pattern/one_pattern.html">One pattern, a whole piece</a> · <a href="exercises/docs/level-2/5_four_notes/four_notes.html">How far can you get with four notes?</a> · <a href="exercises/docs/level-2/6_dice_waltz/dice_waltz.html">Can dice write a waltz?</a> · <a href="exercises/docs/level-3/4_song_machine/song_machine.html">The song machine</a></p></div>
+    <div><h3>Melody</h3><p>What makes a tune that you can remember?</p><p class="about"><a href="exercises/docs/level-1/7_cherry_blossoms/cherry_blossoms.html">Cherry blossoms</a></p></div>
+    <div><h3>Voices together</h3><p>How can they all do something else, and still fit?</p><p class="about"><a href="exercises/docs/level-1/3_three_violins/three_violins.html">Three violins, one melody</a> · <a href="exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.html">From a whisper to a storm</a> · <a href="exercises/docs/level-3/1_four_voices/four_voices.html">Four voices, like Bach</a></p></div>
+    <div><h3>Time</h3><p>What makes a rhythm easy, hard or exciting?</p><p class="about"><a href="exercises/docs/level-1/4_two_hands/two_hands.html">Two hands that disagree</a></p></div>
+    <div><h3>Why these notes?</h3><p>Who decided that there are 12?</p><p class="about"><a href="exercises/docs/level-2/3_twelve_keys/twelve_keys.html">Why 12 keys?</a></p></div>
   </div>
 
-  <h2 id="exercises">The exercises</h2>
+  <h2 id="exercises">All exercises, by level</h2>
   <div class="tabs" role="tablist" aria-label="Levels" hidden>
     <button role="tab" id="tab-1" aria-controls="level-1">Level 1 <span>age 13+</span></button>
     <button role="tab" id="tab-2" aria-controls="level-2">Level 2 <span>age 15+</span></button>
@@ -87,7 +198,7 @@ of C major is Dm, so write ii and not II.</code></pre>
   </div>
 
   <section class="level" id="level-1" role="tabpanel" aria-labelledby="tab-1">
-  <p class="text"><strong>Level 1.</strong> You need a little bit of Java, or somebody who can help you start. In <em>Four chords</em> and <em>From a whisper to a storm</em>, the program works already, and you only change a few words. The others ask for a little more, with many hints. The age is only a hint: if you are curious, just try.</p>
+  <p class="text"><strong>Level 1.</strong> You need a little bit of Java, or somebody who can help you start. In <em>Four chords</em>, <em>From a whisper to a storm</em> and <em>Cherry blossoms</em>, the program works already, and you only change a few words. The others ask for a little more, with many hints. The age is only a hint: if you are curious, just try.</p>
   <ol class="cards">
     <li><a href="exercises/docs/level-1/1_four_chords/four_chords.html"><img src="exercises/docs/level-1/1_four_chords/four_chords.svg" alt=""><h3>1. Four chords</h3></a><p>Many pop songs use the same four chords. Why do they sound so good together?</p><p class="about">About listening, chords that belong together, and a row of your own. You hardly need any Java</p></li>
     <li><a href="exercises/docs/level-1/2_bright_or_dark/bright_or_dark.html"><img src="exercises/docs/level-1/2_bright_or_dark/bright_or_dark.svg" alt=""><h3>2. Bright or dark?</h3></a><p>Only one key is different. Why does it sound like another world?</p><p class="about">About major and minor, and being lucky</p></li>
@@ -95,6 +206,7 @@ of C major is Dm, so write ii and not II.</code></pre>
     <li><a href="exercises/docs/level-1/4_two_hands/two_hands.html"><img src="exercises/docs/level-1/4_two_hands/two_hands.svg" alt=""><h3>4. Two hands that disagree</h3></a><p>Three taps with one hand, two with the other. Why is it so hard together?</p><p class="about">About rhythm, counting, and what happens if you go very fast</p></li>
     <li><a href="exercises/docs/level-1/5_twelve_bars/twelve_bars.html"><img src="exercises/docs/level-1/5_twelve_bars/twelve_bars.svg" alt=""><h3>5. Twelve bars</h3></a><p>A blues in C, without any sheet music. How does everybody know what to play?</p><p class="about">About the blues, long and short notes, and a solo with five keys</p></li>
     <li><a href="exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.html"><img src="exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.svg" alt=""><h3>6. From a whisper to a storm</h3></a><p>The tune stays the same, but it gets more and more exciting. How does Beethoven do that?</p><p class="about">About listening, voices that join, and your own storm. You hardly need any Java</p></li>
+    <li><a href="exercises/docs/level-1/7_cherry_blossoms/cherry_blossoms.html"><img src="exercises/docs/level-1/7_cherry_blossoms/cherry_blossoms.svg" alt=""><h3>7. Cherry blossoms</h3></a><p>A song from Japan has only five different notes. How can that be a whole melody?</p><p class="about">About what makes a melody, and a tune of your own. You hardly need any Java</p></li>
   </ol>
   </section>
 
@@ -146,7 +258,34 @@ music.show();</code></pre>
     <p>This project has just started. Did you try an exercise? <a href="https://github.com/jquanta/jquanta-music/issues">Tell us</a> what you liked, and where you got stuck.</p>
   </div>
 
-  <h2 id="library">The library</h2>
+  <h2 id="euler">What did Leonhard Euler do for music?</h2>
+  <div class="text">
+    <p>Can you calculate if music is beautiful? <a href="https://en.wikipedia.org/wiki/Leonhard_Euler">Leonhard Euler</a> (1707–1783), from Basel in Switzerland, was one of the greatest mathematicians ever, and he tried. In 1739, he published a book about music. People said that it had too much maths for musicians, and too much music for mathematicians. But one small drawing in it became famous: <strong>a map of notes</strong>. You use it here:</p>
+    <ul>
+      <li><strong>The map at the top.</strong> Notes that sound good together are neighbors. Euler drew only a few notes. Later, others made the map bigger, and put chords on it.</li>
+      <li><strong>A walk.</strong> With a map, you can plan a trip. In <a href="exercises/docs/level-2/2_eulers_map/eulers_map.html">A walk over Euler’s map</a>, you find the shortest way from one chord to another.</li>
+      <li><strong>A number for a chord.</strong> Euler wanted to calculate which notes sound good together. In <a href="exercises/docs/level-3/2_why_clash/why_clash.html">Why do some chords clash?</a>, you do that as well, with what we know about the ear today.</li>
+    </ul>
+    <p>He worked in Saint Petersburg and Berlin, and became almost blind. That didn’t stop him: he told others what to write down, and went on for years. You also meet him in <a href="https://jquanta.dev/maths/exercises/docs/level-3/1_the_bridges/the_bridges.html">The bridges of Königsberg</a>, an exercise of JQuanta Maths.</p>
+    <p>And the real musicians? In <a href="exercises/docs/level-3/1_four_voices/four_voices.html">Four voices</a>, you learn from Johann Sebastian Bach. Euler could calculate with music. Bach could write it.</p>
+  </div>
+
+  <h2 id="programmers">For programmers</h2>
+  <h3 id="types">Types that know music</h3>
+  <div class="two">
+    <div>
+      <p>To Java, a note is just a number, and a chord is three of them. So any mistake is fine, and you only hear that something is wrong. Here, <strong>notes, chords and scales have their own types</strong>. They know which chords belong to your key, and tell you right away if yours doesn’t.</p>
+      <p>You start with numbers. When you know what a chord is, you get the type from the library.</p>
+    </div>
+    <pre><code>Scale key = Scale.major(C);
+Progression.of(key, "I ii V");
+Progression.of(key, "I II V");
+
+IllegalArgumentException: Chord number 2
+of C major is Dm, so write ii and not II.</code></pre>
+  </div>
+
+  <h3 id="library">The library</h3>
   <div class="two">
     <div>
       <p>You go from the chord C to Am. How far do your fingers have to move?</p>
@@ -166,21 +305,9 @@ System.out.println(step.movement());</code></pre>
     </dl>
   </div>
 
-  <h2 id="architecture">The architecture</h2>
+  <h3 id="architecture">The architecture</h3>
   <p class="text">There are layers. Your program asks a question. The pictures show the music while it plays, and below them is the library with notes and chords. JQuanta Common makes the sound and draws the charts, for all our subjects. A layer never uses the ones above it.</p>
   <p class="text"><a href="https://jquanta.dev/docs/architecture.html">Read more about the architecture</a>: the layers, what all subjects share, and how to add your own formula.</p>
-
-  <h2 id="euler">What did Leonhard Euler do for music?</h2>
-  <div class="text">
-    <p>Can you calculate if music is beautiful? <a href="https://en.wikipedia.org/wiki/Leonhard_Euler">Leonhard Euler</a> (1707–1783), from Basel in Switzerland, was one of the greatest mathematicians ever, and he tried. In 1739, he published a book about music. People said that it had too much maths for musicians, and too much music for mathematicians. But one small drawing in it became famous: <strong>a map of notes</strong>. You use it here:</p>
-    <ul>
-      <li><strong>The map at the top.</strong> Notes that sound good together are neighbors. Euler drew only a few notes. Later, others made the map bigger, and put chords on it.</li>
-      <li><strong>A walk.</strong> With a map, you can plan a trip. In <a href="exercises/docs/level-2/2_eulers_map/eulers_map.html">A walk over Euler’s map</a>, you find the shortest way from one chord to another.</li>
-      <li><strong>A number for a chord.</strong> Euler wanted to calculate which notes sound good together. In <a href="exercises/docs/level-3/2_why_clash/why_clash.html">Why do some chords clash?</a>, you do that as well, with what we know about the ear today.</li>
-    </ul>
-    <p>He worked in Saint Petersburg and Berlin, and became almost blind. That didn’t stop him: he told others what to write down, and went on for years. You also meet him in <a href="https://jquanta.dev/maths/exercises/docs/level-3/1_the_bridges/the_bridges.html">The bridges of Königsberg</a>, an exercise of JQuanta Maths.</p>
-    <p>And the real musicians? In <a href="exercises/docs/level-3/1_four_voices/four_voices.html">Four voices</a>, you learn from Johann Sebastian Bach. Euler could calculate with music. Bach could write it.</p>
-  </div>
 </main>
 <footer>Part of <a href="https://jquanta.dev/">Learn and play with science, in Java</a>, together with <a href="https://jquanta.dev/physics/">JQuanta Physics</a>, <a href="https://jquanta.dev/chemistry/">JQuanta Chemistry</a>, <a href="https://jquanta.dev/maths/">JQuanta Maths</a> and <a href="https://jquanta.dev/biology/">JQuanta Biology</a>.<br> Made by <a href="https://x.com/markhm">Mark Hissink Muller</a> and <a href="https://claude.com/claude-code">Claude Code</a>, with <a href="https://www.jfree.org/jfreechart/">JFreeChart</a> by David Gilbert and contributors, and <a href="https://djunits.org/manual/">DJUnits</a> by Alexander Verbraeck and colleagues.<br> Free to use, change and share under the <a href="https://github.com/jquanta/jquanta-music/blob/master/LICENSE">BSD 3-Clause license</a>.</footer>
 </body>

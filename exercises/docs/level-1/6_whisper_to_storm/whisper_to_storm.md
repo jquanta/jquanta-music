@@ -227,4 +227,4 @@ Do you want to hear a real orchestra? These links go to YouTube:
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-**Next:** [The chord that wants to go home](../../level-2/1_going_home/going_home.md)
+**Next:** [Cherry blossoms](../7_cherry_blossoms/cherry_blossoms.md)

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -103,6 +104,57 @@ public class PiecesTest {
                 assertEquals(highest(piece, 2, 48 + bar), highest(piece, voices[round], 24 * round + bar), "round " + round + ", bar " + bar);
             }
         }
+    }
+
+    /** The singer has five different notes in 14 bars, and then the koto goes on alone. The plan of the tune is A B B A C. */
+    @Test
+    public void testSakura() {
+        Piece piece = Pieces.get("folk/traditional/sakura");
+        assertEquals(18, piece.bars());
+        assertEquals(List.of("A", "B", "C", "E", "F"), piece.voice("Voice").notes().stream().flatMap(moment -> moment.notes().stream())
+                .map(note -> note.pitchClass().toString()).distinct().sorted().toList());
+        assertTrue(piece.bar(piece.voice("Voice"), 15).getFirst().isRest());
+        assertEquals(List.of(8.0, 24.0, 8.0, 24.0), Motif.tune(piece, "Voice", 3, 6).placesIn(piece).stream().map(Motif.Place::start)
+                .toList());
+        assertEquals(List.of(0.0, 40.0, 0.0, 40.0), Motif.tune(piece, "Voice", 1, 2).placesIn(piece).stream().map(Motif.Place::start)
+                .toList());
+    }
+
+    /** The bass has the same four notes 14 times. The first time, the singer waits, and later many sentences start in the middle of them. */
+    @Test
+    public void testStrozzi() {
+        Piece piece = Pieces.get("classical/strozzi/che_si_puo_fare");
+        assertEquals(56, piece.bars());
+        assertEquals(1664, piece.year());
+        assertEquals("[E3, D3, C3, B2]", piece.voice("Bass").notes().stream().limit(4).map(moment -> moment.notes().getFirst()).toList()
+                .toString());
+        assertEquals(14, Motif.tune(piece, "Bass", 1, 4).placesIn(piece).size());
+        List<Integer> starts = new ArrayList<>();
+        boolean silent = true;
+        for (TimedNotes moment : piece.voice("Voice").notes()) {
+            if (silent && !moment.isRest()) {
+                starts.add((int) (moment.start() / 3) % 4 + 1);
+            }
+            silent = moment.isRest();
+        }
+        assertEquals(List.of(1, 3, 3, 1, 1, 3, 2, 3, 3, 1), starts, "On which note of the bass the singer starts again after a rest");
+    }
+
+    /** From bar 5 on, the left hand is steady: it only plays on the beat or halfway. The right hand often plays just in between. */
+    @Test
+    public void testJoplin() {
+        Piece piece = Pieces.get("ragtime/joplin/the_entertainer");
+        assertEquals(20, piece.bars());
+        assertEquals(40, piece.beats());
+        assertEquals(0, between(piece, "Left hand"));
+        assertEquals(38, between(piece, "Right hand"));
+        assertEquals(List.of(8.0, 24.0), Motif.tune(piece, "Right hand", 5, 6).placesIn(piece).stream().map(Motif.Place::start).toList());
+    }
+
+    /** How many times a hand starts a note that is not on a beat, and not halfway, from bar 5 on. */
+    private static long between(Piece piece, String hand) {
+        return piece.voice(hand).notes().stream().filter(moment -> !moment.isRest() && moment.start() >= 8 && moment.start() % 0.5 != 0)
+                .count();
     }
 
     private static PitchClass highest(Piece piece, int voice, int bar) {

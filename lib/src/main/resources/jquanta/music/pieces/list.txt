@@ -2,6 +2,7 @@ classical/bach/prelude_in_c
 classical/beethoven/symphony_5_opening
 classical/beethoven/symphony_7_allegretto
 classical/chopin/prelude_e_minor
+classical/strozzi/che_si_puo_fare
 classical/unknown/dice_waltz
 folk/traditional/au_clair_de_la_lune
 folk/traditional/auld_lang_syne
@@ -9,5 +10,7 @@ folk/traditional/farmer_in_the_dell
 folk/traditional/frere_jacques
 folk/traditional/lightly_row
 folk/traditional/loch_lomond
+folk/traditional/sakura
 folk/traditional/twinkle
 folk/traditional/yankee_doodle
+ragtime/joplin/the_entertainer
