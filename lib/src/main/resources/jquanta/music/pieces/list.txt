@@ -1,3 +1,4 @@
+chant/hildegard/karitas_habundat
 classical/bach/prelude_in_c
 classical/beethoven/symphony_5_opening
 classical/beethoven/symphony_7_allegretto

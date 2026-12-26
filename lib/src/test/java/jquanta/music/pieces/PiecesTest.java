@@ -120,6 +120,31 @@ public class PiecesTest {
                 .toList());
     }
 
+    /**
+     * One voice, from a low A up to a high D. The homepage tells when it is at its highest and at its lowest for the first time: at "de imis",
+     * from the depths, and at "super sidera", above the stars.
+     */
+    @Test
+    public void testHildegard() {
+        Piece piece = Pieces.get("chant/hildegard/karitas_habundat");
+        assertEquals(1, piece.voices().size());
+        List<TimedNotes> notes = piece.voices().getFirst().notes().stream().filter(moment -> !moment.isRest()).toList();
+        assertEquals(184, notes.size());
+        assertEquals("[D5]", firstWith(notes, notes.stream().mapToInt(PiecesTest::key).max().orElseThrow()).notes().toString());
+        assertEquals("[A3]", firstWith(notes, notes.stream().mapToInt(PiecesTest::key).min().orElseThrow()).notes().toString());
+        assertEquals(28, firstWith(notes, 74).start() * 60 / piece.beatsPerMinute(), 0.5);
+        assertEquals(40, firstWith(notes, 57).start() * 60 / piece.beatsPerMinute(), 0.5);
+        assertEquals("[D4]", notes.getLast().notes().toString());
+    }
+
+    private static int key(TimedNotes moment) {
+        return moment.notes().getFirst().midi();
+    }
+
+    private static TimedNotes firstWith(List<TimedNotes> notes, int key) {
+        return notes.stream().filter(moment -> key(moment) == key).findFirst().orElseThrow();
+    }
+
     /** The bass has the same four notes 14 times. The first time, the singer waits, and later many sentences start in the middle of them. */
     @Test
     public void testStrozzi() {
