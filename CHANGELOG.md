@@ -15,11 +15,12 @@ Not released yet.
 - [Sad in tiny steps](https://jquanta.dev/music/exercises/docs/level-3/3_tiny_steps/tiny_steps.html): follow the chords of a famous prelude by Chopin, do an experiment about sad music, and find one of 3 billion slides
 - [Two hands that disagree](https://jquanta.dev/music/exercises/docs/level-1/4_two_hands/two_hands.html): the rhythm 3 against 2. Why is it so hard to tap, and what do you hear if it goes very fast?
 - [Twelve bars](https://jquanta.dev/music/exercises/docs/level-1/5_twelve_bars/twelve_bars.html): build a small blues band, and play a solo with five notes
-- [From a whisper to a storm](https://jquanta.dev/music/exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.html): build up the Allegretto from Beethoven's Seventh, voice by voice, until the whole orchestra plays
+- [From a whisper to a storm](https://jquanta.dev/music/exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.html): listen to the Allegretto from Beethoven's Seventh, look at its map, find out what makes it exciting, and make a storm of your own. You only change a few words in a program. If you like to program, [build it yourself](https://jquanta.dev/music/exercises/docs/level-1/6_whisper_to_storm/build_the_storm.html)
 - [The song machine](https://jquanta.dev/music/exercises/docs/level-3/4_song_machine/song_machine.html): a program learns from eight old folk songs, and invents new ones
 
 ### The pages
 
+- [What do you learn with music?](https://jquanta.dev/music/docs/learning.html): the goal, four moments to learn from, and the ideas that the exercises are about.
 - [Add a piece](https://jquanta.dev/music/docs/add_a_piece.html): how to add a piece of your own, as one text file.
 - [Making your own music](https://jquanta.dev/music/exercises/docs/making_music.html) has three new examples that you can run, one for each picture that moves with the music: `ChordAnimationExample`, `TonnetzAnimationExample` and `PieceSheetExample`. The last one plays the Allegretto from Beethoven's Seventh.
 
@@ -28,6 +29,10 @@ Not released yet.
 - `Pieces` has whole pieces of music, by composer and by genre: Bach's Prelude in C, the opening of Beethoven's Fifth, the Allegretto from his Seventh until the whole orchestra plays, a prelude by Chopin, 176 bars for a dice waltz, and eight folk songs. Each piece is one text file in abc, and `AbcReader` tells you the line if there is a mistake in it.
 - `PieceSound` plays a whole piece, with all its voices.
 - A piece can be soft and loud. A file has the signs from `!pp!` to `!ff!`, and `!<(!` and `!>(!` for louder and softer. You hear them in `PieceSound`, and you see them in `PieceSheet`.
+- `PieceMap` shows a whole piece at once, with a row for every voice, how many notes there are, and how loud it is. It moves along while the piece plays. You can switch voices off, jump to another bar, and mark a tune or a rhythm wherever it comes back.
+- `Motif` finds a tune or a rhythm in a whole piece, also if it is higher or lower.
+- `Layers` makes a piece out of a few chords and a plan with signs, such as `"..x*"`: which voice plays when, and what it does.
+- `Chord.named("Am")` gives you a chord by its name.
 - `PieceSheet` shows a piece as sheet music, or only its first bars. Four exercises have a picture of it.
 - `ChordQuality` has 23 more kinds of chords, so 34 in total: such as Esus4, Csus2, C5, C6, Cadd9, C9, C7♭9 and C13. [Making your own music](https://jquanta.dev/music/exercises/docs/making_music.html) has the whole list.
 - `setDirection(Direction.DOWN)` makes the voices of `ChordAnimation` and `TonnetzAnimation` go down from chord to chord, and `Direction.UP` makes them go up.

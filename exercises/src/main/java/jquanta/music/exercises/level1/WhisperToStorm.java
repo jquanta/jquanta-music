@@ -1,64 +1,46 @@
 package jquanta.music.exercises.level1;
 
-import jquanta.common.charts.SimpleChart;
 import jquanta.common.sound.Instrument;
-import jquanta.common.sound.SimpleSound;
-import jquanta.music.Note;
+import jquanta.music.pieces.Layers;
 import jquanta.music.pieces.Piece;
 import jquanta.music.pieces.Pieces;
-import jquanta.music.pieces.TimedNotes;
-import jquanta.music.pieces.Voice;
-import jquanta.music.visuals.PieceSheet;
+import jquanta.music.visuals.PieceMap;
 import jquanta.music.visuals.PieceSound;
 
 /** The assignment is in exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.md. */
 public class WhisperToStorm {
 
-    /** How long the five notes of the rhythm last, in beats. */
-    static final double[] BEATS = {1, 0.5, 0.5, 1, 1};
-
-    /** The tune: eight times five keys. A 0 is a rest. */
-    static final int[][] TUNE = {
-            {52, 52, 52, 52, 52}, {52, 52, 52, 52, 52}, {52, 52, 54, 55, 55}, {55, 55, 55, 55, 0},
-            {55, 55, 57, 59, 59}, {54, 54, 56, 57, 57}, {52, 52, 52, 52, 52}, {52, 54, 56, 57, 0}
-    };
-
     /** What the whole orchestra plays: 96 bars of 2 beats, for seven voices. */
     static final Piece ALLEGRETTO = Pieces.get("classical/beethoven/symphony_7_allegretto");
 
     public static void main(String[] args) {
-        // Your program starts here
+        // Step 1: only listen
+        PieceSound.of(ALLEGRETTO, Instrument.STRINGS).play();
+
+        // Steps 2 and 3: look at the map
+        // showMap();
+
+        // Step 4: your own storm
+        // new PieceMap(myStorm()).show();
     }
 
-    /** Adds five notes with the rhythm long, short, short, long, long. They sound this many keys higher. A 0 is a rest. */
-    static void addRhythm(SimpleSound sound, double start, int[] keys, int higher) {
-        // TODO step 1
+    static void showMap() {
+        PieceMap map = new PieceMap(ALLEGRETTO);
+        // map.markTune("Viola", 1, 24);
+        map.show();
     }
 
-    /** Adds the whole tune, so 32 beats. It sounds this many keys higher. */
-    static void addTune(SimpleSound sound, double start, int higher) {
-        // TODO step 2
-    }
-
-    /** Adds everything that one voice of the orchestra plays. */
-    static void addVoice(SimpleSound sound, Voice voice) {
-        for (TimedNotes moment : voice.notes()) {
-            if (!moment.isRest()) {
-                // TODO step 5
-                sound.addAt(moment.start(), moment.beats(), Note.midi(moment.notes()));
-            }
-        }
-    }
-
-    /** How many notes does this voice start in this part of 8 bars? The first part is 0. Three notes together are three. */
-    static int count(Voice voice, int part) {
-        // TODO step 4
-        return 0;
-    }
-
-    /** How loud the notes in this bar are, from 1 to 127. */
-    static int loudness(int bar) {
-        // TODO step 5
-        return 80;
+    /** Four chords, five times. Every sign is one round: . is silent, x is the rhythm, - is a long note, * is fast notes. */
+    static Piece myStorm() {
+        Layers storm = new Layers("My storm", 100);
+        storm.setChords("Am", "F", "C", "G");
+        storm.setRhythm(1, 0.5, 0.5, 1, 1);
+        storm.setLoudness("mf", "mf", "mf", "mf", "mf");
+        storm.addVoice("Cello",    "xxxxx");
+        storm.addVoice("Viola",    "xxxxx");
+        storm.addVoice("Violin 2", "xxxxx");
+        storm.addVoice("Violin 1", "xxxxx");
+        storm.addVoice("Flute",    "xxxxx");
+        return storm.piece();
     }
 }

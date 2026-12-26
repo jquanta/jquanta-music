@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>What do you learn with music?</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">
+:root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+header { display: none; }
+.home { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; text-decoration: none; }
+.home:hover { border-color: var(--accent); }
+nav:first-of-type { margin-bottom: 1.75rem; }
+nav:last-of-type { margin-top: 3rem; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; border-radius: 10px; }
+table { border-collapse: collapse; margin: 1.25rem 0; width: 100%; display: table; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code); padding: .12em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { font-size: .95em; }
+li { margin: .3rem 0; }
+details { background: var(--box); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .5rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--accent); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+code span.fu, code span.va, code span.ot, code span.op, code span.cn, code span.pp, code span.ex { color: var(--text); }
+code span.kw, code span.cf { color: light-dark(#a3327c, #f08cc8); font-weight: 600; }
+code span.dt, code span.bu, code span.im { color: light-dark(#1f5fa8, #82b7f5); }
+code span.st, code span.ch { color: light-dark(#2f7a36, #8fd396); }
+code span.dv, code span.fl { color: light-dark(#a85a00, #f0b36b); }
+code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
+@media (max-width: 34rem) { h1 { font-size: 1.9rem; } th, td { padding: .45rem .4rem; } table { display: block; overflow-x: auto; } }
+</style>
+  <script>
+    // Light or dark, if you have chosen one on the homepage
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<nav><a class="home" href="../index.html">← JQuanta Music</a></nav>
+<h1 id="what-do-you-learn-with-music">What do you learn with music?</h1>
+<p><strong>You can listen to a piece, point out what happens, explain
+why it works, and use that idea in music of your own.</strong> That is
+the goal of JQuanta Music.</p>
+<p>So the goal is not a program, and not a right answer. Somebody who
+has done an exercise should hear <em>more</em> in the next song on the
+radio.</p>
+<p><strong>On this page:</strong> <a href="#four-moments">Four
+moments</a> · <a href="#the-ideas">The ideas</a> · <a href="#when-do-you-program">When do you program?</a> · <a href="#how-do-you-see-that-somebody-learned-it">How do you see that
+somebody learned it?</a></p>
+<h2 id="four-moments">Four moments</h2>
+<table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>What you do</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Hear</strong></td>
+<td>Listen, guess, and write it down. There is no picture yet</td>
+<td>Your own ears go first. If you see the answer, you can&#39;t find out
+anymore what you heard yourself</td>
+</tr>
+<tr>
+<td><strong>2. See</strong></td>
+<td>Look at a map, a score or a chart, and compare it with your
+guess</td>
+<td>A picture stands still, and music doesn&#39;t. So you can point at
+something, and talk about it</td>
+</tr>
+<tr>
+<td><strong>3. Change</strong></td>
+<td>Change <strong>one</strong> thing, and listen again. Is the effect
+still there?</td>
+<td>So you find out what really does it, and what is only there too</td>
+</tr>
+<tr>
+<td><strong>4. Make</strong></td>
+<td>Use the idea in something of your own, and let somebody listen</td>
+<td>You only know an idea well if you can use it. And your listener
+tells you if it works</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.html">From
+a whisper to a storm</a> goes through them one by one. With the other
+exercises, you can ask for them yourself: <em>What did you hear, before
+you saw it? What if you change only this? Can you make one of your
+own?</em></p>
+<h2 id="the-ideas">The ideas</h2>
+<p>Every exercise is about one of these ideas. You find them in songs of
+now just as well as in music of 300 years ago.</p>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>The question</th>
+<th>Exercises</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Home and tension</strong></td>
+<td>Why do you want to know how it goes on?</td>
+<td><a href="../exercises/docs/level-1/1_four_chords/four_chords.html">Four
+chords</a>, <a href="../exercises/docs/level-1/5_twelve_bars/twelve_bars.html">Twelve
+bars</a>, <a href="../exercises/docs/level-2/1_going_home/going_home.html">The chord
+that wants to go home</a>, <a href="../exercises/docs/level-2/2_eulers_map/eulers_map.html">A walk
+over Euler&#39;s map</a></td>
+</tr>
+<tr>
+<td><strong>Color and feeling</strong></td>
+<td>Why does it sound bright, dark or harsh?</td>
+<td><a href="../exercises/docs/level-1/2_bright_or_dark/bright_or_dark.html">Bright
+or dark?</a>, <a href="../exercises/docs/level-3/2_why_clash/why_clash.html">Why do some
+chords clash?</a>, <a href="../exercises/docs/level-3/3_tiny_steps/tiny_steps.html">Sad in
+tiny steps</a></td>
+</tr>
+<tr>
+<td><strong>Repeating and changing</strong></td>
+<td>How can a small idea be enough for a whole piece?</td>
+<td><a href="../exercises/docs/level-2/4_one_pattern/one_pattern.html">One
+pattern, a whole piece</a>, <a href="../exercises/docs/level-2/5_four_notes/four_notes.html">How far
+can you get with four notes?</a>, <a href="../exercises/docs/level-2/6_dice_waltz/dice_waltz.html">Can dice
+write a waltz?</a>, <a href="../exercises/docs/level-3/4_song_machine/song_machine.html">The
+song machine</a></td>
+</tr>
+<tr>
+<td><strong>Voices together</strong></td>
+<td>How can they all do something else, and still fit?</td>
+<td><a href="../exercises/docs/level-1/3_three_violins/three_violins.html">Three
+violins, one melody</a>, <a href="../exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.html">From
+a whisper to a storm</a>, <a href="../exercises/docs/level-3/1_four_voices/four_voices.html">Four
+voices, like Bach</a></td>
+</tr>
+<tr>
+<td><strong>Time</strong></td>
+<td>What makes a rhythm easy, hard or exciting?</td>
+<td><a href="../exercises/docs/level-1/4_two_hands/two_hands.html">Two
+hands that disagree</a></td>
+</tr>
+<tr>
+<td><strong>Why these notes?</strong></td>
+<td>Who decided that there are 12?</td>
+<td><a href="../exercises/docs/level-2/3_twelve_keys/twelve_keys.html">Why 12
+keys?</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="when-do-you-program">When do you program?</h2>
+<p><strong>When the rule is the musical idea.</strong> Dice that write a
+waltz, a machine that learns from songs, two hands that disagree: there,
+the music <em>is</em> a set of rules. If you write the rules yourself,
+you understand the music.</p>
+<p><strong>Not when the program only measures.</strong> Counting the
+notes in 96 bars takes a lot of code, and says little about music. A
+tool can do that, so you have time to listen.</p>
+<p>Java is always there, but sometimes only as a remote control: you
+change a word, run it, and hear what happens. In <em>From a whisper to a
+storm</em>, that is all you need. If you do like to program, <a href="../exercises/docs/level-1/6_whisper_to_storm/build_the_storm.html">Build
+the storm yourself</a> is there for you.</p>
+<h2 id="how-do-you-see-that-somebody-learned-it">How do you see that
+somebody learned it?</h2>
+<p>Let them listen to a piece that they don&#39;t know yet. It can be any
+song. Then ask:</p>
+<ol type="1">
+<li>What happens here?</li>
+<li>How do you hear that?</li>
+<li>What would you change to make it go away?</li>
+</ol>
+<p>Somebody who talks about the notes, the voices or the loudness has
+learned to listen. Somebody who only says &quot;it&#39;s nice&quot; is not done yet.
+And if they tell you something that you hadn&#39;t heard yourself, you may
+both be proud.</p>
+<p>Then come back to <a href="for_teachers.html">For teachers</a> to
+choose an exercise.</p>
+<nav><a class="home" href="../index.html">← JQuanta Music</a></nav>
+</body>
+</html>

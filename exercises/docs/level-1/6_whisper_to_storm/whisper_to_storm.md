@@ -2,325 +2,173 @@
 
 **It starts with a few low strings, very softly. Two minutes later, a whole orchestra thunders. But the tune is still the same! How does Beethoven do that?**
 
-![Five rows: wind instruments, violin 1, violin 2, viola and cellos. The tune starts low in the viola, and goes up one row in every round, until the wind instruments have it. The others keep playing below it. A wedge at the bottom shows that it gets louder](whisper_to_storm.svg)
+![A sound wave starts almost flat and grows into a storm. Below it, the tune is the same four times. Four empty boxes ask: what grows?](whisper_to_storm.svg)
 
 - **Level:** 1, from about 13 years old
-- **Music:** a rhythm, voices that join one by one, loud and soft
-- **Java:** arrays, loops, methods that use each other, counting, a chart
-- **You get:** a file with the tune and the notes of the orchestra, and five methods to finish
+- **Music:** voices that join one by one, loud and soft, how music gets exciting
+- **Java:** almost nothing. You run a program, and change a few words in it
+- **You get:** a program that works already, with a map of the whole piece, and a small orchestra for your own storm
 
 On December 8, 1813, there was a concert in Vienna for wounded soldiers. Ludwig van Beethoven conducted his new symphony, his seventh, although he could hardly hear anymore. A **symphony** is a long piece for an orchestra, in a few parts. After the second part, the *Allegretto*, the audience wanted to hear it again. Right away!
 
 Maybe you know it too. In the film *The King's Speech*, you hear it while the king gives his big speech on the radio.
 
-Guess first, and write it down. How many times as many notes does the orchestra play in the storm as at the start?
+After this page, you can hear how music grows, in this piece and in others. And you can do it yourself.
 
-## Step 1: long, short, short, long, long
+## Step 1: hear
 
-The whole piece is made of one small rhythm. Say it aloud: *daaa da da daaa daaa*. A long note lasts 1 beat, and a short one half a beat.
+Run `exercises/src/main/java/jquanta/music/exercises/level1/WhisperToStorm.java`. You hear two and a half minutes of the Allegretto. There is nothing to look at. That's on purpose: close your eyes.
 
-Work in `exercises/src/main/java/jquanta/music/exercises/level1/WhisperToStorm.java`. The five lengths are in `BEATS`. Finish `addRhythm`. It gets five keys, and a key of 0 means: silence. The number `higher` moves every key up, but you only need that in step 3.
+Guess first, and write it down. You will need your paper later.
 
-Then play the rhythm four times on one low key, 52. That's an E.
+- What stays the same, from the start to the end?
+- What changes? Try to find **four** things.
+- When does the storm begin?
 
-```java
-int[] low = {52, 52, 52, 52, 52};
-SimpleSound sound = new SimpleSound(Instrument.STRINGS, 76);
-for (int i = 0; i < 4; i++) {
-    addRhythm(sound, 4 * i, low, 0);
-}
-sound.play();
-```
+Is it hard to find four? Then listen again. Most of us need that.
 
 <details>
 <summary>Hint</summary>
 
-`sound.addAt(beat, beats, key)` adds one note: at which beat it starts, how long it lasts, and which key it is.
-
-Keep the beat in a variable. After every note, add the length of that note, also when it's a silent one.
+"It gets louder" is one. For the others, ask: who plays? What do they play? And is it high or low?
 
 </details>
+
+## Step 2: see
+
+Now a tool shows you what your ears missed. In your program, a line that starts with `//` does nothing. So put `//` before the line below *Step 1*, and take it away before `showMap();`. Run it again.
+
+This is a **map** of the piece. Time goes from left to right. What one group of the orchestra plays is called a **voice**, and every voice has its own row. A **bar** is a small piece of music, here 2 beats, and the numbers count the bars. The strips at the bottom show how many notes there are in each bar, and how loud they are.
+
+Look and listen at the same time. Click in the map to jump to another place.
+
+- Which voices play at the start, and who comes last? Does anybody ever stop?
+- Where does the number of notes jump up?
+- Where does it get louder? And is there a place where it gets *softer*?
 
 <details>
 <summary>The answer</summary>
 
-```java
-static void addRhythm(SimpleSound sound, double start,
-        int[] keys, int higher) {
-    double beat = start;
-    for (int i = 0; i < keys.length; i++) {
-        if (keys[i] != 0) {
-            sound.addAt(beat, BEATS[i], keys[i] + higher);
-        }
-        beat += BEATS[i];
-    }
-}
-```
+- **Three voices start:** the viola and the cellos. Violin 2 joins in bar 25, violin 1 in bar 49, and the wind instruments in bar 65. Nobody who has started ever stops.
+- **In bar 73, the notes jump up.** The first 8 bars have 64 notes together. The 8 bars from bar 73 have 221! Here, the storm begins, after almost two minutes.
+- **He waits.** For 48 bars, so half of the time, it stays soft. In bars 17 and 41, it even gets *softer*. Only from bar 49, it gets louder and louder, until bar 73.
 
-It sounds like people who walk slowly, all together.
+The letters *pp* mean very soft, and *ff* very loud. Musicians write them below the notes. They are short for Italian words: *pianissimo* and *fortissimo*.
 
 </details>
 
-## Step 2: the tune
+But where is the tune? The viola has it first, in bars 1 to 24. It's almost nothing: the first 12 notes are all the same key! Say the rhythm aloud: *daaa da da daaa daaa*.
 
-The tune is in `TUNE`: eight times five keys. So you need your rhythm eight times. Finish `addTune`, and play it.
+Follow it with your finger over the map. Where does it go in bar 25? And after that?
 
-Now look at the keys. How many notes does the tune have, and how many *different* keys? What do you see at the start?
+Then let the map show it. Take away the `//` before `map.markTune("Viola", 1, 24);` and run it. Everybody who plays that tune turns orange. Were you right? Now switch on *Sort by height*. What do you see?
+
+<details>
+<summary>The answer</summary>
+
+![The map of 96 bars, with a row for each of seven voices. The orange tune is in the viola first, and goes up one row every 24 bars, until the wind instruments have it. Below it, the notes get more and more, and the line for loudness goes up from bar 49](whisper_to_storm_map.png)
+
+The tune climbs up like stairs: viola, violin 2, violin 1, wind instruments. And who gives the tune away, gets something new to play. Look at the blue notes: first long ones, and then more and more short ones.
+
+![The same notes, sorted from low to high. The orange tune goes up in three steps, and in the last round it is there four times, one above the other](whisper_to_storm_height.png)
+
+Sorted by height, you see something else. In every round, the tune is higher: exactly one **octave**, which is twelve keys. In the last round, it sounds in four octaves at the same time.
+
+</details>
+
+Look at your paper again. Which of the four things did you hear, and which did you only see?
+
+## Step 3: change
+
+Four things grow: **how many voices, how many notes, how high, and how loud**. But which one makes the storm? You can find out. Take one thing away, and listen if the storm is still there.
+
+Make this table on paper. Before you listen, write down your guess. Then start a bit before the storm, at bar 57, and give the storm a number from 1 (a nice breeze) to 10 (hide under the table).
+
+| Version | What you do | My guess | My number |
+|---|---|---|---|
+| The real one | Nothing | | |
+| Just as loud all the time | Switch off *Loud and soft* | | |
+| Only the tune | Choose *Only the orange notes* | | |
+| No tune | Choose *Without the orange notes* | | |
+| No wind instruments | Click *High winds* and *Low winds* | | |
+| No waiting | Jump to bar 73 right away | | |
+
+Change only **one** thing at a time, and put it back before the next one. Otherwise, you don't know what did it.
+
+<details>
+<summary>Is there an answer?</summary>
+
+There is no right number. But you can say what is still there in every version:
+
+- **Just as loud all the time:** the voices, the notes and the height still grow. So if you still hear a storm, it's not only about loud.
+- **Only the tune:** it gets higher and louder. But there's nobody around it.
+- **No tune:** most of the short, fast notes are still there. But what do you hold on to?
+- **No wind instruments:** you miss the last ones who join, and with them the tune.
+- **No waiting:** all the notes of the storm are there. Only the two minutes before it are missing.
+
+Compare your numbers with somebody else. Where they differ, listen again together. What did the other one hear that you didn't?
+
+</details>
+
+## Step 4: make
+
+Now you. Put `//` before `showMap();` and take it away before `new PieceMap(myStorm()).show();`. Run it.
+
+You hear four chords, five times. All five voices play all the time, and always just as loud. It's not a storm, and not a whisper either. It's a bit boring! Make it grow.
+
+You only change the text between the quotes. Every sign is one **round** of four chords:
+
+| Sign | What the voice does |
+|---|---|
+| `.` | Nothing |
+| `x` | Plays the rhythm |
+| `-` | Plays one long note for each chord |
+| `*` | Plays fast notes, up and down |
+
+So this viola waits for one round, plays the rhythm twice, and then goes fast:
+
+```java
+storm.addVoice("Viola",    ".xx**");
+```
+
+And in `setLoudness`, every round has its own letters: `"pp"`, `"p"`, `"mp"`, `"mf"`, `"f"` or `"ff"`.
+
+Before you start, choose:
+
+- What do your listeners hear first?
+- What do you keep for the end?
+- How long do they have to wait?
+
+Look at your map after every change. Then let somebody listen who doesn't know your plan. Let them raise a hand when the storm begins. Is it where you wanted it?
 
 <details>
 <summary>Hint</summary>
 
-One rhythm lasts 4 beats. So row `i` of the tune starts at `start + 4 * i`.
+Give every voice another start. Look at the stairs of Beethoven. Then let a voice that has played for a while do something new.
+
+Longer music? Give all voices one more sign, and add one more loudness.
 
 </details>
 
 <details>
-<summary>The answer</summary>
+<summary>One way to do it</summary>
 
 ```java
-static void addTune(SimpleSound sound, double start, int higher) {
-    for (int i = 0; i < TUNE.length; i++) {
-        addRhythm(sound, start + 4 * i, TUNE[i], higher);
-    }
-}
+storm.setLoudness("p", "pp", "p", "f", "ff");
+storm.addVoice("Cello",    "xxxxx");
+storm.addVoice("Viola",    ".xx**");
+storm.addVoice("Violin 2", "..-**");
+storm.addVoice("Violin 1", "...x*");
+storm.addVoice("Flute",    "....x");
 ```
 
-And in `main`:
+![The map of this piece. The five voices join one by one, like stairs. The bars for the number of notes grow with every round, and the loudness first goes down a bit, and then up](whisper_to_storm_mine.png)
 
-```java
-SimpleSound tune = new SimpleSound(Instrument.STRINGS, 76);
-addTune(tune, 0, 0);
-tune.play();
-```
-
-There are 38 notes, on only **6 different keys**. And the first **12 notes** are all the same key! You could play this tune with one hand, without moving it. As a melody, it's almost nothing.
+We took the wait from Beethoven: in round 2, it gets softer first. And the flute only comes in the last round. Yours can be very different. If your listener raised a hand, it works.
 
 </details>
 
-## Step 3: higher in every round
-
-Beethoven plays this tune in four rounds. In every round, another group of the orchestra has it, and it's higher.
-
-Do that too. Twelve keys higher is the same note, one **octave** higher. So start round 1 with 0, round 2 with 12, and round 3 with 24. In round 4, play it with 0, 12, 24 and 36, all at the same time.
-
-Is it a storm already? What's still missing?
-
-<details>
-<summary>The answer</summary>
-
-```java
-SimpleSound rounds = new SimpleSound(Instrument.STRINGS, 76);
-addTune(rounds, 0, 0);
-addTune(rounds, 32, 12);
-addTune(rounds, 64, 24);
-for (int higher = 0; higher <= 36; higher += 12) {
-    addTune(rounds, 96, higher);
-}
-rounds.play();
-```
-
-Round 4 is bigger, but it's not a storm. Everybody plays the same, and nobody plays anything else.
-
-</details>
-
-## Step 4: the others don't stop
-
-This is Beethoven's trick. When violin 2 takes the tune, the viola doesn't stop. It gets something new to play! And so it goes on. So every round has more voices than the one before it.
-
-`ALLEGRETTO` has the real notes: 96 bars, for seven voices. A **bar** is a small piece of music, here 2 beats. What one group plays is called a **voice**. `addVoice` is ready: it adds everything that one voice plays.
-
-Build it up. Voice 4 is the viola, 5 and 6 are the cellos. Listen to them first. Then add 3 (violin 2), 2 (violin 1), and 1 and 0 (the wind instruments), one by one.
-
-```java
-SimpleSound orchestra = new SimpleSound(Instrument.STRINGS, 76);
-addVoice(orchestra, ALLEGRETTO.voices().get(4));
-addVoice(orchestra, ALLEGRETTO.voices().get(5));
-addVoice(orchestra, ALLEGRETTO.voices().get(6));
-orchestra.play();
-```
-
-All 96 bars last two and a half minutes. Do you want to stop earlier? Then stop your program.
-
-Now count. Cut the piece into 12 parts of 8 bars. Finish `count`: how many notes does one voice start in one part? Then make a chart of all voices together. Was your guess right?
-
-<details>
-<summary>Hint</summary>
-
-A voice has a list: `voice.notes()`. Each one is a `TimedNotes`: a few notes at one moment, or a rest. `addVoice` shows how to go through it.
-
-8 bars are 16 beats. So `(int) (moment.start() / 16)` is the number of the part, from 0 to 11. And `moment.notes().size()` is how many notes there are at that moment.
-
-This is the chart:
-
-```java
-SimpleChart chart = new SimpleChart("More and more notes");
-chart.setXAxis("The first of 8 bars");
-chart.setYAxis("Notes in these 8 bars");
-for (int part = 0; part < 12; part++) {
-    int all = 0;
-    for (Voice voice : ALLEGRETTO.voices()) {
-        all += count(voice, part);
-    }
-    chart.addPoint("All voices together", 8 * part + 1, all);
-}
-chart.show();
-```
-
-</details>
-
-<details>
-<summary>The answer</summary>
-
-```java
-static int count(Voice voice, int part) {
-    int count = 0;
-    for (TimedNotes moment : voice.notes()) {
-        if (!moment.isRest()
-                && (int) (moment.start() / 16) == part) {
-            count += moment.notes().size();
-        }
-    }
-    return count;
-}
-```
-
-![The line starts around 60 notes. It goes up to about 80 in bar 25, to about 105 in bar 49 and 138 in bar 65, and then jumps to 221 in bar 73](whisper_to_storm_notes.png)
-
-The first 8 bars have 64 notes. From bar 73, 8 bars have 221. That's **3.5 times as many**.
-
-You can also make a picture with only text. Every sign is 8 bars: a `#` if this voice plays, and a dot if it is silent.
-
-```text
-........####  High winds
-........####  Low winds
-......######  Violin 1
-...#########  Violin 2
-############  Viola
-############  Cello 1
-############  Cello 2
-```
-
-Nobody who has started ever stops again.
-
-</details>
-
-This is what it looks like on paper, when the storm begins. The tune is orange:
-
-![Sheet music of bars 71 to 74, for seven voices. In the first two bars, violin 1 has the tune. Then the wind instruments take it, in four octaves, and the others play fast notes, with the letters ff below every line](whisper_to_storm_score.png)
-
-First, violin 1 has it. Then the wind instruments take over, in four octaves at once, just like your round 4.
-
-## Step 5: loud and soft
-
-Something is still missing. In your program, the first note is just as loud as the last one!
-
-The method `setLoudness` changes that, for all notes that you add after it. It needs a number from 1 to 127. Musicians use letters:
-
-| Letters | What it is | Number in Java |
-|---|---|---|
-| *pp* | Very soft, a whisper | 33 |
-| *p* | Soft | 49 |
-| *mf* | Not soft, and not very loud | 80 |
-| *f* | Loud | 96 |
-| *ff* | Very loud, a storm | 112 |
-
-Finish `loudness`. It gets the number of a bar. Start with 33 in bar 1, and go up along a straight line to 112 in bar 73. After that, it stays 112.
-
-Then use it in `addVoice`, just before `addAt`. The number of the bar is `(int) (moment.start() / 2) + 1`. Play it again, with all voices.
-
-<details>
-<summary>Hint</summary>
-
-From bar 1 to bar 73 there are 72 steps. In that time, it goes up by 112 - 33 = 79. So after `bar - 1` steps, it has gone up by `79 * (bar - 1) / 72`.
-
-</details>
-
-<details>
-<summary>The answer</summary>
-
-```java
-static int loudness(int bar) {
-    if (bar >= 73) {
-        return 112;
-    }
-    return 33 + 79 * (bar - 1) / 72;
-}
-```
-
-And in `addVoice`, above `sound.addAt`:
-
-```java
-int bar = (int) (moment.start() / 2) + 1;
-sound.setLoudness(loudness(bar));
-```
-
-Now it's a storm!
-
-</details>
-
-Is that what Beethoven did, a straight line? He wrote the letters in his score. `PieceSound` follows them, and `PieceSheet` shows them below the notes while it plays:
-
-```java
-PieceSound.of(ALLEGRETTO, Instrument.STRINGS).play();
-PieceSheet.of(ALLEGRETTO).show();
-```
-
-Listen, and look for the letters. Where does it get louder? And is there a place where it gets *softer*?
-
-<details>
-<summary>The answer</summary>
-
-![Two lines. Ours goes up straight from bar 1 to bar 73. The one of Beethoven stays low until bar 49, with two steps down at bars 17 and 41. Then it goes up fast, to the same height in bar 73, and from bar 89 it goes down again](whisper_to_storm_loudness.png)
-
-- **He waits.** For 48 bars, so half of the time, it stays soft.
-- **He even goes back.** Bars 17 to 24 are the same as the 8 bars before them, but softer. It's like an echo. In round 2, he does it again.
-- **Then he goes up fast**, in only 24 bars. And after the storm, it dies away.
-
-Which one is more exciting, your line or his? Because he waits so long, you don't see the storm coming.
-
-</details>
-
-Do you want to hear a real orchestra? These links go to YouTube:
-
-- [The London Philharmonic Orchestra plays the Allegretto](https://www.youtube.com/watch?v=AjtiL4lmojc)
-- [With colored shapes that move along](https://www.youtube.com/watch?v=ffYKCNY6kUk), so you can see who joins
-
-## Step 6: your own storm
-
-Now you. Take the four chords from [Four chords](../1_four_chords/four_chords.md), and the rhythm from step 1. Play the chords five times. Start with only the lowest note, very softly. In every round, add one note, and make it louder.
-
-<details>
-<summary>Hint</summary>
-
-You need three loops: one for the rounds, one for the chords, and one for the notes that play already. In round 0, that's only one note, and in round 4 all five.
-
-</details>
-
-<details>
-<summary>The answer</summary>
-
-These are the chords Am, F, C and G:
-
-```java
-int[][] chords = {{45, 60, 64, 69, 76}, {41, 60, 65, 69, 77},
-        {48, 60, 64, 72, 79}, {43, 59, 62, 71, 79}};
-SimpleSound own = new SimpleSound(Instrument.STRINGS, 100);
-for (int round = 0; round < 5; round++) {
-    own.setLoudness(33 + round * 20);
-    for (int c = 0; c < 4; c++) {
-        for (int voice = 0; voice <= round; voice++) {
-            int key = chords[c][voice];
-            int[] keys = {key, key, key, key, key};
-            addRhythm(own, 16 * round + 4 * c, keys, 0);
-        }
-    }
-}
-own.play();
-```
-
-Many songs on the radio are built like this too: first one instrument, and then more and more.
-
-</details>
+One more thing. Choose a song that you like and that gets bigger and bigger. Listen to it once more. Which of the four things does it use? And does it wait?
 
 So how can the same tune grow from a whisper to a storm?
 
@@ -336,39 +184,38 @@ And the tune itself? It stays the same. So you always know where you are, and yo
 
 </details>
 
+Do you want to hear a real orchestra? These links go to YouTube:
+
+- [The London Philharmonic Orchestra plays the Allegretto](https://www.youtube.com/watch?v=AjtiL4lmojc)
+- [With colored shapes that move along](https://www.youtube.com/watch?v=ffYKCNY6kUk), another kind of map
+
 ## How sure is this?
 
 - **The notes are facts.** We compared a copy that somebody typed with a printed book of 1863, note by note. In four places, they were different, and we followed the book.
+- **What makes it exciting is not a fact.** You tested it with your own ears, and with one or two others. Somebody else can hear it differently. And after the third time, you know what comes, so you don't listen like the first time anymore.
 - **We left something out.** In the storm, two trumpets and the kettledrums play along on some of the beats. The double basses play the same as the lowest cellos, one octave lower. And there are a few tiny, quick notes just before other notes.
-- **Our round 4 isn't exactly his.** In bars 81, 82, 89 and 90, the wind instruments leave out the highest octave of the tune.
 - **The numbers for loud and soft are ours.** Beethoven only wrote letters. How loud *ff* really is, the players and the conductor decide.
 - **One sound for all.** Our program plays everything with strings. In a real orchestra, a flute sounds very different from a cello, and you hear much better who joins.
 - **It's only the start.** The whole Allegretto lasts 7 to 10 minutes, and there's a second melody in it, a sweet one. We also skipped the first two bars, with one long chord.
 
 ## Extra challenges
 
-- **Who has the rhythm?** Make the text picture again. But write a `T` if a voice starts these 8 bars with the rhythm of the tune. What do you see?
-- **Backwards.** Start with the storm, and end with a whisper. Which numbers do you give to `loudness`? Does it still tell a story?
-- **Two against three.** From bar 73, violin 2 divides a beat into two, and the viola and the cellos divide it into three. In [Two hands that disagree](../4_two_hands/two_hands.md), you tapped that yourself. Play only voices 3 and 5. Can you hear it?
+- **Backwards.** Turn your storm around: start with everything, and end with a whisper. Does it still tell a story?
+- **Two against three.** In the storm, violin 2 divides a beat into two, and cello 1 divides it into three. In [Two hands that disagree](../4_two_hands/two_hands.md), you tapped that yourself. Add these lines before `map.show();`. Can you hear it?
+
+  ```java
+  map.playOnly("Violin 2", "Cello 1");
+  map.startAtBar(73);
+  ```
+- **Another map.** Make a map of a piece by Bach: write `Pieces.get("classical/bach/prelude_in_c")` instead of `ALLEGRETTO`, and leave out `markTune`. Which of the four things grow here?
+- **Build it yourself.** Do you like to program? In [Build the storm yourself](build_the_storm.md), you write the methods that play the tune, count the notes and make it louder.
 
 <details>
 <summary>The answers</summary>
 
-- **Who has the rhythm?** It climbs up like stairs:
-
-  ```text
-  ........#TTT  High winds
-  ........#TTT  Low winds
-  ......TTT###  Violin 1
-  ...TTT######  Violin 2
-  TTT#########  Viola
-  TTT#########  Cello 1
-  TTT#########  Cello 2
-  ```
-
-  In the first round, the cellos have the same rhythm as the viola, but with other keys.
-- **Backwards:** use `loudness(97 - bar)` in `addVoice`. The notes still get more and more, while the sound gets softer. It's as if the orchestra walks away.
+- **Backwards:** read every plan from right to left. Many people think of somebody who walks away, or of a storm that is over. But try it, and ask your listener.
 - **Two against three:** it's hard to hear who does what. It sounds restless, and that's just what a storm needs.
+- **Another map:** none of them! Every bar has 16 notes, until the last one. All voices play from the start, and Bach wrote nothing about loud and soft. And still, it's exciting. How that works, you find out in [One pattern, a whole piece](../../level-2/4_one_pattern/one_pattern.md).
 
 </details>
 
