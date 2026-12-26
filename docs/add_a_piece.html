@@ -216,6 +216,21 @@ clef, <code>PieceSheet</code> chooses one: treble for high notes, and
 bass for low ones.</p>
 <p><code>Pieces.byComposer()</code> and <code>Pieces.byGenre()</code>
 give you all pieces in groups.</p>
+<h2 id="on-the-homepage">On the homepage</h2>
+<p>The <a href="../index.html#time">homepage</a> shows a few pieces from
+old to new. A piece gets a place there if it has <strong>one idea that
+you can really hear</strong>. It doesn&#39;t matter who wrote it, or how
+famous it is.</p>
+<ol type="1">
+<li>Copy a card in <code>index.html</code>, below &quot;Music through time&quot;.
+The name behind <code>data-piece</code> is the one from
+<code>list.txt</code>. Ask one question that people can answer with
+their ears.</li>
+<li>Add a dot to the line above the cards.</li>
+<li>A browser can&#39;t read abc. So write the notes again for the homepage:
+<code>mvn -pl lib test -Dtest=MusicPageTest -Dwrite=true</code>.</li>
+</ol>
+<p>If you forget something, the tests tell you.</p>
 <h2 id="the-lines-at-the-top">The lines at the top</h2>
 <table>
 <thead>
