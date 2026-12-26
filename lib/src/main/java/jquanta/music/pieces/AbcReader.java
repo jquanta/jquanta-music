@@ -45,6 +45,7 @@ public final class AbcReader {
     private static final Pattern NOTE = Pattern.compile("(\\^\\^|\\^|__|_|=)?([A-Ga-g])([,']*)");
     private static final Pattern SOUND = Pattern.compile(
             "(" + ONE_NOTE + "|\\[(?:" + ONE_NOTE + ")+\\]|z)(\\d*)(/*)(\\d*)(-?)");
+    private static final Pattern SIGN = Pattern.compile("!([^!\\s]+)!");
     private static final Pattern REST_OF_BARS = Pattern.compile("Z(\\d*)");
 
     private final Map<String, String> header = new HashMap<>();
@@ -222,9 +223,9 @@ public final class AbcReader {
             if (voice == null) {
                 chooseVoice("1");
             }
-            if (text.startsWith("!fermata!", i)) {
-                voice.held = true;
-                i += "!fermata!".length();
+            if (at.usePattern(SIGN).lookingAt()) {
+                sign(at.group(1));
+                i = at.end();
             } else if (text.startsWith("(3", i) && !text.startsWith("(3:", i)) {
                 check(voice::startTriplet);
                 i += 2;
@@ -242,6 +243,23 @@ public final class AbcReader {
                 i = at.end();
             } else {
                 throw unknown(text.substring(i).split("\\s")[0]);
+            }
+        }
+    }
+
+    /// A sign between two exclamation marks counts for the note behind it. The long names mean the same as the short ones.
+    private void sign(String name) {
+        switch (name) {
+            case "fermata" -> voice.held = true;
+            case "<(", "crescendo(" -> voice.startToChange("<");
+            case "<)", "crescendo)" -> voice.endToChange("<");
+            case ">(", "diminuendo(" -> voice.startToChange(">");
+            case ">)", "diminuendo)" -> voice.endToChange(">");
+            default -> {
+                if (!AbcVoice.isLoudness(name)) {
+                    throw unknown("!" + name + "!");
+                }
+                check(() -> voice.loudness(name));
             }
         }
     }

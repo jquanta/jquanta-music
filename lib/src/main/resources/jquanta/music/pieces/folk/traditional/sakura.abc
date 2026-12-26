@@ -1,0 +1,28 @@
+%abc-2.1
+X:1
+T:Sakura
+C:Traditional
+%%year 1888
+%%genre folk
+S:Collection of Japanese Koto Music (Sokyokushu), 1888, number 2, in the National Diet Library of Japan. Compared with the score on Wikipedia, which has another rhythm in bars 13 and 14
+Z:JQuanta
+M:4/4
+L:1/4
+Q:1/4=80
+%%score 1 2
+V:1 clef=treble name="Voice"
+V:2 clef=treble name="Koto"
+K:Am
+% The book gives no tempo, so this one is ours. It also has numbers for the fingers of the koto player. We left them out
+% Bars 1 to 6: "Sakura, sakura", and then the second tune
+[V:1] AAB2 | AAB2 | ABcB | AB/A/F2 | ECEF | EE/C/B,2 |
+[V:2] AAB2 | AAB2 | ABcB | AB/A/F2 | ECEF | EE/C/B,2 |
+% Bars 7 to 10: the second tune again. The koto plays it an octave higher
+[V:1] ABcB | AB/A/F2 | ECEF | EE/C/B,2 |
+[V:2] abc'b | ab/a/f2 | ecef | ee/c/B2 |
+% Bars 11 to 14: the first tune comes back, and then the end
+[V:1] AAB2 | AAB2 | zEF2 | B/A/FE2 |
+[V:2] AAB2 | AAB2 | def2 | b/a/fe2 |
+% Bars 15 to 18: only the koto
+[V:1] Z4 |]
+[V:2] [EF]e[EF]e | [EF]/[EF]/e/c/BA | BB/A/F2 | [E,E]2z2 |]

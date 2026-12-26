@@ -1,107 +1,88 @@
 package jquanta.music.exercises.level1;
 
 import jquanta.music.Chord;
+import jquanta.music.Interval;
 import jquanta.music.Note;
 import jquanta.music.PitchClass;
-import jquanta.music.Progression;
 import jquanta.music.Scale;
-import jquanta.music.exercises.level1.FourChords.Kind;
-import jquanta.music.exercises.level1.FourChords.Triad;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
-import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/** Everything that the page says about the rows of chords. */
 public class FourChordsTest {
 
-    private static final List<Integer> C_MAJOR = FourChords.scale(FourChords.MIDDLE_C);
-
-    /** The white keys, as on the page. */
-    @Test
-    public void testTheScale() {
-        assertEquals(List.of(60, 62, 64, 65, 67, 69, 71, 72), C_MAJOR.subList(0, 8));
-        assertEquals(14, C_MAJOR.size());
+    private static List<Chord> chords(String row) {
+        return Stream.of(row.split(" ")).map(Chord::named).toList();
     }
 
-    /** The table on the page: 1, 4 and 5 are major, 2, 3 and 6 minor, and 7 is something else. */
-    @Test
-    public void testTheSevenChords() {
-        assertEquals(new Triad(60, 64, 67), FourChords.chord(C_MAJOR, 1));
-        assertEquals(new Triad(69, 72, 76), FourChords.chord(C_MAJOR, 6));
-        assertEquals(List.of(Kind.MAJOR, Kind.MINOR, Kind.MINOR, Kind.MAJOR, Kind.MAJOR, Kind.MINOR, Kind.OTHER),
-                IntStream.rangeClosed(1, 7).mapToObj(number -> FourChords.chord(C_MAJOR, number).kind()).toList());
+    private static List<String> blue(String row, PitchClass home) {
+        return chords(row).stream().filter(Scale.major(home)::contains).map(Chord::toString).toList();
     }
 
-    /** What you make yourself is the same as what the library has. */
-    @Test
-    public void testTheLibraryAgrees() {
-        Scale scale = Scale.major(PitchClass.C);
-        for (int number = 1; number <= 7; number++) {
-            Triad mine = FourChords.chord(C_MAJOR, number);
-            int[] theirs = Note.midi(scale.chord(number).notes(4));
-            assertArrayEquals(theirs, new int[] {mine.low(), mine.middle(), mine.high()});
-        }
-        List<Chord> four = List.of(scale.chord(1), scale.chord(5), scale.chord(6), scale.chord(4));
-        assertEquals(four, Progression.of(scale, "I V vi IV").chords());
-    }
-
-    /** All 24 x 24 x 24 x 24 rows. The page says 12,480 of 331,776, so about 1 in 27. */
-    @Test
-    public void testHowManyRowsFitInOneScale() {
-        List<Triad> all = new ArrayList<>();
-        for (int low = 60; low < 72; low++) {
-            all.add(new Triad(low, low + 4, low + 7));
-            all.add(new Triad(low, low + 3, low + 7));
-        }
-        // Which of the 12 scales fits which chord, as one bit for each scale. That is much faster than the method
-        int[] scales = all.stream().mapToInt(chord -> IntStream.range(0, 12)
-                .filter(start -> FourChords.isInScale(chord.low(), start) && FourChords.isInScale(chord.middle(), start)
-                        && FourChords.isInScale(chord.high(), start)).map(start -> 1 << start).sum()).toArray();
-        int fit = 0;
-        for (int a : scales) {
-            for (int b : scales) {
-                for (int c : scales) {
-                    for (int d : scales) {
-                        fit += (a & b & c & d) != 0 ? 1 : 0;
-                    }
-                }
-            }
-        }
-        assertEquals(12_480, fit);
-        assertEquals(331_776, Math.pow(24, 4));
-        assertEquals(27, Math.round(331_776.0 / fit));
-    }
-
-    /** The experiment comes close to the exact answer: 3,762 of 100,000. */
-    @Test
-    public void testTheExperiment() {
-        Random random = new Random(1);
-        int fit = 0;
-        for (int i = 0; i < 100_000; i++) {
-            fit += FourChords.fitInOneScale(FourChords.randomRow(random)) ? 1 : 0;
-        }
-        assertEquals(3762, fit, 300);
+    /** The keys in one octave that are not in the scale of C, so the black ones. */
+    private static long blackKeys(String row) {
+        return chords(row).stream().flatMap(chord -> chord.notes(4).stream()).map(note -> note.midi() % 12).distinct()
+                .filter(key -> List.of(1, 3, 6, 8, 10).contains(key)).count();
     }
 
     @Test
-    public void testFitInOneScale() {
-        assertTrue(FourChords.fitInOneScale(List.of(FourChords.chord(C_MAJOR, 1), FourChords.chord(C_MAJOR, 5),
-                FourChords.chord(C_MAJOR, 6), FourChords.chord(C_MAJOR, 4))));
-        assertFalse(FourChords.fitInOneScale(List.of(new Triad(60, 64, 67), new Triad(66, 70, 73))));
+    public void testHowManyChordsAreBlue() {
+        assertEquals(List.of("C"), blue(FourChords.ROW_A, PitchClass.C));
+        assertEquals(List.of(4L, 4L, 4L, 3L, 3L, 1L), FourChords.CHANGES.stream()
+                .map(row -> (long) blue(row, PitchClass.C).size()).toList());
+        assertEquals(4, blue("D A Bm G", PitchClass.D).size());
     }
 
-    /** The four chords use all seven notes of the scale, and no other one. */
     @Test
-    public void testTheFourChordsUseTheWholeScale() {
-        Scale scale = Scale.major(PitchClass.C);
-        assertEquals(7, Progression.of(scale, "I V vi IV").chords().stream()
-                .flatMap(chord -> chord.notes().stream()).distinct().filter(scale::contains).count());
+    public void testBlackKeys() {
+        assertEquals(3, blackKeys(FourChords.ROW_A));
+        assertEquals(0, blackKeys(FourChords.ROW_B));
+        assertEquals(1, blackKeys("A"));
+        assertEquals(0, blackKeys("Am"));
+        assertEquals(3, blackKeys("F#"));
+        assertEquals(1, blackKeys("Am F C E"));
+    }
+
+    /** There are seven blue chords, and the family uses seven notes. Row B uses all of them. */
+    @Test
+    public void testTheFamily() {
+        assertEquals(7, FourChords.FAMILY.chords().size());
+        assertEquals(7, chords(FourChords.ROW_B).stream().flatMap(chord -> chord.notes().stream()).distinct()
+                .filter(FourChords.FAMILY::contains).count());
+    }
+
+    /** Everything 2 keys higher: the last row of the table. */
+    @Test
+    public void testTheLastRowIsTwoKeysHigher() {
+        assertEquals(chords("D A Bm G"), chords(FourChords.ROW_B).stream()
+                .map(chord -> new Chord(chord.root().plus(Interval.MAJOR_SECOND), chord.quality())).toList());
+    }
+
+    /** The hint: a blue chord with an m is a stranger without it. */
+    @Test
+    public void testAStrangerWithoutM() {
+        assertEquals(List.of(), blue("D E A", PitchClass.C));
+        assertEquals(3, blue("Dm Em Am", PitchClass.C).size());
+    }
+
+    /** Em and E are the same, except for one note: G becomes G sharp. */
+    @Test
+    public void testEmAndE() {
+        assertEquals(List.of(64, 67, 71), Stream.of("Em").flatMap(name -> Chord.named(name).notes(4).stream())
+                .map(Note::midi).toList());
+        assertEquals(List.of(64, 68, 71), Stream.of("E").flatMap(name -> Chord.named(name).notes(4).stream())
+                .map(Note::midi).toList());
+    }
+
+    @Test
+    public void testTheRowsCanBePlayed() {
+        assertTrue(Stream.concat(FourChords.CHANGES.stream(), Stream.of(FourChords.ROW_A))
+                .allMatch(row -> FourChords.row(row, FourChords.FAMILY) != null));
+        assertTrue(FourChords.mySong() != null);
     }
 }

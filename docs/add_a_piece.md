@@ -44,13 +44,24 @@ The line of a voice can also name its clef: `V:3 clef=alto name="Viola"`. You ca
 
 `Pieces.byComposer()` and `Pieces.byGenre()` give you all pieces in groups.
 
+## On the homepage
+
+The [homepage](../index.html#time) shows the history of music in rows. Every row is one idea that changed what you hear, such as "Question and answer". A piece gets a place there if you can **clearly hear the idea of its row**. It doesn't have to be the first one, or the most famous.
+
+1. Find the row of your piece in `index.html`, below "Music through time". Add a dot to it, with the year of the piece.
+2. Copy a card to the period with the same name. The name behind `data-piece` is the one from `list.txt`. Ask one question that people can answer with their ears.
+3. Tell why you chose it, at "Why this piece?". But don't give away the answer to your question.
+4. A browser can't read abc. So write the notes again for the homepage: `mvn -pl lib test -Dtest=MusicPageTest -Dwrite=true`.
+
+If you forget something, the tests tell you.
+
 ## The lines at the top
 
 | Line | What it tells | Example |
 |---|---|---|
 | `T:` | The title | `T:Prelude in C` |
 | `C:` | The composer, or `Traditional` | `C:Johann Sebastian Bach` |
-| `%%year` | The year when it was finished or first printed. For a folk song, nobody knows that: take the year of the book with your notes | `%%year 1722` |
+| `%%year` | The year when it was finished or first printed. For a folk song or a very old piece, nobody knows that: take the year of a book that has it | `%%year 1722` |
 | `%%genre` | The kind of music, the same as the folder | `%%genre classical` |
 | `S:` | Where the notes come from | `S:The first edition` |
 | `Z:` | Who typed them | `Z:Your name` |
@@ -74,6 +85,9 @@ All of them are needed. Abc has no line for the year and the genre, so those two
 | `(3CDE` | A triplet: three notes in the time of two |
 | `\|` and `\|]` | The end of a bar, and the end of the piece |
 | `!fermata!C` `!fermata!z` | A note or a rest that is held for longer |
+| `!p!C` `!ff!C` | Soft or loud, from this note on: `!pp!`, `!p!`, `!mp!`, `!mf!`, `!f!` and `!ff!`, from very soft to very loud. A voice without a sign is `!mf!` |
+| `!<(!C D E !<)!!f!F` | Louder and louder, until the F is loud. The end needs its own letters |
+| `!>(!C D E !>)!!p!F` | Softer and softer, in the same way |
 | `C \| DEFG \| ABc \|]` | An upbeat: the first bar may be short. Then the last bar may be short too |
 | `V:1` or `[V:1]` | What comes next is for voice 1. All voices need the same number of bars |
 | `% text` | Something for people. The program skips it |

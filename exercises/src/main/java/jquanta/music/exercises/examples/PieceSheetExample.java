@@ -8,7 +8,8 @@ import jquanta.music.visuals.PieceSheet;
 
 /// Shows a whole piece as sheet music, and plays it: the opening of the Allegretto from Beethoven's Seventh Symphony.
 ///
-/// It begins with only the low strings. The second violins join in bar 25, and the first violins in bar 49.
+/// It begins very softly, with only the low strings. The second violins join in bar 25, the first violins in bar 49,
+/// and the wind instruments in bar 65. From bar 73, everybody plays as loud as they can.
 public class PieceSheetExample {
 
     static final Piece PIECE = Pieces.get("classical/beethoven/symphony_7_allegretto");

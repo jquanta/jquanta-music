@@ -1,0 +1,51 @@
+%abc-2.1
+X:1
+T:Eine kleine Nachtmusik, the opening
+C:Wolfgang Amadeus Mozart
+%%year 1787
+%%genre classical
+S:Bars 1 to 27 of the first part, from Mozarts Werke, Serie XIII, No. 9, Breitkopf & Härtel, Leipzig, 1883. Compared with Mozart's own manuscript, dated 10 August 1787. Both are on IMSLP
+Z:JQuanta
+M:4/4
+L:1/16
+Q:1/4=132
+%%score 1 2 3 4
+V:1 clef=treble name="Violin 1"
+V:2 clef=treble name="Violin 2"
+V:3 clef=alto name="Viola"
+V:4 clef=bass name="Cello and bass"
+K:G
+% Mozart only wrote "Allegro", which is fast. The number for the tempo is ours
+% The double bass has the same line as the cello, but sounds an octave lower. Here, you only hear the cello
+% Mozart wrote a few small notes and trills. A piece file can't have those, so we wrote them as short notes, in the way
+% that they are often played. The two very short trills of both violins in bars 18 and 19 are left out
+% Bars 1 to 4: the question and the answer
+[V:1] !f![DBg]4 z2d2 g4 z2d2 | g2d2g2b2 d'4 z4 | c'4 z2a2 c'4 z2a2 | c'2a2f2a2 d4 z4 |
+[V:2] !f![DBg]4 z2d2 g4 z2d2 | g2d2g2b2 d'4 z4 | c'4 z2a2 c'4 z2a2 | c'2a2f2a2 d4 z4 |
+[V:3] !f!G4 z2D2 G4 z2D2 | G2D2G2B2 d4 z4 | c4 z2A2 c4 z2A2 | c2A2F2A2 D4 z4 |
+[V:4] !f!G,4 z2D,2 G,4 z2D,2 | G,2D,2G,2B,2 D4 z4 | C4 z2A,2 C4 z2A,2 | C2A,2F,2A,2 D,4 z4 |
+% Bars 5 to 10
+[V:1] [DBg]2z2 g6 b2a2g2 | a/g/a/g/ f2 f6 a2c'2f2 | a2g2 g6 b2a2g2 | a/g/a/g/ f2 f6 a2c'2f2 | g2g2 gfef g2g2 baga | b2b2 d'c'bc' d'4 z4 |
+[V:2] [B,D][B,D][B,D][B,D] [B,D][B,D][B,D][B,D] [B,D][B,D][B,D][B,D] [B,D][B,D][B,D][B,D] | [CD][CD][CD][CD] [CD][CD][CD][CD] [CD][CD][CD][CD] [CD][CD][CD][CD] |
+[V:2] [B,D][B,D][B,D][B,D] [B,D][B,D][B,D][B,D] [B,D][B,D][B,D][B,D] [B,D][B,D][B,D][B,D] | [CD][CD][CD][CD] [CD][CD][CD][CD] [CD][CD][CD][CD] [CD][CD][CD][CD] |
+[V:2] [B,D]4 c2c2 d2d2 c2BA | G2G2F2F2 G4 z4 |
+[V:3] G2G2G2G2 G2G2G2G2 | A2A2A2A2 A2c2F2A2 | G2G2G2G2 G2G2G2G2 | A2A2A2A2 A2c2F2A2 | DDDD DDDD DDDD DDDD | DDDD DDDD D4 z4 |
+[V:4] G,2G,2G,2G,2 G,2G,2G,2G,2 | G,2G,2G,2G,2 G,2G,2G,2G,2 | G,2G,2G,2G,2 G,2G,2G,2G,2 | G,2G,2G,2G,2 G,2G,2G,2G,2 | G,2G,2A,2A,2 B,2B,2F,2F,2 | G,2G,2A,2A,2 B,4 z4 |
+% Bars 11 to 17: a softer sentence, two times
+[V:1] !p!d8 e8 | d2c2 c4 c2B2 B4 | B2A2 A4 G2F2E2F2 | G2z2A2z2 B2z2z4 | d8 e8 | d2c2c2c2 c2B2B2B2 | B2A2A2A2 G2F2E2F2 |
+[V:2] !p!B8 c8 | B2A2 A4 A2G2 G4 | E4E4 C4A,4 | D2z2F2z2 G2z2z4 | B8 c8 | B2A2A2A2 A2G2G2G2 | E4E2E2 C4C2C2 |
+[V:3] Z | !p!F,8 G,8 | C4C4 A,4D,4 | D,2z2D2z2 D4 z4 | Z | F8 G8 | C4C2C2 A,4A,2A,2 |
+[V:4] Z | !p!D,8 E,8 | C,4C,4 D,4D,4 | B,,2z2D,2z2 G,4 z4 | Z | D,8 E,8 | C,4C,4 D,4D,4 |
+% Bars 18 to 21: louder and louder. In bars 18 and 19, the first note is suddenly loud
+[V:1] !f![G,G]8-[G,G]2 !p!GF/G/ A2F2 | !f!B8-B2 !p!BA/B/ c2A2 | dddd dddd !<(!eeee ffff | gggg aaaa bbbb ^c'c'c'c' |
+[V:2] !f!B,8-B,2 !p!B,A,/B,/ C2A,2 | !f!G8-G2 !p!GF/G/ A2F2 | BBBB BBBB !<(!cccc cccc | BBBB dddd dddd gggg |
+[V:3] !f!G,2G,2G,2G,2 !p!G,2G,2G,2G,2 | !f!G,2G,2G,2G,2 !p!G,2G,2G,2G,2 | G,2G2G2G2 !<(!G2G2A2A2 | G2G2F2F2 G2G2E2E2 |
+[V:4] !f!G,2G,2G,2G,2 !p!G,2G,2G,2G,2 | !f!G,2G,2G,2G,2 !p!G,2G,2G,2G,2 | G,2G,2G,2G,2 !<(!G,2G,2G,2G,2 | G,2G,2F,2F,2 G,2G,2E,2E,2 |
+% Bars 22 to 27. From bar 24 to 25, the violins hold their high D. Here, they play it again
+[V:1] !<)!!f!d'6 a2 ^c'3a c'3a | d'6 a2 ^c'3a c'3a | d'2[fd']4[fd']4[fd']4[fd']2 | [ed']2[ed']4[ed']4[ed']4[ed']2 |
+[V:1] [e^c']2a2d'2a2 c'2a2d'2a2 | ^c'2A2A2A2 A4 z4 |]
+[V:2] !<)!!f!ffff ffff gggg gggg | ffff ffff gggg gggg | [df]2[df]4[df]4[df]4[df]2 | [de]2[de]4[de]4[de]4[de]2 |
+[V:2] [^ce][ce][ce][ce] [df][df][df][df] [ce][ce][ce][ce] [df][df][df][df] | [^ce]2A2A2A2 A4 z4 |]
+[V:3] !<)!!f![DA][DA][DA][DA] [DA][DA][DA][DA] [EA][EA][EA][EA] [EA][EA][EA][EA] | [DA][DA][DA][DA] [DA][DA][DA][DA] [EA][EA][EA][EA] [EA][EA][EA][EA] |
+[V:3] F2G2A2G2 F2G2A2F2 | B2A2G2A2 B2A2^G2B2 | A2A2A2A2 A2A2A2A2 | A2A,2A,2A,2 A,4 z4 |]
+[V:4] !<)!!f!D,16 | D,16 | D,2E,2F,2E,2 D,2E,2F,2D,2 | G,2A,2B,2A,2 G,2A,2B,2^G,2 | A,2A,2A,2A,2 A,2A,2A,2A,2 | A,2A,,2A,,2A,,2 A,,4 z4 |]

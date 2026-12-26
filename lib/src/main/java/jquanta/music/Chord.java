@@ -31,18 +31,55 @@ public record Chord(PitchClass root, ChordQuality quality) {
         return new Chord(root, ChordQuality.MINOR);
     }
 
+    /// The chord with this name, just as you see it above the text of a song: `Chord.named("Am")`. A sharp is ♯ or #, and a flat
+    /// is ♭ or b.
+    ///
+    /// @throws IllegalArgumentException if there is no such chord
+    public static Chord named(String name) {
+        String plain = plain(name.strip());
+        if (!plain.isEmpty() && plain.charAt(0) >= 'A' && plain.charAt(0) <= 'G') {
+            boolean sharp = plain.startsWith("#", 1);
+            boolean flat = plain.startsWith("b", 1);
+            PitchClass root = new PitchClass(Letter.valueOf(plain.substring(0, 1)),
+                    sharp ? Accidental.SHARP : flat ? Accidental.FLAT : Accidental.NATURAL);
+            String symbol = plain.substring(sharp || flat ? 2 : 1);
+            for (ChordQuality quality : ChordQuality.values()) {
+                if (plain(quality.symbol()).equals(symbol)) {
+                    return new Chord(root, quality);
+                }
+            }
+        }
+        throw new IllegalArgumentException("There is no chord with the name \"" + name + "\". Try one such as C, Am, G7 or B♭.");
+    }
+
+    private static String plain(String name) {
+        return name.replace('♯', '#').replace('♭', 'b');
+    }
+
     /// The chord with these notes, or nothing if they are no chord that we know. The first note is the root.
     public static Optional<Chord> of(List<PitchClass> notes) {
         if (notes.isEmpty()) {
             return Optional.empty();
         }
         for (ChordQuality quality : ChordQuality.values()) {
-            List<PitchClass> chord = quality.intervals().stream().map(notes.getFirst()::plus).toList();
-            if (chord.equals(notes)) {
+            if (fits(quality, notes)) {
                 return Optional.of(new Chord(notes.getFirst(), quality));
             }
         }
         return Optional.empty();
+    }
+
+    /// Are these the notes of this kind of chord? It only looks at the distances. If you make the chord first, that goes wrong on a
+    /// B♯: some kinds of chords would need a note with three sharps there.
+    private static boolean fits(ChordQuality quality, List<PitchClass> notes) {
+        List<Interval> intervals = quality.intervals();
+        PitchClass root = notes.getFirst();
+        return intervals.size() == notes.size() && IntStream.range(0, notes.size()).allMatch(i -> {
+            PitchClass note = notes.get(i);
+            int semitones = note.semitonesAboveC() - root.semitonesAboveC();
+            return note.letter() == root.letter().plus(intervals.get(i).steps())
+                    && Math.floorMod(semitones - intervals.get(i).semitones(), Interval.OCTAVE.semitones()) == 0;
+        });
     }
 
     /// The names of the notes, from the root up.

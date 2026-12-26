@@ -19,7 +19,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>25</maven.compiler.release>
         <djunits.version>6.1.0</djunits.version>
-        <jquanta-common.version>0.5.0</jquanta-common.version>
+        <jquanta-common.version>0.6.0</jquanta-common.version>
     </properties>
 
     <dependencyManagement>

@@ -197,6 +197,30 @@ List<Note> right = chord.notesFrom(PitchClass.A.inOctave(4), 4);
 music.addArpeggio(4, chord, left, right, Arpeggio.UP_AND_DOWN);
 ```
 
+## The sharps and flats of every key
+
+On paper, a key has its sharps or flats at the start of every line. Musicians call them the *key signature*. This line puts them around the wheel. Write it above `music.show()`:
+
+```java
+music.addKeySignatures();
+```
+
+![The wheel with all chords, and around it a ring with twelve short staves. At the top, C has no sharps or flats. To the right, every key has one sharp more. To the left, every key has one flat more](making_music_keys.png)
+
+- **Start at the top.** C has no sharps or flats. Every step clockwise is one sharp more, and every step the other way is one flat more. At the bottom they meet: a key with six sharps has the same notes on the piano as one with six flats.
+- **Major and minor share them.** F and Dm are in the same slice, so F major and D minor both have one flat.
+- **Your own key** is blue.
+
+## See the sheet music too
+
+Put this line above `music.show()`:
+
+```java
+music.addScore();
+```
+
+A second window opens below the first one, with the same music on paper. The notes that sound are red in both windows, so you can learn to read them while you listen. It works for `TonnetzAnimation` too. That one has no key yet, so you say which one it is: `map.addScore(Scale.minor(PitchClass.A))`.
+
 ## A walk over the map
 
 `TonnetzAnimation` works the same, but you don't need a key. Put these lines in the `main` of `ChordExample`, and import `jquanta.music.visuals.TonnetzAnimation`:
@@ -244,7 +268,7 @@ Do you want to see the pictures first? These three programs are ready. Run them,
 |---|---|
 | [`ChordAnimationExample`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/examples/ChordAnimationExample.java) | Nine chords in G, with a curve that shows how tense they are |
 | [`TonnetzAnimationExample`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/examples/TonnetzAnimationExample.java) | A walk around one note on Euler's map. All six chords have a C |
-| [`PieceSheetExample`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/examples/PieceSheetExample.java) | Sheet music that plays: the Allegretto from Beethoven's Seventh. The low strings begin, and the violins join later |
+| [`PieceSheetExample`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/examples/PieceSheetExample.java) | Sheet music that plays: the Allegretto from Beethoven's Seventh. The low strings begin very softly, and in the end the whole orchestra plays |
 
 They are in `exercises/src/main/java/jquanta/music/exercises/examples`.
 
@@ -287,6 +311,6 @@ It waits until the music of the first window is over. Click **Stop** in the firs
 
 ## Use it in the exercises
 
-- **`SimpleSound`:** [Four chords](level-1/1_four_chords/four_chords.md), [Bright or dark?](level-1/2_bright_or_dark/bright_or_dark.md) and [Three violins, one melody](level-1/3_three_violins/three_violins.md), where notes sound at the same time. [Two hands that disagree](level-1/4_two_hands/two_hands.md) is all about rhythm, and in [Twelve bars](level-1/5_twelve_bars/twelve_bars.md) you build a small blues band. In [How far can you get with four notes?](level-2/5_four_notes/four_notes.md), a whole piece comes from a file. And in [Can dice write a waltz?](level-2/6_dice_waltz/dice_waltz.md), the dice choose what you hear
-- **`ChordAnimation`:** [The chord that wants to go home](level-2/1_going_home/going_home.md) and [Four voices, like Bach](level-3/1_four_voices/four_voices.md)
+- **`SimpleSound`:** [Build the four chords yourself](level-1/1_four_chords/build_the_chords.md), [Bright or dark?](level-1/2_bright_or_dark/bright_or_dark.md) and [Three violins, one melody](level-1/3_three_violins/three_violins.md), where notes sound at the same time. [Two hands that disagree](level-1/4_two_hands/two_hands.md) is all about rhythm, and in [Twelve bars](level-1/5_twelve_bars/twelve_bars.md) you build a small blues band. In [How far can you get with four notes?](level-2/5_four_notes/four_notes.md), a whole piece comes from a file. And in [Can dice write a waltz?](level-2/6_dice_waltz/dice_waltz.md), the dice choose what you hear
+- **`ChordAnimation`:** [Four chords](level-1/1_four_chords/four_chords.md), [The chord that wants to go home](level-2/1_going_home/going_home.md) and [Four voices, like Bach](level-3/1_four_voices/four_voices.md)
 - **`TonnetzAnimation`:** [A walk over Euler's map](level-2/2_eulers_map/eulers_map.md)

@@ -1,0 +1,32 @@
+%abc-2.1
+X:1
+T:The Entertainer
+C:Scott Joplin
+%%year 1902
+%%genre ragtime
+S:The first edition, John Stark & Son, 1902. Compared with a new edition on Wikimedia Commons
+Z:JQuanta
+M:2/4
+L:1/16
+Q:1/4=72
+%%score 1 2
+V:1 clef=treble name="Right hand"
+V:2 clef=bass name="Left hand"
+K:C
+% The four bars at the start, and the first part, once. Joplin writes "Not fast". The number for the tempo is ours
+% We end like the second time. The three short notes that lead to the next part are left out
+% Bars 1 to 4
+[V:1] !f![dd'][ee'][cc'][Aa]- [Aa][Bb][Gg]2 | decA- ABG2 | DECA,- A,B,A,_A, | G,2z2 [GBdg]2!>(!D^D |
+[V:2] !f!z8 | DECA,- A,B,G,2 | D,E,C,A,,- A,,B,,A,,_A,, | G,,2z2 [G,,,G,,]2!>(![G,B,]2 |
+% Bars 5 to 8
+[V:1] !>)!!p!Ec2E c2Ec- | c4- !<(!c[cec'][dfd'][^d^f^d'] | !<)!!f![ege'][cec'][dfd'][ege']- [ege'][Bdb][dfd']2 | [cec']4- !>(![cec']2D^D |
+[V:2] !>)!!p!C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 !<(![E,,E,]2[G,C]2 | !<)!!f!G,,2[E,G,C]2 G,,2[F,G,B,]2 | C,2[E,G,C]2 !>(![E,G,C]2[G,B,]2 |
+% Bars 9 to 12
+[V:1] !>)!!p!Ec2E c2Ec- | c4- !<(!c2[Aca][Gcg] | !<)!!f![^Fc^f][Aa][cc'][ee']- [ee'][dd'][cc'][Aa] | [dfd']4- !>(![dfd']2D^D |
+[V:2] !>)!!p!C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 !<(![E,,E,]2[_E,,_E,]2 | !<)!!f![D,,D,]2[D,^F,A,C]2 D,2[^F,A,C]2 | [G,B,]2[G,,G,]2 !>(![A,,A,]2[B,,B,]2 |
+% Bars 13 to 16
+[V:1] !>)!!p!Ec2E c2Ec- | c4- !<(!c[cec'][dfd'][^d^f^d'] | !<)!!f![ege'][cec'][dfd'][ege']- [ege'][Bdb][dfd']2 | [cec']4- [cec']2[cc'][dd'] |
+[V:2] !>)!!p!C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 !<(![E,,E,]2[G,C]2 | !<)!!f!G,,2[E,G,C]2 G,,2[F,G,B,]2 | C,2[E,G,C]2 [G,CE]2z2 |
+% Bars 17 to 20
+[V:1] [ee'][cc'][dd'][ee']- [ee'][cc'][dd'][cc'] | [ee'][cc'][dd'][ee']- [ee'][cc'][dd'][cc'] | [ege'][cec'][dfd'][ege']- [ege'][Bdb][dfd']2 | [cec']4- [cec']2z2 |]
+[V:2] [C,C]2[G,CE]2 [_B,,_B,]2[G,CE]2 | [A,,A,]2[A,CF]2 [_A,,_A,]2[_A,CF]2 | [G,,G,]2[G,CE]2 G,,2[G,B,]2 | [C,G,C]2[G,,G,]2 [C,,C,]2z2 |]
