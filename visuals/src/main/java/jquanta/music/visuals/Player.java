@@ -50,7 +50,7 @@ final class Player implements Turns.Piece {
     private static final int MILLIS_PER_PICTURE = 16;
     private static final double BEFORE_THE_START = -1;
     /// All windows of a program share these.
-    private static final Turns TURNS = new Turns();
+    static final Turns TURNS = new Turns();
 
     private final String title;
     private final double beatsPerMinute;

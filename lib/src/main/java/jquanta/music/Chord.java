@@ -31,6 +31,31 @@ public record Chord(PitchClass root, ChordQuality quality) {
         return new Chord(root, ChordQuality.MINOR);
     }
 
+    /// The chord with this name, just as you see it above the text of a song: `Chord.named("Am")`. A sharp is ♯ or #, and a flat
+    /// is ♭ or b.
+    ///
+    /// @throws IllegalArgumentException if there is no such chord
+    public static Chord named(String name) {
+        String plain = plain(name.strip());
+        if (!plain.isEmpty() && plain.charAt(0) >= 'A' && plain.charAt(0) <= 'G') {
+            boolean sharp = plain.startsWith("#", 1);
+            boolean flat = plain.startsWith("b", 1);
+            PitchClass root = new PitchClass(Letter.valueOf(plain.substring(0, 1)),
+                    sharp ? Accidental.SHARP : flat ? Accidental.FLAT : Accidental.NATURAL);
+            String symbol = plain.substring(sharp || flat ? 2 : 1);
+            for (ChordQuality quality : ChordQuality.values()) {
+                if (plain(quality.symbol()).equals(symbol)) {
+                    return new Chord(root, quality);
+                }
+            }
+        }
+        throw new IllegalArgumentException("There is no chord with the name \"" + name + "\". Try one such as C, Am, G7 or B♭.");
+    }
+
+    private static String plain(String name) {
+        return name.replace('♯', '#').replace('♭', 'b');
+    }
+
     /// The chord with these notes, or nothing if they are no chord that we know. The first note is the root.
     public static Optional<Chord> of(List<PitchClass> notes) {
         if (notes.isEmpty()) {
