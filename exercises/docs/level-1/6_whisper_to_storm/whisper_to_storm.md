@@ -25,7 +25,7 @@ Guess first, and write it down. You will need your paper later.
 - What changes? Try to find **four** things.
 - When does the storm begin?
 
-Is it hard to find four? Then listen again. Most of us need that.
+Is it hard to find four? Then listen again. That's allowed.
 
 <details>
 <summary>Hint</summary>
@@ -213,9 +213,9 @@ Do you want to hear a real orchestra? These links go to YouTube:
 <details>
 <summary>The answers</summary>
 
-- **Backwards:** read every plan from right to left. Many people think of somebody who walks away, or of a storm that is over. But try it, and ask your listener.
+- **Backwards:** read every plan from right to left. It can sound like somebody who walks away, or like a storm that is over. What does your listener think of?
 - **Two against three:** it's hard to hear who does what. It sounds restless, and that's just what a storm needs.
-- **Another map:** none of them! Every bar has 16 notes, until the last one. All voices play from the start, and Bach wrote nothing about loud and soft. And still, it's exciting. How that works, you find out in [One pattern, a whole piece](../../level-2/4_one_pattern/one_pattern.md).
+- **Another map:** none of them! Every bar has 16 notes, until the last one. All voices play from the start, and Bach wrote nothing about loud and soft. So does it stay the same all the time? Listen once more. What Bach does change, you find out in [One pattern, a whole piece](../../level-2/4_one_pattern/one_pattern.md).
 
 </details>
 
