@@ -74,6 +74,9 @@ All of them are needed. Abc has no line for the year and the genre, so those two
 | `(3CDE` | A triplet: three notes in the time of two |
 | `\|` and `\|]` | The end of a bar, and the end of the piece |
 | `!fermata!C` `!fermata!z` | A note or a rest that is held for longer |
+| `!p!C` `!ff!C` | Soft or loud, from this note on: `!pp!`, `!p!`, `!mp!`, `!mf!`, `!f!` and `!ff!`, from very soft to very loud. A voice without a sign is `!mf!` |
+| `!<(!C D E !<)!!f!F` | Louder and louder, until the F is loud. The end needs its own letters |
+| `!>(!C D E !>)!!p!F` | Softer and softer, in the same way |
 | `C \| DEFG \| ABc \|]` | An upbeat: the first bar may be short. Then the last bar may be short too |
 | `V:1` or `[V:1]` | What comes next is for voice 1. All voices need the same number of bars |
 | `% text` | Something for people. The program skips it |

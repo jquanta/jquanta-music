@@ -24,8 +24,9 @@ Not released yet.
 
 ### The library
 
-- `Pieces` has whole pieces of music, by composer and by genre: Bach's Prelude in C, the opening of Beethoven's Fifth, the opening of the Allegretto from his Seventh, a prelude by Chopin, 176 bars for a dice waltz, and eight folk songs. Each piece is one text file in abc, and `AbcReader` tells you the line if there is a mistake in it.
+- `Pieces` has whole pieces of music, by composer and by genre: Bach's Prelude in C, the opening of Beethoven's Fifth, the Allegretto from his Seventh until the whole orchestra plays, a prelude by Chopin, 176 bars for a dice waltz, and eight folk songs. Each piece is one text file in abc, and `AbcReader` tells you the line if there is a mistake in it.
 - `PieceSound` plays a whole piece, with all its voices.
+- A piece can be soft and loud. A file has the signs from `!pp!` to `!ff!`, and `!<(!` and `!>(!` for louder and softer. You hear them in `PieceSound`, and you see them in `PieceSheet`.
 - `PieceSheet` shows a piece as sheet music, or only its first bars. Four exercises have a picture of it.
 - `ChordQuality` has 23 more kinds of chords, so 34 in total: such as Esus4, Csus2, C5, C6, Cadd9, C9, C7♭9 and C13. [Making your own music](https://jquanta.dev/music/exercises/docs/making_music.html) has the whole list.
 - `setDirection(Direction.DOWN)` makes the voices of `ChordAnimation` and `TonnetzAnimation` go down from chord to chord, and `Direction.UP` makes them go up.
@@ -39,7 +40,7 @@ Not released yet.
 
 ### Uses
 
-- JQuanta Common 0.6.0, for the sheet music.
+- JQuanta Common 0.6.0, for the sheet music, and for loud and soft.
 
 ## 0.1.0 (25 December 2026)
 

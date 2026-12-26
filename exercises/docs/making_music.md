@@ -268,7 +268,7 @@ Do you want to see the pictures first? These three programs are ready. Run them,
 |---|---|
 | [`ChordAnimationExample`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/examples/ChordAnimationExample.java) | Nine chords in G, with a curve that shows how tense they are |
 | [`TonnetzAnimationExample`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/examples/TonnetzAnimationExample.java) | A walk around one note on Euler's map. All six chords have a C |
-| [`PieceSheetExample`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/examples/PieceSheetExample.java) | Sheet music that plays: the Allegretto from Beethoven's Seventh. The low strings begin, and the violins join later |
+| [`PieceSheetExample`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/examples/PieceSheetExample.java) | Sheet music that plays: the Allegretto from Beethoven's Seventh. The low strings begin very softly, and in the end the whole orchestra plays |
 
 They are in `exercises/src/main/java/jquanta/music/exercises/examples`.
 

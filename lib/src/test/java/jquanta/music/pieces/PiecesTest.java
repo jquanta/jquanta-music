@@ -10,6 +10,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
+import jquanta.music.PitchClass;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -64,16 +66,47 @@ public class PiecesTest {
         assertEquals("[C4]", piece.bar(piece.voices().getLast(), 1).getFirst().notes().toString());
     }
 
-    /** The theme starts in the viola, then goes to violin 2, and then to violin 1: each time an octave higher. */
+    /**
+     * The theme starts in the viola, then goes to violin 2, to violin 1, and to the wind instruments: every 24 bars. The strings play
+     * it an octave higher each time, and the winds play it in all their octaves at once.
+     */
     @Test
     public void testBeethovenAllegretto() {
         Piece piece = Pieces.get("classical/beethoven/symphony_7_allegretto");
-        assertEquals(72, piece.bars());
-        assertEquals(144, piece.beats());
-        assertEquals(5, piece.voices().size());
-        assertEquals("[E3]", piece.bar(piece.voices().get(2), 1).getFirst().notes().toString());
-        assertEquals("[E4]", piece.bar(piece.voices().get(1), 25).getFirst().notes().toString());
-        assertEquals("[E5]", piece.bar(piece.voices().get(0), 49).getFirst().notes().toString());
+        assertEquals(96, piece.bars());
+        assertEquals(192, piece.beats());
+        assertEquals("[High winds, Low winds, Violin 1, Violin 2, Viola, Cello 1, Cello 2]",
+                piece.voices().stream().map(Voice::name).toList().toString());
+        assertEquals("[E3]", piece.bar(piece.voices().get(4), 1).getFirst().notes().toString());
+        assertEquals("[E4]", piece.bar(piece.voices().get(3), 25).getFirst().notes().toString());
+        assertEquals("[E5]", piece.bar(piece.voices().get(2), 49).getFirst().notes().toString());
+        assertEquals("[E4, E5, E6]", piece.bar(piece.voices().get(0), 73).getFirst().notes().toString());
+        assertEquals("[E3, E4]", piece.bar(piece.voices().get(1), 73).getFirst().notes().toString());
+    }
+
+    /** From very soft to very loud, and back. The theme is the same in all four rounds, and all voices change together at the end. */
+    @Test
+    public void testBeethovenAllegrettoGetsLouder() {
+        Piece piece = Pieces.get("classical/beethoven/symphony_7_allegretto");
+        assertEquals(List.of(
+                new LoudnessChange(0, 0, "p"), new LoudnessChange(32, 0, "pp"), new LoudnessChange(48, 0, "p"),
+                new LoudnessChange(80, 0, "pp"), new LoudnessChange(96, 32, "f"), new LoudnessChange(132, 12, "ff"),
+                new LoudnessChange(176, 14, "p")), piece.voices().get(4).loudness());
+        for (Voice voice : piece.voices()) {
+            assertEquals(List.of("ff", "p"), voice.loudness().stream().map(LoudnessChange::to).toList()
+                    .subList(voice.loudness().size() - 2, voice.loudness().size()), voice.name());
+        }
+        // Four times the same 24 bars: compare the highest note at the start of each bar, in any octave
+        int[] voices = {4, 3, 2, 0};
+        for (int round = 0; round < voices.length; round++) {
+            for (int bar = 1; bar <= 24; bar++) {
+                assertEquals(highest(piece, 2, 48 + bar), highest(piece, voices[round], 24 * round + bar), "round " + round + ", bar " + bar);
+            }
+        }
+    }
+
+    private static PitchClass highest(Piece piece, int voice, int bar) {
+        return piece.bar(piece.voices().get(voice), bar).getFirst().notes().getLast().pitchClass();
     }
 
     /** The example on the page Add a piece really works. */

@@ -20,11 +20,27 @@ final class AbcVoice {
     /// Notes with whole ticks. [TimedNotes] has beats.
     private record Sound(int start, int length, List<Note> notes, boolean held) { }
 
+    /// The same for [LoudnessChange].
+    private record Change(int start, int length, String to) { }
+
+    /// From soft to loud.
+    private static final List<String> LOUDNESS = List.of("pp", "p", "mp", "mf", "f", "ff");
+    private static final String AT_THE_START = "mf";
+
     String name;
     /// "" if the file names none.
     String clef = "";
     /// The next note has a fermata.
     boolean held;
+    /// How loud it is from the next note on, or null if that stays the same.
+    private String nextLoudness;
+    /// The next note is the first one, or the one after, of notes that get louder or softer: "<" or ">". Otherwise, it is null.
+    private String startsAtNext;
+    private String endsAtNext;
+    /// The music gets louder ("<") or softer (">") now, since a tick. Otherwise, it is null.
+    private String changes;
+    private int changesSince;
+    private final List<Change> loudness = new ArrayList<>();
     int position;
     int upbeat;
     int bars;
@@ -71,6 +87,65 @@ final class AbcVoice {
         leftInTriplet = TRIPLET;
     }
 
+    static boolean isLoudness(String sign) {
+        return LOUDNESS.contains(sign);
+    }
+
+    /// From the next note on, it is this loud, such as "pp".
+    void loudness(String sign) {
+        if (nextLoudness != null) {
+            throw new IllegalArgumentException("a note can't be " + nextLoudness + " and " + sign + ".");
+        }
+        nextLoudness = sign;
+    }
+
+    /// From the next note on, the music gets louder ("<") or softer (">").
+    void startToChange(String direction) {
+        startsAtNext = direction;
+    }
+
+    /// At the next note, that is over.
+    void endToChange(String direction) {
+        endsAtNext = direction;
+    }
+
+    private void changeLoudness() {
+        if (endsAtNext != null) {
+            if (!endsAtNext.equals(changes)) {
+                throw new IllegalArgumentException("there is no !" + endsAtNext + "(! before this !" + endsAtNext + ")!.");
+            }
+            if (nextLoudness == null) {
+                throw new IllegalArgumentException("how loud is it after !" + changes + ")!? Write that behind it, such as !"
+                        + changes + ")!!" + (changes.equals("<") ? "f" : "p") + "!.");
+            }
+            String before = loudness.isEmpty() ? AT_THE_START : loudness.getLast().to;
+            int steps = LOUDNESS.indexOf(nextLoudness) - LOUDNESS.indexOf(before);
+            if (changes.equals("<") ? steps <= 0 : steps >= 0) {
+                throw new IllegalArgumentException("the music can't get " + (changes.equals("<") ? "louder" : "softer") + " from "
+                        + before + " to " + nextLoudness + ".");
+            }
+            loudness.add(new Change(changesSince, position - changesSince, nextLoudness));
+            changes = null;
+        } else if (nextLoudness != null) {
+            if (changes != null) {
+                throw new IllegalArgumentException("the music gets " + (changes.equals("<") ? "louder" : "softer")
+                        + " here. If that is over, write !" + changes + ")!!" + nextLoudness + "!.");
+            }
+            loudness.add(new Change(position, 0, nextLoudness));
+        }
+        if (startsAtNext != null) {
+            if (changes != null) {
+                throw new IllegalArgumentException("the music gets louder or softer already, so !" + startsAtNext
+                        + "(! can't start here.");
+            }
+            changes = startsAtNext;
+            changesSince = position;
+        }
+        nextLoudness = null;
+        startsAtNext = null;
+        endsAtNext = null;
+    }
+
     /// Adds notes that sound together, or a rest if there are none.
     void add(List<Note> notes, int length, boolean tieBehind) {
         if (shortBar) {
@@ -87,6 +162,7 @@ final class AbcVoice {
         if (tieBehind && notes.isEmpty()) {
             throw new IllegalArgumentException("a rest can't have a tie.");
         }
+        changeLoudness();
         if (tied) {
             Sound first = sounds.removeLast();
             if (!first.notes.equals(notes)) {
@@ -123,6 +199,9 @@ final class AbcVoice {
         if (held) {
             throw new IllegalArgumentException("there is no note behind !fermata!.");
         }
+        if (nextLoudness != null || startsAtNext != null || endsAtNext != null) {
+            throw new IllegalArgumentException("there is no note behind the last sign for loud or soft.");
+        }
         int length = position - barStart;
         if (length == 0 && sounds.isEmpty()) {
             // Some people start with a bar line
@@ -144,11 +223,15 @@ final class AbcVoice {
 
     /// The end of the piece.
     void end(Meter meter) {
-        if (position > barStart || leftInTriplet > 0 || held) {
+        if (position > barStart || leftInTriplet > 0 || held || nextLoudness != null || startsAtNext != null || endsAtNext != null) {
             endBar(meter);
         }
         if (tied) {
             throw new IllegalArgumentException("the last note of voice " + name + " has a tie, but nothing comes after it.");
+        }
+        if (changes != null) {
+            throw new IllegalArgumentException("in voice " + name + ", there is no !" + changes + ")! after the last !" + changes
+                    + "(!.");
         }
         if (bars == 0 && upbeat > 0) {
             throw wrongBar(upbeat, meter, 1);
@@ -170,7 +253,8 @@ final class AbcVoice {
     Voice toVoice(Meter meter) {
         double ticksPerBeat = ticksPerBeat(meter);
         return new Voice(name, sounds.stream()
-                .map(s -> new TimedNotes(s.start / ticksPerBeat, s.length / ticksPerBeat, s.notes, s.held)).toList(), clef);
+                .map(s -> new TimedNotes(s.start / ticksPerBeat, s.length / ticksPerBeat, s.notes, s.held)).toList(), clef, loudness.stream()
+                .map(c -> new LoudnessChange(c.start / ticksPerBeat, c.length / ticksPerBeat, c.to)).toList());
     }
 
     /// How many beats that is, without zeros at the end.
