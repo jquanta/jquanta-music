@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Build the four chords yourself</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">
+:root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+header { display: none; }
+.home { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; text-decoration: none; }
+.home:hover { border-color: var(--accent); }
+nav:first-of-type { margin-bottom: 1.75rem; }
+nav:last-of-type { margin-top: 3rem; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; border-radius: 10px; }
+table { border-collapse: collapse; margin: 1.25rem 0; width: 100%; display: table; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code); padding: .12em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { font-size: .95em; }
+li { margin: .3rem 0; }
+details { background: var(--box); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .5rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--accent); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+code span.fu, code span.va, code span.ot, code span.op, code span.cn, code span.pp, code span.ex { color: var(--text); }
+code span.kw, code span.cf { color: light-dark(#a3327c, #f08cc8); font-weight: 600; }
+code span.dt, code span.bu, code span.im { color: light-dark(#1f5fa8, #82b7f5); }
+code span.st, code span.ch { color: light-dark(#2f7a36, #8fd396); }
+code span.dv, code span.fl { color: light-dark(#a85a00, #f0b36b); }
+code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
+@media (max-width: 34rem) { h1 { font-size: 1.9rem; } th, td { padding: .45rem .4rem; } table { display: block; overflow-x: auto; } }
+</style>
+  <script>
+    // Light or dark, if you have chosen one on the homepage
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>
+<h1 id="build-the-four-chords-yourself">Build the four chords
+yourself</h1>
+<p><strong>You know that the four chords of all those songs are one
+family. Can you make that family yourself, from nothing but
+numbers?</strong></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJGb3VyIHBpYW5vIGtleWJvYXJkcy4gT24gZWFjaCBvbmUsIHRocmVlIGtleXMgYXJlIGRvd246IHRoZSBmb3VyIGNob3JkcyBvZiBtYW55IHBvcCBzb25ncyI+CjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNDIwIiByeD0iMTIiIGZpbGw9IiNmNGY3ZmIiLz48dGV4dCB4PSI0MDAiIHk9IjQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCI+Rm91ciBjaG9yZHMsIGFuZCBhIGxvdCBvZiBzb25nczwvdGV4dD48Zz48Y2lyY2xlIGN4PSI1NyIgY3k9Ijg0IiByPSI5IiBmaWxsPSIjNGE5MGQ5Ii8+PHRleHQgeD0iNzQiIHk9IjkxIj5GaXJzdDwvdGV4dD48cmVjdCB4PSI0OCIgeT0iMTA2IiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjNGE5MGQ5IiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNzEuMiIgeT0iMTA2IiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iOTQuNCIgeT0iMTA2IiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjNGE5MGQ5IiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iMTE3LjYiIHk9IjEwNiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjE0MC44IiB5PSIxMDYiIHdpZHRoPSIyMy4yIiBoZWlnaHQ9IjEwOCIgcng9IjMiIGZpbGw9IiM0YTkwZDkiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIxNjQiIHk9IjEwNiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjE4Ny4yIiB5PSIxMDYiIHdpZHRoPSIyMy4yIiBoZWlnaHQ9IjEwOCIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIyMTAuNCIgeT0iMTA2IiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iMjMzLjYiIHk9IjEwNiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjI1Ni44IiB5PSIxMDYiIHdpZHRoPSIyMy4yIiBoZWlnaHQ9IjEwOCIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIyODAiIHk9IjEwNiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjMwMy4yIiB5PSIxMDYiIHdpZHRoPSIyMy4yIiBoZWlnaHQ9IjEwOCIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIzMjYuNCIgeT0iMTA2IiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iMzQ5LjYiIHk9IjEwNiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjY0LjAwOCIgeT0iMTA2IiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iODcuMjA4IiB5PSIxMDYiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIxMzMuNjA4IiB5PSIxMDYiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIxNTYuODA4IiB5PSIxMDYiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIxODAuMDA4IiB5PSIxMDYiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIyMjYuNDA4IiB5PSIxMDYiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIyNDkuNjA4IiB5PSIxMDYiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIyOTYuMDA4IiB5PSIxMDYiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIzMTkuMjA4IiB5PSIxMDYiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIzNDIuNDA4IiB5PSIxMDYiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48L2c+PGc+PGNpcmNsZSBjeD0iNDM3IiBjeT0iODQiIHI9IjkiIGZpbGw9IiNmMmI2MzIiLz48dGV4dCB4PSI0NTQiIHk9IjkxIj5UaGVuPC90ZXh0PjxyZWN0IHg9IjQyOCIgeT0iMTA2IiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNDUxLjIiIHk9IjEwNiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjQ3NC40IiB5PSIxMDYiIHdpZHRoPSIyMy4yIiBoZWlnaHQ9IjEwOCIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSI0OTcuNiIgeT0iMTA2IiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNTIwLjgiIHk9IjEwNiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2YyYjYzMiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjU0NCIgeT0iMTA2IiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNTY3LjIiIHk9IjEwNiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2YyYjYzMiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjU5MC40IiB5PSIxMDYiIHdpZHRoPSIyMy4yIiBoZWlnaHQ9IjEwOCIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSI2MTMuNiIgeT0iMTA2IiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZjJiNjMyIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNjM2LjgiIHk9IjEwNiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjY2MCIgeT0iMTA2IiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNjgzLjIiIHk9IjEwNiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjcwNi40IiB5PSIxMDYiIHdpZHRoPSIyMy4yIiBoZWlnaHQ9IjEwOCIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSI3MjkuNiIgeT0iMTA2IiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNDQ0LjAwOCIgeT0iMTA2IiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNDY3LjIwOCIgeT0iMTA2IiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNTEzLjYwOCIgeT0iMTA2IiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNTM2LjgwOCIgeT0iMTA2IiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNTYwLjAwOCIgeT0iMTA2IiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNjA2LjQwOCIgeT0iMTA2IiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNjI5LjYwOCIgeT0iMTA2IiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNjc2LjAwOCIgeT0iMTA2IiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNjk5LjIwOCIgeT0iMTA2IiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNzIyLjQwOCIgeT0iMTA2IiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PC9nPjxnPjxjaXJjbGUgY3g9IjU3IiBjeT0iMjUwIiByPSI5IiBmaWxsPSIjNWZiODc4Ii8+PHRleHQgeD0iNzQiIHk9IjI1NyI+VGhlbjwvdGV4dD48cmVjdCB4PSI0OCIgeT0iMjcyIiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNzEuMiIgeT0iMjcyIiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iOTQuNCIgeT0iMjcyIiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iMTE3LjYiIHk9IjI3MiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjE0MC44IiB5PSIyNzIiIHdpZHRoPSIyMy4yIiBoZWlnaHQ9IjEwOCIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIxNjQiIHk9IjI3MiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iIzVmYjg3OCIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjE4Ny4yIiB5PSIyNzIiIHdpZHRoPSIyMy4yIiBoZWlnaHQ9IjEwOCIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIyMTAuNCIgeT0iMjcyIiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjNWZiODc4IiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iMjMzLjYiIHk9IjI3MiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjI1Ni44IiB5PSIyNzIiIHdpZHRoPSIyMy4yIiBoZWlnaHQ9IjEwOCIgcng9IjMiIGZpbGw9IiM1ZmI4NzgiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIyODAiIHk9IjI3MiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjMwMy4yIiB5PSIyNzIiIHdpZHRoPSIyMy4yIiBoZWlnaHQ9IjEwOCIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIzMjYuNCIgeT0iMjcyIiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iMzQ5LjYiIHk9IjI3MiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjY0LjAwOCIgeT0iMjcyIiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iODcuMjA4IiB5PSIyNzIiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIxMzMuNjA4IiB5PSIyNzIiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIxNTYuODA4IiB5PSIyNzIiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIxODAuMDA4IiB5PSIyNzIiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIyMjYuNDA4IiB5PSIyNzIiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIyNDkuNjA4IiB5PSIyNzIiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIyOTYuMDA4IiB5PSIyNzIiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIzMTkuMjA4IiB5PSIyNzIiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48cmVjdCB4PSIzNDIuNDA4IiB5PSIyNzIiIHdpZHRoPSIxNC4zODQiIGhlaWdodD0iNjQuOCIgcng9IjMiIGZpbGw9IiMyMjIiLz48L2c+PGc+PGNpcmNsZSBjeD0iNDM3IiBjeT0iMjUwIiByPSI5IiBmaWxsPSIjZTg4MjNhIi8+PHRleHQgeD0iNDU0IiB5PSIyNTciPkFuZCBsYXN0PC90ZXh0PjxyZWN0IHg9IjQyOCIgeT0iMjcyIiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNDUxLjIiIHk9IjI3MiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjQ3NC40IiB5PSIyNzIiIHdpZHRoPSIyMy4yIiBoZWlnaHQ9IjEwOCIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSI0OTcuNiIgeT0iMjcyIiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZTg4MjNhIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNTIwLjgiIHk9IjI3MiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjU0NCIgeT0iMjcyIiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZTg4MjNhIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNTY3LjIiIHk9IjI3MiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjU5MC40IiB5PSIyNzIiIHdpZHRoPSIyMy4yIiBoZWlnaHQ9IjEwOCIgcng9IjMiIGZpbGw9IiNlODgyM2EiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSI2MTMuNiIgeT0iMjcyIiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNjM2LjgiIHk9IjI3MiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjY2MCIgeT0iMjcyIiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNjgzLjIiIHk9IjI3MiIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMTA4IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjcwNi40IiB5PSIyNzIiIHdpZHRoPSIyMy4yIiBoZWlnaHQ9IjEwOCIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzZiNzQ4MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSI3MjkuNiIgeT0iMjcyIiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIxMDgiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNDQ0LjAwOCIgeT0iMjcyIiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNDY3LjIwOCIgeT0iMjcyIiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNTEzLjYwOCIgeT0iMjcyIiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNTM2LjgwOCIgeT0iMjcyIiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNTYwLjAwOCIgeT0iMjcyIiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNjA2LjQwOCIgeT0iMjcyIiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNjI5LjYwOCIgeT0iMjcyIiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNjc2LjAwOCIgeT0iMjcyIiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNjk5LjIwOCIgeT0iMjcyIiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHJlY3QgeD0iNzIyLjQwOCIgeT0iMjcyIiB3aWR0aD0iMTQuMzg0IiBoZWlnaHQ9IjY0LjgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PC9nPgo8L3N2Zz4K" alt="Four piano keyboards. On each one, three keys are down: the four chords of many pop songs" /></p>
+<ul>
+<li><strong>Level:</strong> 1, from about 13 years old, if you like to
+program</li>
+<li><strong>Music:</strong> the major scale, and chords of three
+notes</li>
+<li><strong>Java:</strong> lists, loops, your own type with
+<code>record</code>, counting 100,000 tries</li>
+<li><strong>You get:</strong> an empty file</li>
+</ul>
+<p>This is an extra path. First do <a href="four_chords.html">Four
+chords</a>: there, you listen to the chords, look at them and change
+them. Here, you build them from the first key on.</p>
+<p>Guess first, and write it down. Your computer chooses four chords at
+random. How often do they all fit in one family: about 1 in 2 times, 1
+in 5, or 1 in 25? Did you see the answer on the first page already?
+Here, you check if we were right.</p>
+<h2 id="step-1-every-key-has-a-number">Step 1: every key has a
+number</h2>
+<p>For a computer, a note is just a number. The next key on the piano
+has the next number, white or black.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBIHBhcnQgb2YgYSBwaWFubyBrZXlib2FyZC4gRXZlcnkga2V5IGhhcyBhIG51bWJlciwgZnJvbSA2MCB0byA4NC4gVGhlIHdoaXRlIGFuZCBibGFjayBrZXlzIGFyZSBudW1iZXJlZCB0b2dldGhlciI+CjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNDIwIiByeD0iMTIiIGZpbGw9IiNmNGY3ZmIiLz48dGV4dCB4PSI0MDAiIHk9IjQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCI+RXZlcnkga2V5IGhhcyBhIG51bWJlcjwvdGV4dD48cmVjdCB4PSIzMi41IiB5PSIxMDAiIHdpZHRoPSI0OSIgaGVpZ2h0PSIyMzAiIHJ4PSIzIiBmaWxsPSIjZjJiNjMyIiBzdHJva2U9IiM2Yjc0ODAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iNTciIHk9IjMxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOSI+NjA8L3RleHQ+PHJlY3QgeD0iODEuNSIgeT0iMTAwIiB3aWR0aD0iNDkiIGhlaWdodD0iMjMwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjEwNiIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5Ij42MjwvdGV4dD48cmVjdCB4PSIxMzAuNSIgeT0iMTAwIiB3aWR0aD0iNDkiIGhlaWdodD0iMjMwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjE1NSIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5Ij42NDwvdGV4dD48cmVjdCB4PSIxNzkuNSIgeT0iMTAwIiB3aWR0aD0iNDkiIGhlaWdodD0iMjMwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjIwNCIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5Ij42NTwvdGV4dD48cmVjdCB4PSIyMjguNSIgeT0iMTAwIiB3aWR0aD0iNDkiIGhlaWdodD0iMjMwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjI1MyIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5Ij42NzwvdGV4dD48cmVjdCB4PSIyNzcuNSIgeT0iMTAwIiB3aWR0aD0iNDkiIGhlaWdodD0iMjMwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjMwMiIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5Ij42OTwvdGV4dD48cmVjdCB4PSIzMjYuNSIgeT0iMTAwIiB3aWR0aD0iNDkiIGhlaWdodD0iMjMwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjM1MSIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5Ij43MTwvdGV4dD48cmVjdCB4PSIzNzUuNSIgeT0iMTAwIiB3aWR0aD0iNDkiIGhlaWdodD0iMjMwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjQwMCIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5Ij43MjwvdGV4dD48cmVjdCB4PSI0MjQuNSIgeT0iMTAwIiB3aWR0aD0iNDkiIGhlaWdodD0iMjMwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjQ0OSIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5Ij43NDwvdGV4dD48cmVjdCB4PSI0NzMuNSIgeT0iMTAwIiB3aWR0aD0iNDkiIGhlaWdodD0iMjMwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjQ5OCIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5Ij43NjwvdGV4dD48cmVjdCB4PSI1MjIuNSIgeT0iMTAwIiB3aWR0aD0iNDkiIGhlaWdodD0iMjMwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjU0NyIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5Ij43NzwvdGV4dD48cmVjdCB4PSI1NzEuNSIgeT0iMTAwIiB3aWR0aD0iNDkiIGhlaWdodD0iMjMwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjU5NiIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5Ij43OTwvdGV4dD48cmVjdCB4PSI2MjAuNSIgeT0iMTAwIiB3aWR0aD0iNDkiIGhlaWdodD0iMjMwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjY0NSIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5Ij44MTwvdGV4dD48cmVjdCB4PSI2NjkuNSIgeT0iMTAwIiB3aWR0aD0iNDkiIGhlaWdodD0iMjMwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjY5NCIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5Ij44MzwvdGV4dD48cmVjdCB4PSI3MTguNSIgeT0iMTAwIiB3aWR0aD0iNDkiIGhlaWdodD0iMjMwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNmI3NDgwIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9Ijc0MyIgeT0iMzE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5Ij44NDwvdGV4dD48cmVjdCB4PSI2Ni4zMSIgeT0iMTAwIiB3aWR0aD0iMzAuMzgiIGhlaWdodD0iMTM4IiByeD0iMyIgZmlsbD0iIzIyMiIvPjx0ZXh0IHg9IjgxLjUiIHk9IjIyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZmlsbD0iI2ZmZiI+NjE8L3RleHQ+PHJlY3QgeD0iMTE1LjMxIiB5PSIxMDAiIHdpZHRoPSIzMC4zOCIgaGVpZ2h0PSIxMzgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHRleHQgeD0iMTMwLjUiIHk9IjIyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZmlsbD0iI2ZmZiI+NjM8L3RleHQ+PHJlY3QgeD0iMjEzLjMxIiB5PSIxMDAiIHdpZHRoPSIzMC4zOCIgaGVpZ2h0PSIxMzgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHRleHQgeD0iMjI4LjUiIHk9IjIyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZmlsbD0iI2ZmZiI+NjY8L3RleHQ+PHJlY3QgeD0iMjYyLjMxIiB5PSIxMDAiIHdpZHRoPSIzMC4zOCIgaGVpZ2h0PSIxMzgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHRleHQgeD0iMjc3LjUiIHk9IjIyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZmlsbD0iI2ZmZiI+Njg8L3RleHQ+PHJlY3QgeD0iMzExLjMxIiB5PSIxMDAiIHdpZHRoPSIzMC4zOCIgaGVpZ2h0PSIxMzgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHRleHQgeD0iMzI2LjUiIHk9IjIyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZmlsbD0iI2ZmZiI+NzA8L3RleHQ+PHJlY3QgeD0iNDA5LjMxIiB5PSIxMDAiIHdpZHRoPSIzMC4zOCIgaGVpZ2h0PSIxMzgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHRleHQgeD0iNDI0LjUiIHk9IjIyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZmlsbD0iI2ZmZiI+NzM8L3RleHQ+PHJlY3QgeD0iNDU4LjMxIiB5PSIxMDAiIHdpZHRoPSIzMC4zOCIgaGVpZ2h0PSIxMzgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHRleHQgeD0iNDczLjUiIHk9IjIyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZmlsbD0iI2ZmZiI+NzU8L3RleHQ+PHJlY3QgeD0iNTU2LjMxIiB5PSIxMDAiIHdpZHRoPSIzMC4zOCIgaGVpZ2h0PSIxMzgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHRleHQgeD0iNTcxLjUiIHk9IjIyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZmlsbD0iI2ZmZiI+Nzg8L3RleHQ+PHJlY3QgeD0iNjA1LjMxIiB5PSIxMDAiIHdpZHRoPSIzMC4zOCIgaGVpZ2h0PSIxMzgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHRleHQgeD0iNjIwLjUiIHk9IjIyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZmlsbD0iI2ZmZiI+ODA8L3RleHQ+PHJlY3QgeD0iNjU0LjMxIiB5PSIxMDAiIHdpZHRoPSIzMC4zOCIgaGVpZ2h0PSIxMzgiIHJ4PSIzIiBmaWxsPSIjMjIyIi8+PHRleHQgeD0iNjY5LjUiIHk9IjIyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZmlsbD0iI2ZmZiI+ODI8L3RleHQ+PHRleHQgeD0iMzIiIHk9IjM2OCI+4oaRIDYwIGlzIHRoZSBDIGluIHRoZSBtaWRkbGUgb2YgdGhlIHBpYW5vPC90ZXh0Pjx0ZXh0IHg9Ijc2OCIgeT0iMzY4IiB0ZXh0LWFuY2hvcj0iZW5kIj43MiBhbmQgODQgYXJlIGEgQyB0b288L3RleHQ+Cjwvc3ZnPgo=" alt="A part of a piano keyboard. Every key has a number, from 60 to 84. The white and black keys are numbered together" /></p>
+<p>Work in
+<code>exercises/src/main/java/jquanta/music/exercises/level1/BuildTheChords.java</code>.
+Put this in <code>main</code>, and run it:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>SimpleSound sound <span class="op">=</span> <span class="kw">new</span> <span class="fu">SimpleSound</span><span class="op">(</span><span class="bu">Instrument</span><span class="op">.</span><span class="fu">PIANO</span><span class="op">,</span> <span class="dv">120</span><span class="op">);</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>sound<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">60</span><span class="op">);</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sound<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">64</span><span class="op">);</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sound<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">2</span><span class="op">,</span> <span class="dv">67</span><span class="op">);</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>sound<span class="op">.</span><span class="fu">play</span><span class="op">();</span></span></code></pre></div>
+<p>It needs two lines at the top of your file, below
+<code>package</code>:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">jquanta</span><span class="op">.</span><span class="im">common</span><span class="op">.</span><span class="im">sound</span><span class="op">.</span><span class="im">Instrument</span><span class="op">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">jquanta</span><span class="op">.</span><span class="im">common</span><span class="op">.</span><span class="im">sound</span><span class="op">.</span><span class="im">SimpleSound</span><span class="op">;</span></span></code></pre></div>
+<p>The 120 is the speed: 120 beats per minute. In <code>add</code>, the
+first number says how many beats a note lasts, and the second one which
+key it is.</p>
+<p>Now play all keys from 60 to 72, with a loop. Does it sound like a
+song?</p>
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> note <span class="op">=</span> <span class="dv">60</span><span class="op">;</span> note <span class="op">&lt;=</span> <span class="dv">72</span><span class="op">;</span> note<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    sound<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">1</span><span class="op">,</span> note<span class="op">);</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>It sounds more like climbing the stairs. You use all 12 different
+keys, and none of them is special. Most songs don&#39;t do that. They choose
+a few.</p>
+</details>
+
+<p>Listen to 60 and 72 again. They sound almost like the same note, only
+higher. That&#39;s why both have the same name: C. After 12 keys, the names
+start again.</p>
+<h2 id="step-2-choose-seven">Step 2: choose seven</h2>
+<p>Most pop songs use mainly 7 of the 12 keys. Such a group is called a
+<strong>scale</strong>. The best known one is the <em>major scale</em>.
+You find it by walking over the keys, with these steps:</p>
+<p><strong>2, 2, 1, 2, 2, 2, 1</strong></p>
+<p>Start at 60. The first step is 2, so the next note is 62. After all
+seven steps, where are you?</p>
+<p>Write a method <code>scale</code>, that gets the first note and gives
+you a list. Go around twice, so you get 14 notes. You need the higher
+ones in the next step. Then play the first 8.</p>
+<details>
+<summary>Hint</summary>
+
+<p>Put the steps in an array:
+<code>int[] steps = {2, 2, 1, 2, 2, 2, 1};</code>. Add the note to your
+list first, and then take the step.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> <span class="fu">scale</span><span class="op">(</span><span class="dt">int</span> start<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span><span class="op">[]</span> steps <span class="op">=</span> <span class="op">{</span><span class="dv">2</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">1</span><span class="op">};</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> scale <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> note <span class="op">=</span> start<span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> octave <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> octave <span class="op">&lt;</span> <span class="dv">2</span><span class="op">;</span> octave<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> step <span class="op">:</span> steps<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>            scale<span class="op">.</span><span class="fu">add</span><span class="op">(</span>note<span class="op">);</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>            note <span class="op">=</span> note <span class="op">+</span> step<span class="op">;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> scale<span class="op">;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>You get 60, 62, 64, 65, 67, 69, 71, and then 72. So you are at the
+next C. Look at the picture again: these are exactly the white keys!</p>
+</details>
+
+<p>Start at 62 instead. Now you need some black keys as well, but you
+hear the same kind of scale. So it&#39;s not about the keys. It&#39;s about the
+<em>steps</em>.</p>
+<h2 id="step-3-take-one-skip-one">Step 3: take one, skip one</h2>
+<p>With a scale, you can make chords. The recipe is easy: take a note of
+the scale, skip one, take one, skip one, take one.</p>
+<p>Make a type for a chord with three notes. In music, that&#39;s called a
+<em>triad</em>:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Triad</span><span class="op">(</span><span class="dt">int</span> low<span class="op">,</span> <span class="dt">int</span> middle<span class="op">,</span> <span class="dt">int</span> high<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
+<p>Write a method <code>chord</code>, that gets your scale and a number
+from 1 to 7. Chord 1 starts at the first note of the scale, chord 2 at
+the second one, and so on. Then play all seven. To let three notes sound
+together, give all of them to <code>add</code>:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sound<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">2</span><span class="op">,</span> chord<span class="op">.</span><span class="fu">low</span><span class="op">(),</span> chord<span class="op">.</span><span class="fu">middle</span><span class="op">(),</span> chord<span class="op">.</span><span class="fu">high</span><span class="op">());</span></span></code></pre></div>
+<details>
+<summary>Hint</summary>
+
+<p>A list starts counting at 0. So chord 1 has the notes at places 0, 2
+and 4.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> Triad <span class="fu">chord</span><span class="op">(</span><span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> scale<span class="op">,</span> <span class="dt">int</span> number<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> first <span class="op">=</span> number <span class="op">-</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Triad</span><span class="op">(</span>scale<span class="op">.</span><span class="fu">get</span><span class="op">(</span>first<span class="op">),</span> scale<span class="op">.</span><span class="fu">get</span><span class="op">(</span>first <span class="op">+</span> <span class="dv">2</span><span class="op">),</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>            scale<span class="op">.</span><span class="fu">get</span><span class="op">(</span>first <span class="op">+</span> <span class="dv">4</span><span class="op">));</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Chord 1 has the notes 60, 64 and 67.</p>
+</details>
+
+<h2 id="step-4-not-all-the-same">Step 4: not all the same</h2>
+<p>You made all seven chords with the same recipe. But they don&#39;t sound
+the same. Listen to chord 1, and then to chord 6. What is the
+difference?</p>
+<p>Let your program find it. For each chord, print how many keys you go
+up from low to middle, and from middle to high.</p>
+<details>
+<summary>The answer</summary>
+
+<table>
+<thead>
+<tr>
+<th>Chord</th>
+<th>Low to middle</th>
+<th>Middle to high</th>
+<th>It&#39;s called</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>4</td>
+<td>3</td>
+<td>major</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>minor</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>minor</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td>major</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>major</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3</td>
+<td>4</td>
+<td>minor</td>
+</tr>
+<tr>
+<td>7</td>
+<td>3</td>
+<td>3</td>
+<td>diminished</td>
+</tr>
+</tbody>
+</table>
+<p>The steps of the scale are not all the same: some are 2, and some are
+1. That&#39;s why you get different chords. A major and a minor chord differ
+in only one note, by only one key. You have heard that on the first
+page: C and Am, bright and dark.</p>
+</details>
+
+<h2 id="step-5-the-four-chords">Step 5: the four chords</h2>
+<p>Now play chord <strong>1, 5, 6</strong> and <strong>4</strong>, in
+this order. Give each one 4 beats. Then repeat them a few times. Do you
+recognize row B?</p>
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> time <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> time <span class="op">&lt;</span> <span class="dv">4</span><span class="op">;</span> time<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> number <span class="op">:</span> <span class="kw">new</span> <span class="dt">int</span><span class="op">[]</span> <span class="op">{</span><span class="dv">1</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">,</span> <span class="dv">4</span><span class="op">})</span> <span class="op">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        Triad chord <span class="op">=</span> <span class="fu">chord</span><span class="op">(</span>scale<span class="op">,</span> number<span class="op">);</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        sound<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">4</span><span class="op">,</span> chord<span class="op">.</span><span class="fu">low</span><span class="op">(),</span> chord<span class="op">.</span><span class="fu">middle</span><span class="op">(),</span> chord<span class="op">.</span><span class="fu">high</span><span class="op">());</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>These are C, G, Am and F, or <strong>I V vi IV</strong>. Now you know
+where the numbers on the wheel come from. Capitals are for major, and
+small letters for minor.</p>
+</details>
+
+<p>Start your scale at 62 or 65, and run it again. It&#39;s higher, but it&#39;s
+still the same music. On the first page, you had to look for D, A, Bm
+and G. Here, you only change one number.</p>
+<h2 id="step-6-just-any-four-chords">Step 6: just any four chords</h2>
+<p>Are these four really special? Compare them with four random
+ones.</p>
+<p>Choose one of the 12 keys, from 60 to 71, and then major or minor. So
+there are 24 chords. Take four of them, and play them. Do it a few
+times. What do you hear?</p>
+<details>
+<summary>Hint</summary>
+
+<p>The high note is always 7 keys above the low one. Only the middle one
+is different:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> Triad <span class="fu">randomChord</span><span class="op">(</span><span class="bu">Random</span> random<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> low <span class="op">=</span> <span class="dv">60</span> <span class="op">+</span> random<span class="op">.</span><span class="fu">nextInt</span><span class="op">(</span><span class="dv">12</span><span class="op">);</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> middle <span class="op">=</span> random<span class="op">.</span><span class="fu">nextBoolean</span><span class="op">()</span> <span class="op">?</span> low <span class="op">+</span> <span class="dv">4</span> <span class="op">:</span> low <span class="op">+</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Triad</span><span class="op">(</span>low<span class="op">,</span> middle<span class="op">,</span> low <span class="op">+</span> <span class="dv">7</span><span class="op">);</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+</details>
+
+<p>Most of the time, it sounds like four pieces of four different songs.
+Your four chords come from <em>one</em> scale. How often does that
+happen by accident?</p>
+<p>Write a method that checks if four chords fit in one major scale. Try
+all 12 scales. Then let your program choose four chords 100,000 times,
+and count.</p>
+<details>
+<summary>Hint: is a note in the scale?</summary>
+
+<p>A scale repeats after 12 keys, so you only need what is left after
+dividing by 12. Here <code>start</code> is 0 for the scale of C, 1 for
+the next key, and so on, up to 11.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">boolean</span> <span class="fu">isInScale</span><span class="op">(</span><span class="dt">int</span> note<span class="op">,</span> <span class="dt">int</span> start<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> distance <span class="op">=</span> <span class="op">(</span>note <span class="op">-</span> start<span class="op">)</span> <span class="op">%</span> <span class="dv">12</span><span class="op">;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">List</span><span class="op">.</span><span class="fu">of</span><span class="op">(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">7</span><span class="op">,</span> <span class="dv">9</span><span class="op">,</span> <span class="dv">11</span><span class="op">).</span><span class="fu">contains</span><span class="op">(</span>distance<span class="op">);</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>These seven numbers are your steps again, added up: 0, 0 + 2, 2 + 2,
+4 + 1, and so on.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>Only about 3,760 of the 100,000. That&#39;s less than 4 in 100, or about
+<strong>1 in 27</strong>.</p>
+<p>You can also find it without luck. There are 24 × 24 × 24 × 24 =
+331,776 ways to choose four chords. Let four loops go through all of
+them: 12,480 fit in one scale.</p>
+</details>
+
+<h2 id="step-7-does-the-library-agree">Step 7: does the library
+agree?</h2>
+<p>On the first page, the wheel knew which chords are blue. Does it get
+the same ones as you? The library has a type for a scale and one for a
+chord. Add <code>import jquanta.music.*;</code> and try this:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>Scale key <span class="op">=</span> Scale<span class="op">.</span><span class="fu">major</span><span class="op">(</span>PitchClass<span class="op">.</span><span class="fu">C</span><span class="op">);</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>key<span class="op">.</span><span class="fu">chords</span><span class="op">());</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>Progression<span class="op">.</span><span class="fu">of</span><span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;I V vi IV&quot;</span><span class="op">));</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>key<span class="op">.</span><span class="fu">chord</span><span class="op">(</span><span class="dv">6</span><span class="op">).</span><span class="fu">notes</span><span class="op">(</span><span class="dv">4</span><span class="op">));</span></span></code></pre></div>
+<p>Compare the last line with your own chord 6.</p>
+<details>
+<summary>The answer</summary>
+
+<p>It prints:</p>
+<pre><code>[C, Dm, Em, F, G, Am, Bdim]
+I V vi IV in C major
+[A4, C5, E5]</code></pre>
+<p>Bdim is the B° on the wheel, a <em>diminished</em> chord. A4 is key
+69, C5 is 72, and E5 is 76. That&#39;s your chord 6! The library makes its
+chords just like you did: take one, skip one.</p>
+<p>But it knows more than you do. Try
+<code>Progression.of(key, &quot;I II V&quot;)</code>. What does it say?</p>
+</details>
+
+<p>So what makes four chords one family?</p>
+<details>
+<summary>The answer</summary>
+
+<p>One list of seven steps: 2, 2, 1, 2, 2, 2, 1. From that list come the
+scale, the seven chords, and which of them are major or minor. Four
+random chords hardly ever come from the same list.</p>
+</details>
+
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>That the four chords fit in one scale is a fact.</strong>
+Your program checks every note.</li>
+<li><strong>About 1 in 27 depends on our rules.</strong> We only choose
+from major and minor chords, all 24 with the same chance, and the same
+chord may come twice. With other rules, you get another number.</li>
+<li><strong>Your experiment is never exact.</strong> With 100,000 tries,
+you get another number every time, but always close to 3,760. The four
+loops are exact.</li>
+<li><strong>It doesn&#39;t prove that they are beautiful.</strong> That&#39;s
+something that people decide.</li>
+</ul>
+<h2 id="extra-challenges">Extra challenges</h2>
+<ul>
+<li><strong>Random, but from one family.</strong> Choose four random
+chords out of the numbers 1 to 6. Let your program play ten of these
+rows. Which one do you like most?</li>
+<li><strong>Another scale.</strong> Start the steps at another place: 2,
+1, 2, 2, 1, 2, 2. That&#39;s a <em>minor</em> scale. Which chords are major
+now?</li>
+<li><strong>Your own song.</strong> Make a row of four chords that you
+like. Then add a melody: <code>sound.addAt(0, 1, 76)</code> plays a note
+at beat 0, together with what is there already.</li>
+<li><strong>Another instrument.</strong> Try
+<code>Instrument.GUITAR</code> or <code>Instrument.STRINGS</code>. Which
+one fits your song?</li>
+</ul>
+<details>
+<summary>The answers</summary>
+
+<ul>
+<li><strong>Random, but from one family:</strong> no answer is wrong
+here. But print the numbers of each row, so you can find your best one
+again.</li>
+<li><strong>Another scale:</strong> chords 3, 6 and 7. If you start at
+69, you get only white keys again. It&#39;s the same family, but it starts
+at Am.</li>
+<li><strong>Your own song:</strong> a melody note that is also in the
+chord always fits. If it&#39;s not, it wants to move on. Both are
+useful.</li>
+</ul>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<p><strong>Next:</strong> <a href="../2_bright_or_dark/bright_or_dark.html">Bright or dark?</a></p>
+<nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>
+</body>
+</html>

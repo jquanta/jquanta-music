@@ -4,7 +4,7 @@
 
 | Exercise | Level | The question |
 |---|---|---|
-| [Four chords](exercises/docs/level-1/1_four_chords/four_chords.md) | 1 | Many pop songs use the same four chords. Why do they sound so good together? |
+| [Four chords](exercises/docs/level-1/1_four_chords/four_chords.md) | 1 | Many pop songs use the same four chords. Why do they sound so good together? The program works already, and you change it |
 | [Bright or dark?](exercises/docs/level-1/2_bright_or_dark/bright_or_dark.md) | 1 | Only one key is different. Why does one chord sound bright, and the other one dark? |
 | [Three violins, one melody](exercises/docs/level-1/3_three_violins/three_violins.md) | 1 | How can three violins play the same melody at different times, and still fit? |
 | [Two hands that disagree](exercises/docs/level-1/4_two_hands/two_hands.md) | 1 | Three taps with one hand, two with the other. Each hand is easy, so why is it so hard together? |

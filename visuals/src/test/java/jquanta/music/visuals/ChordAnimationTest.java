@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -28,6 +29,7 @@ import static jquanta.music.PitchClass.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ChordAnimationTest {
@@ -357,5 +359,19 @@ public class ChordAnimationTest {
         BufferedImage with = picture(music, 2);
         assertEquals(new java.awt.Color(0xf6d9cd).getRGB(), with.getRGB(1000, 480));
         assertFalse(without.getRGB(1000, 480) == with.getRGB(1000, 480));
+    }
+
+    /** Without a window, you only hear it. It ends when the music is over, also on a computer without sound. */
+    @Test
+    public void testPlayNeedsNoWindow() {
+        ChordAnimation chords = new ChordAnimation("Listen", C_MAJOR, 500);
+        chords.add(1, Chord.major(C));
+        TonnetzAnimation map = new TonnetzAnimation("Listen", 500);
+        map.add(1, Chord.major(C));
+        assertTimeoutPreemptively(Duration.ofSeconds(20), () -> {
+            chords.play();
+            map.play();
+        });
+        assertEquals(1, chords.steps().size());
     }
 }
