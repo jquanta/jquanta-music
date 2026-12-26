@@ -27,7 +27,7 @@ jobs:
           cache: maven
       - name: The tag and the version in pom.xml are the same
         run: |
-          version=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)
+          version=$(./mvnw -B -q help:evaluate -Dexpression=project.version -DforceStdout)
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
             echo "The tag is $GITHUB_REF_NAME, but pom.xml says $version"
             exit 1
@@ -43,7 +43,7 @@ jobs:
             echo "::error::CHANGELOG.md still says that $version is not released yet"; exit 1
           fi
       - name: Test everything
-        run: xvfb-run -a mvn -B verify
+        run: xvfb-run -a ./mvnw -B verify
       - name: A GitHub release, with the notes from CHANGELOG.md
         run: gh release create "$GITHUB_REF_NAME" --verify-tag --notes-file "$RUNNER_TEMP/notes.md"
         env:
