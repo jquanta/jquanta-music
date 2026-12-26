@@ -1,0 +1,90 @@
+%abc-2.1
+X:1
+T:Prélude à l'après-midi d'un faune, the opening
+C:Claude Debussy
+%%year 1894
+%%genre classical
+S:Bars 1 to 14 of the first printed score, E. Fromont, Paris, 1895. Compared with the piano version by Leonard Borwick, E. Fromont, Paris, 1914. Both are on IMSLP
+Z:JQuanta
+M:9/8
+L:1/16
+Q:3/8=44
+%%score 1 2 3 4 5 6 7 8
+V:1 clef=treble name="Flute"
+V:2 clef=treble name="Oboes and clarinets"
+V:3 clef=treble name="Horn 1"
+V:4 clef=treble name="Horn 3"
+V:5 clef=treble name="Harps"
+V:6 clef=treble name="Violins and violas"
+V:7 clef=bass name="Cellos"
+V:8 clef=bass name="Double basses"
+K:E
+% Debussy wrote "Très modéré", which is quite slow. The number for the tempo is ours
+% Bars 5 to 10 are in 6/8 in the printed score. A piece file has one meter, so here these six short bars are four long ones.
+% The music is the same, only the bar lines are in other places. So this file has 12 bars, not 14
+% Every instrument is written as it sounds. The double basses sound an octave lower than in the printed score
+% From bar 11 on, the violins, violas and cellos play their notes as a tremolo: very fast, again and again. Here, they hold them
+% Bars 1 to 3: the flute is alone
+[V:1] !p!c6-c2-cB (3^A=AG =G3AB^B | c6-c2-cB (3^A=AG =G3AB^B | !<(!c2d2g2 e4G2 !<)!!mp!=B6- |
+[V:2] Z3 |
+[V:3] Z3 |
+[V:4] Z3 |
+[V:5] Z3 |
+[V:6] Z3 |
+[V:7] Z3 |
+[V:8] Z3 |
+% Bar 4. The harp slides over its strings. The printed score only has the lowest and the highest note, and a line. We wrote
+% every string that it touches, and the speed is ours
+[V:1] !>(!B2B2c2 !>)!!p!^A4z2 z6 |
+[V:2] z6 !p![CEG^A]12- |
+[V:3] z6 z2 !p!E4-E2E4 |
+[V:4] Z |
+[V:5] z6 !p!^A,,/C,/E,/G,/^A,/C/E/G/^A/c/e/g/^a/c'/e'/g'/ e'/4c'/4^a/4g/4e/4c/4^A/4G/4E/4C/4^A,/4G,/4E,/4C,/4^A,,/ |
+[V:6] Z |
+[V:7] Z |
+[V:8] Z |
+% Bar 5, and the first half of bar 6. In bar 6, everybody is silent
+[V:1] Z |
+[V:2] [CEG^A]2 z4 z6 z6 |
+[V:3] =F_B_A4-_A6 z6 |
+[V:4] z2z!p!=C=D2-=D=C=D4 z6 |
+[V:5] !pp![_B,,,=F,,_B,,=D,_A,_B,]12 z6 |
+[V:6] !pp![_A,_B,]12 z6 |
+[V:7] !pp![=F,,=D,]12 z6 |
+[V:8] !pp!_B,,,12 z6 |
+% The second half of bar 6, and bar 7
+[V:1] Z |
+[V:2] Z |
+[V:3] z6 z2 !p!E4-E2E4 |
+[V:4] Z |
+[V:5] z6 !p!^A,,/C,/E,/G,/^A,/C/E/G/^A/c/e/g/^a/c'/e'/g'/ e'/4c'/4^a/4g/4e/4c/4^A/4G/4E/4C/4^A,/4G,/4E,/4C,/4^A,,/ |
+[V:6] z6 !pp![CEG^A]12 |
+[V:7] Z |
+[V:8] Z |
+% Bar 8, and the first half of bar 9
+[V:1] Z |
+[V:2] Z |
+[V:3] =F_B_A4-_A2E4 =F_B_A4- |
+[V:4] z2z!p!=C=D2-=D6 z2z=C=D2- |
+[V:5] !pp![_B,,,=F,,_B,,=D,_A,_B,]12 [_B,,,=F,,_B,,=D,_A,_B,]6- |
+[V:6] !pp![_A,_B,]12-[_A,_B,]4z2 |
+[V:7] !pp![=F,,=D,]12-[=F,,=D,]4z2 |
+[V:8] !pp!_B,,,12-_B,,,4z2 |
+% The second half of bar 9, and bar 10
+[V:1] Z |
+[V:2] Z |
+[V:3] _A2E4- !p!!>(!E6=F6 |
+[V:4] =D6- !p!!>(!=D12- |
+[V:5] [_B,,,=F,,_B,,=D,_A,_B,]6 z12 |
+[V:6] Z |
+[V:7] Z |
+[V:8] Z |
+% Bars 11 to 14: the flute plays the same tune again, but now it isn't alone
+[V:1] !p!c6-c2-cB (3^A=AG =G3AB^B | c6-c2-cB (3^A=AG =G3AB^B | !<(!c2d2g2 e4G2 !<)!!mp!=B6- | !>(!B2B2c2 !>)!!p!^A6-^A2z4 |
+[V:2] !pp![=DF]12 [=D=F]6 | [=DF]12 [=D=F]6 | [CF]2z4 z12 | z6 !p!^A12 |
+[V:3] !>)!!pp!F2z4 z12 | Z | z2z2z!p!B, C4-CB, C4-CB, | C4-CC =D4-=D^D E4-E^E |
+[V:4] !>)!!pp!=D2z4 z12 | Z | Z | z6 !p!^A,4-^A,^B, C4-C=D |
+[V:5] Z4 |
+[V:6] !pp![F,=DF]12 [=F,=D=F]6 | [F,=DF]12 [=F,=D=F]6 | !<(![F,CF]4[A,CD]2 !<)!!p![G,EG]6!>(![G,EG]6 | !>)!!pp![G,^EG]12 [G,G]6 |
+[V:7] !pp!A,,6 A,,4^A,,2 B,,4=D,2 | A,,6 A,,4^A,,2 B,,4=D,2 | !<(!A,,4B,,2 !<)!!p!B,,6!>(!B,,6 | !>)!!pp!B,,6 ^A,,12 |
+[V:8] !pp!=D,,12-=D,,4z2 | =D,,12-=D,,4z2 | !<(!^D,,4B,,,2 !<)!!p!E,,6-!>(!E,,6 | !>)!!pp!^E,,12-^E,,6 |

@@ -1,6 +1,6 @@
 // The pieces on the homepage. Draws every piece from its notes, and plays it if you click.
 // While it plays, the notes that you have not heard yet are gray, and its dot on the line is bigger
-const COLORS = ['#3b6ea5', '#c2571a', '#2f8f4e', '#5a4a8a', '#d99a10', '#4a90d9', '#8a9099'];
+const COLORS = ['#3b6ea5', '#c2571a', '#2f8f4e', '#5a4a8a', '#d99a10', '#4a90d9', '#8a9099', '#b0487a'];
 const VOLUME = { pp: .3, p: .42, mp: .55, mf: .7, f: .85, ff: 1 };
 let playing = null;
 

@@ -7,8 +7,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import jquanta.music.PitchClass;
@@ -201,6 +203,25 @@ public class PiecesTest {
 
     private static int top(TimedNotes moment) {
         return moment.notes().getLast().midi();
+    }
+
+    /** The flute plays the same tune two times: first alone, and then above a chord that isn't home, which would be E major. */
+    @Test
+    public void testDebussy() {
+        Piece piece = Pieces.get("classical/debussy/apres_midi_d_un_faune");
+        assertEquals(12, piece.bars());
+        assertEquals(49, piece.beats() * 60 / piece.beatsPerMinute(), 0.5);
+        double bar = piece.beats() / piece.bars();
+        List<TimedNotes> flute = piece.voice("Flute").notes().stream().filter(moment -> !moment.isRest()).toList();
+        List<TimedNotes> first = flute.stream().filter(moment -> moment.start() < 4 * bar).toList();
+        List<TimedNotes> second = flute.stream().filter(moment -> moment.start() >= 4 * bar).toList();
+        assertEquals(first.stream().map(TimedNotes::notes).toList(), second.stream().map(TimedNotes::notes).toList());
+        assertEquals(first.stream().map(moment -> moment.start() + 8 * bar).toList(), second.stream().map(TimedNotes::start).toList());
+        List<Voice> others = piece.voices().stream().filter(voice -> !voice.name().equals("Flute")).toList();
+        assertTrue(others.stream().flatMap(voice -> voice.notes().stream()).allMatch(moment -> moment.isRest() || moment.start() >= 3 * bar));
+        assertEquals(Set.of(2, 6, 9), others.stream().filter(voice -> !voice.name().startsWith("Horn"))
+                .flatMap(voice -> voice.notes().stream()).filter(moment -> moment.start() == 8 * bar)
+                .flatMap(moment -> moment.notes().stream()).map(note -> note.midi() % 12).collect(Collectors.toSet()), "D, F sharp and A");
     }
 
     /** The bass has the same four notes 14 times. The first time, the singer waits, and later many sentences start in the middle of them. */
