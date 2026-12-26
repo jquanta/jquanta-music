@@ -28,28 +28,69 @@
     .note.here { fill: var(--text); }
     figure text { fill: var(--text); font-size: 19px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
     figure text.here { fill: var(--bg); }
-    /* The pieces, the line of time, and the ideas */
+    /* The pieces, the history of music, and the ideas */
     .play { position: relative; display: block; width: 100%; padding: 0; margin: 0 0 .75rem; border: 1px solid var(--line); background: #f4f7fb; cursor: pointer; }
     .play canvas { display: block; width: 100%; height: auto; }
     .play span { position: absolute; left: .5rem; bottom: .5rem; width: 2rem; height: 2rem; border-radius: 50%; background: #b8431f; }
     .play span::before { content: ""; position: absolute; left: .75rem; top: .55rem; border: .45rem solid transparent; border-left: .7rem solid #fff; border-right: 0; }
     .play.on span::before { left: .65rem; top: .65rem; border: 0; width: .7rem; height: .7rem; background: #fff; }
     .play:hover { border-color: var(--accent); }
-    .play:focus-visible, .time a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .pieces { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+    .play:focus-visible, .history a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    /* Every row is a period. --from and --to are years, and 930 years fit on the line: from 1100 to 2030 */
+    .history { list-style: none; position: relative; margin: 1.5rem 0 0; padding: 0; background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% * 100 / 930)); }
+    .history li { position: relative; height: 3.3rem; margin: 0; }
+    .history .bar, .history .dot, .history .label, .years span { position: absolute; }
+    .history .bar { left: calc((var(--from) - 1100) / 930 * 100%); width: calc((var(--to) - var(--from)) / 930 * 100%); top: .45rem; bottom: .45rem; border-radius: 6px; background: var(--color); }
+    .history .older .bar { background: linear-gradient(to right, transparent, var(--color) 40%); }
+    .history .open { position: absolute; inset: 0; border-radius: 8px; color: var(--text); text-decoration: none; }
+    .history .open:hover, .history .open[aria-current] { background: var(--box); box-shadow: 0 0 0 1px var(--line); }
+    .history .open[aria-current] { box-shadow: 0 0 0 2px var(--color); }
+    .history .label { top: 50%; transform: translateY(-50%); line-height: 1.3; padding: 0 .3rem; background: var(--bg); left: calc((var(--to) - 1100) / 930 * 100% + .45rem); max-width: calc((2030 - var(--to)) / 930 * 100% - .75rem); }
+    .history .open:hover .label, .history .open[aria-current] .label { background: var(--box); }
+    .history .left .label { left: auto; right: calc((2030 - var(--from)) / 930 * 100% + .45rem); max-width: calc((var(--from) - 1100) / 930 * 100% - .75rem); text-align: right; }
+    .history .label strong, .history .label small { display: block; }
+    .history .label small { color: var(--soft); font-size: .78rem; }
+    .history .dot { left: calc((var(--year) - 1100) / 930 * 100%); top: 50%; width: 1.05rem; height: 1.05rem; margin: -.525rem; border-radius: 50%; background: var(--bg); border: 3px solid var(--text); }
+    .history .dot.high { margin-top: -1.05rem; }
+    .history .dot.low { margin-top: 0; }
+    .history .dot:hover, .history .dot.on { background: var(--accent); }
+    .years { position: relative; height: 1.6rem; margin-top: .3rem; color: var(--soft); font-size: .78rem; }
+    .years span { left: calc((var(--year) - 1100) / 930 * 100%); transform: translateX(-50%); }
+    .years span:first-child { transform: none; }
+    .era { border-top: 4px solid var(--color); background: var(--box); padding: 1.25rem 1.5rem .25rem; margin: 1rem 0 0; scroll-margin-top: 1.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; }
+    .era[hidden] { display: none; }
+    .era > div { grid-column: span 2; }
+    .era > div:only-child { grid-column: span 3; }
+    .era.pair > div { grid-column: span 1; }
+    .era.pair > ol { grid-column: span 2; }
+    .era h3 { margin: 0 0 .25rem; font-size: 1.35rem; }
+    .era p { margin: 0 0 .75rem; line-height: 1.5; max-width: 38rem; }
+    .era .when { margin: 0; font-weight: 700; color: var(--soft); }
+    .pieces { margin: 0 0 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
     .pieces li { scroll-margin-top: 1.5rem; }
     .pieces a { display: inline; text-decoration: underline; }
-    .pieces .when { font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--accent); }
+    .pieces p { margin: 0 0 .25rem; line-height: 1.45; }
     .pieces details { border: 0; background: none; padding: 0; margin: .25rem 0; }
     .pieces summary { padding: .2rem 0; }
-    .time { overflow-x: auto; }
-    .time svg { display: block; width: 100%; min-width: 40rem; }
-    .time .line { stroke: var(--soft); stroke-width: 2; }
-    .time text { fill: var(--text); font-size: 18px; font-weight: 600; text-anchor: middle; }
-    .time .year { fill: var(--soft); font-size: 15px; font-weight: 400; }
-    .time circle { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
-    .time a:hover text { text-decoration: underline; }
-    .time a.on circle { r: 12px; }
+    @media (max-width: 48rem) {
+      .history li { height: auto; padding: .4rem 0 2rem; }
+      .history .label, .history .left .label { position: static; display: block; transform: none; text-align: left; padding: 0 .4rem; max-width: none; background: none; }
+      .history .open, .history .open:hover, .history .open[aria-current] { position: static; display: block; background: none; box-shadow: none; }
+      .history .open:hover .label, .history .open[aria-current] .label { background: none; }
+      .history li:has(.open[aria-current]) { border-radius: 8px; background: var(--box); box-shadow: 0 0 0 2px var(--color); }
+      .history .bar { top: auto; bottom: .5rem; height: 1.3rem; }
+      .history .dot { top: auto; bottom: 1.15rem; margin-bottom: -.525rem; }
+      .history .dot.high { margin-left: -.95rem; } .history .dot.low { margin-left: -.1rem; }
+      .years span:nth-child(even) { display: none; }
+      .era { display: block; padding: 1rem 1rem .25rem; }
+    }
+    .history .other { margin-top: .9rem; }
+    .history .other .bar { left: 0; width: 100%; top: auto; bottom: .3rem; height: 4px; }
+    .history .other .label { transform: none; top: .2rem; right: calc(142 / 930 * 100% + 1.25rem); }
+    .history .other .dot { top: auto; bottom: calc(.3rem + 2px); margin-bottom: -.525rem; }
+    .choice { margin-top: 2rem; }
+    .choice h3 { margin: 0 0 .5rem; }
+    .choice p { margin: 0 0 .75rem; }
     .ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 2.5rem; margin: 1.5rem 0; }
     .ideas h3 { margin: 0 0 .25rem; }
     .ideas p { margin: 0 0 .4rem; line-height: 1.45; }
@@ -93,90 +134,204 @@
   </div>
 
   <h2 id="time">Music through time</h2>
-  <p class="text">Everything starts with listening. Click a picture, and you hear the piece. Every stripe is a note, high notes are at the top, and every color is one voice. Listen for one thing first, and then look at what happens.</p>
-  <div class="time">
-    <svg viewBox="0 0 960 130" role="group" aria-label="The pieces on a line, from 1664 to 1902">
-      <path class="line" d="M20 65H940"/>
-      <path class="line" d="M184 59V71"/><text class="year" x="184" y="92">1700</text>
-      <path class="line" d="M358 59V71"/><text class="year" x="358" y="92">1750</text>
-      <path class="line" d="M532 59V71"/><text class="year" x="532" y="92">1800</text>
-      <path class="line" d="M706 59V71"/><text class="year" x="706" y="50">1850</text>
-      <path class="line" d="M880 59V71"/><text class="year" x="880" y="50">1900</text>
-      <a href="#che_si_puo_fare"><title>Che si può fare, Barbara Strozzi, 1664</title><circle cx="59" cy="65" r="8"/><text x="59" y="32">Strozzi</text></a>
-      <a href="#prelude_in_c"><title>Prelude in C, Johann Sebastian Bach, 1722</title><circle cx="261" cy="65" r="8"/><text x="261" y="32">Bach</text></a>
-      <a href="#symphony_5_opening"><title>Symphony No. 5, Ludwig van Beethoven, 1808</title><circle cx="560" cy="65" r="8"/><text x="567" y="32">Beethoven</text></a>
-      <a href="#symphony_7_allegretto"><title>Symphony No. 7, Ludwig van Beethoven, 1812</title><circle cx="574" cy="65" r="8"/></a>
-      <a href="#prelude_e_minor"><title>Prelude in E minor, Frédéric Chopin, 1839</title><circle cx="668" cy="65" r="8"/><text x="668" y="112">Chopin</text></a>
-      <a href="#sakura"><title>Sakura, 1888</title><circle cx="838" cy="65" r="8"/><text x="838" y="32">Sakura</text></a>
-      <a href="#the_entertainer"><title>The Entertainer, Scott Joplin, 1902</title><circle cx="887" cy="65" r="8"/><text x="887" y="112">Joplin</text></a>
-    </svg>
-  </div>
-  <ol class="cards pieces">
-    <li id="che_si_puo_fare">
-      <button class="play" type="button" data-piece="classical/strozzi/che_si_puo_fare" aria-pressed="false" aria-label="Play Che si può fare"><canvas width="640" height="360"></canvas><span></span></button>
-      <p class="when">1664</p>
-      <h3>Che si può fare</h3>
-      <p class="about">Barbara Strozzi, a song from Venice, the first part</p>
-      <p>Follow the lowest voice. What does it do?</p>
-      <details><summary>What happens?</summary><p>It has only four notes, one step down each time, and plays them 14 times. The singer doesn’t wait for it: many of her sentences start in the middle of those four notes.</p></details>
-      <p class="about">Another bass that repeats: <a href="exercises/docs/level-1/3_three_violins/three_violins.html">Three violins, one melody</a></p>
-    </li>
-    <li id="prelude_in_c">
-      <button class="play" type="button" data-piece="classical/bach/prelude_in_c" aria-pressed="false" aria-label="Play Prelude in C"><canvas width="640" height="360"></canvas><span></span></button>
-      <p class="when">1722</p>
-      <h3>Prelude in C</h3>
-      <p class="about">Johann Sebastian Bach, for keyboard</p>
-      <p>It’s the same pattern again and again. What does change?</p>
-      <details><summary>What happens?</summary><p>The chord. For 32 bars, the hands do the same thing, but almost every bar has other notes.</p></details>
-      <p class="about">Find out more: <a href="exercises/docs/level-2/4_one_pattern/one_pattern.html">One pattern, a whole piece</a></p>
-    </li>
-    <li id="symphony_5_opening">
-      <button class="play" type="button" data-piece="classical/beethoven/symphony_5_opening" aria-pressed="false" aria-label="Play Symphony No. 5"><canvas width="640" height="360"></canvas><span></span></button>
-      <p class="when">1808</p>
-      <h3>Symphony No. 5</h3>
-      <p class="about">Ludwig van Beethoven, for orchestra, the opening</p>
-      <p>Da da da DAAA. Where does it go after the first time?</p>
-      <details><summary>What happens?</summary><p>From one instrument to the next. Almost four of every five notes here belong to it.</p></details>
-      <p class="about">Find out more: <a href="exercises/docs/level-2/5_four_notes/four_notes.html">How far can you get with four notes?</a></p>
-    </li>
-    <li id="symphony_7_allegretto">
-      <button class="play" type="button" data-piece="classical/beethoven/symphony_7_allegretto" aria-pressed="false" aria-label="Play Symphony No. 7"><canvas width="640" height="360"></canvas><span></span></button>
-      <p class="when">1812</p>
-      <h3>Symphony No. 7</h3>
-      <p class="about">Ludwig van Beethoven, for orchestra, the start of the second part</p>
-      <p>It starts very softly. What happens to the tune?</p>
-      <details><summary>What happens?</summary><p>Nothing: you hear the same tune four times. But every time more instruments join, and at the end they all play loudly.</p></details>
-      <p class="about">Find out more: <a href="exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.html">From a whisper to a storm</a></p>
-    </li>
-    <li id="prelude_e_minor">
-      <button class="play" type="button" data-piece="classical/chopin/prelude_e_minor" aria-pressed="false" aria-label="Play Prelude in E minor"><canvas width="640" height="360"></canvas><span></span></button>
-      <p class="when">1839</p>
-      <h3>Prelude in E minor</h3>
-      <p class="about">Frédéric Chopin, for piano</p>
-      <p>The melody hardly moves. So what does?</p>
-      <details><summary>What happens?</summary><p>The chords below it. They slide down in tiny steps, most of the time one finger after the other.</p></details>
-      <p class="about">Find out more: <a href="exercises/docs/level-3/3_tiny_steps/tiny_steps.html">Sad in tiny steps</a></p>
-    </li>
-    <li id="sakura">
-      <button class="play" type="button" data-piece="folk/traditional/sakura" aria-pressed="false" aria-label="Play Sakura"><canvas width="640" height="360"></canvas><span></span></button>
-      <p class="when">1888</p>
-      <h3>Sakura</h3>
-      <p class="about">A song from Japan, for a singer and a koto. The song is in a book of 1888, and nobody knows who made it</p>
-      <p>How many different notes does the singer need?</p>
-      <details><summary>What happens?</summary><p>Only five: A, B, C, E and F. And you hear the first two bars again near the end.</p></details>
-      <p class="about">Find out more: <a href="exercises/docs/level-1/7_cherry_blossoms/cherry_blossoms.html">Cherry blossoms</a></p>
-    </li>
-    <li id="the_entertainer">
-      <button class="play" type="button" data-piece="ragtime/joplin/the_entertainer" aria-pressed="false" aria-label="Play The Entertainer"><canvas width="640" height="360"></canvas><span></span></button>
-      <p class="when">1902</p>
-      <h3>The Entertainer</h3>
-      <p class="about">Scott Joplin, ragtime for piano, the first part</p>
-      <p>Tap along with the low notes, in the left hand. Where do the high notes come?</p>
-      <details><summary>What happens?</summary><p>Often just between two taps. The left hand is as steady as a clock, and the right hand plays around it. That is called <strong>syncopation</strong>.</p></details>
-      <p class="about">Another rhythm for two hands: <a href="exercises/docs/level-1/4_two_hands/two_hands.html">Two hands that disagree</a></p>
-    </li>
+  <p class="text"><strong>What was new to hear?</strong> For about 900 years, musicians kept adding something new. Every color is one of those ideas, with a few of the people who used it. Click a row to find out more. Every dot is a piece: click it, and you hear it.</p>
+  <ol class="history">
+    <li class="older" style="--from: 1100; --to: 1350; --color: light-dark(#2f7f86, #5cb8bf)"><a class="open" href="#one_melody"><span class="bar"></span><span class="label"><strong>One melody</strong><small>Hildegard von Bingen, Bernart de Ventadorn, Walther von der Vogelweide</small></span></a></li>
+    <li style="--from: 1160; --to: 1600; --color: light-dark(#2f8f4e, #6cc489)"><a class="open" href="#many_voices"><span class="bar"></span><span class="label"><strong>Many voices together</strong><small>Pérotin, Machaut, Josquin, Tallis, Palestrina, Byrd</small></span></a></li>
+    <li class="left" style="--from: 1600; --to: 1680; --color: light-dark(#8a7a12, #cdbb4d)"><a class="open" href="#singer_and_bass"><span class="bar"></span><span class="label"><strong>One singer above a bass</strong><small>Monteverdi, Schütz, Cavalli, <b>Strozzi</b></small></span></a><a class="dot" href="#che_si_puo_fare" style="--year: 1664" title="Che si può fare, Barbara Strozzi, 1664" aria-label="Play Che si può fare, Barbara Strozzi, 1664"></a></li>
+    <li class="left" style="--from: 1680; --to: 1750; --color: light-dark(#c98a0c, #eab54a)"><a class="open" href="#chords_lead_home"><span class="bar"></span><span class="label"><strong>Chords that lead you home</strong><small>Purcell, Vivaldi, Telemann, Rameau, <b>Bach</b>, Handel</small></span></a><a class="dot" href="#prelude_in_c" style="--year: 1722" title="Prelude in C, Johann Sebastian Bach, 1722" aria-label="Play Prelude in C, Johann Sebastian Bach, 1722"></a></li>
+    <li class="left" style="--from: 1750; --to: 1820; --color: light-dark(#c2571a, #ee8b55)"><a class="open" href="#question_and_answer"><span class="bar"></span><span class="label"><strong>Question and answer</strong><small>C. P. E. Bach, Haydn, Boccherini, Mozart</small></span></a></li>
+    <li class="left" style="--from: 1800; --to: 1890; --color: light-dark(#b03a55, #e77f97)"><a class="open" href="#small_idea_grows"><span class="bar"></span><span class="label"><strong>A small idea grows</strong><small><b>Beethoven</b>, Schubert, Mendelssohn, Brahms</small></span></a><a class="dot high" href="#symphony_5_opening" style="--year: 1808" title="Symphony No. 5, Ludwig van Beethoven, 1808" aria-label="Play Symphony No. 5, Ludwig van Beethoven, 1808"></a><a class="dot low" href="#symphony_7_allegretto" style="--year: 1812" title="Symphony No. 7, Ludwig van Beethoven, 1812" aria-label="Play Symphony No. 7, Ludwig van Beethoven, 1812"></a></li>
+    <li class="left" style="--from: 1830; --to: 1920; --color: light-dark(#7a4a9a, #b98fd8)"><a class="open" href="#chords_as_color"><span class="bar"></span><span class="label"><strong>Chords as color</strong><small><b>Chopin</b>, Schumann, Liszt, Wagner, Debussy, Ravel</small></span></a><a class="dot" href="#prelude_e_minor" style="--year: 1839" title="Prelude in E minor, Frédéric Chopin, 1839" aria-label="Play Prelude in E minor, Frédéric Chopin, 1839"></a></li>
+    <li class="left" style="--from: 1890; --to: 2026; --color: light-dark(#3b6ea5, #7aaee2)"><a class="open" href="#beat_in_front"><span class="bar"></span><span class="label"><strong>The beat in front</strong><small><b>Joplin</b>, Bessie Smith, Armstrong, Ellington, Chuck Berry, Aretha Franklin</small></span></a><a class="dot" href="#the_entertainer" style="--year: 1902" title="The Entertainer, Scott Joplin, 1902" aria-label="Play The Entertainer, Scott Joplin, 1902"></a></li>
+    <li class="left other" style="--from: 1888; --to: 1888; --color: light-dark(#6b7280, #9aa3af)"><a class="open" href="#other_places"><span class="bar"></span><span class="label"><strong>Meanwhile, somewhere else</strong><small>Japan, India, the Arab world, Java, West Africa</small></span></a><a class="dot" href="#sakura" style="--year: 1888" title="Sakura, a song from Japan, in a book of 1888" aria-label="Play Sakura, a song from Japan, in a book of 1888"></a></li>
   </ol>
-  <p class="text"><strong>How do we choose?</strong> Every piece here has one idea that you can really hear, and you can play it right away. That is the only rule. The exercises have more kinds of music: <a href="exercises/docs/level-1/3_three_violins/three_violins.html">a canon</a>, <a href="exercises/docs/level-1/5_twelve_bars/twelve_bars.html">a blues</a>, <a href="exercises/docs/level-1/1_four_chords/four_chords.html">four chords from pop songs</a>, and <a href="exercises/docs/level-2/6_dice_waltz/dice_waltz.html">a waltz made with dice</a>. Do you miss a piece? <a href="docs/add_a_piece.html">Add it yourself</a>.</p>
+  <p class="years" aria-hidden="true"><span style="--year: 1100">1100</span><span style="--year: 1200">1200</span><span style="--year: 1300">1300</span><span style="--year: 1400">1400</span><span style="--year: 1500">1500</span><span style="--year: 1600">1600</span><span style="--year: 1700">1700</span><span style="--year: 1800">1800</span><span style="--year: 1900">1900</span><span style="--year: 2000">2000</span></p>
+  <section class="era" id="one_melody" style="--color: light-dark(#2f7f86, #5cb8bf)">
+    <div>
+      <p class="when">Before 1100 until about 1350</p>
+      <h3>One melody</h3>
+      <p class="about">Chant and songs of the Middle Ages</p>
+      <p>A lot of the oldest music that we can still read is one melody, without chords. People had sung like that for a very long time. But now, they wrote it down. That is why we still know the songs of Hildegard von Bingen, an abbess from Germany, after almost 900 years.</p>
+      <p><strong>Listen for:</strong> how far a tune can go up and down, with nothing below it.</p>
+      <p><strong>Why does it start here?</strong> Everything after this adds something to one melody. So you need to hear it alone first. Hildegard is our example because so many of her songs still exist, and because her melodies go higher and lower than most others of her time.</p>
+      <p><strong>Look it up:</strong> <em>Ordo Virtutum</em> by Hildegard, a play with music from around 1151. We don’t have a piece from this time here. But <a href="exercises/docs/level-1/7_cherry_blossoms/cherry_blossoms.html">Cherry blossoms</a> is about one melody too.</p>
+    </div>
+  </section>
+  <section class="era" id="many_voices" style="--color: light-dark(#2f8f4e, #6cc489)">
+    <div>
+      <p class="when">About 1160 to 1600</p>
+      <h3>Many voices together</h3>
+      <p class="about">From the Middle Ages to the Renaissance</p>
+      <p>What if everybody sings something else, at the same time? In Paris, around 1200, Pérotin wrote music for four voices. By 1500, the voices copy each other: one begins, and the next one comes in with the same tune. No voice is the boss.</p>
+      <p><strong>Listen for:</strong> the first notes of a voice. Who sings them next?</p>
+      <p><strong>Why is it here?</strong> Harmony began like this. First there were voices that had to fit together, and only later did people think of chords. People tried two voices 300 years before Pérotin, but from now on it becomes a large art.</p>
+      <p><strong>Look it up:</strong> <em>Viderunt omnes</em> by Pérotin, and <em>Ave Maria … virgo serena</em> by Josquin. We don’t have a piece from this time here. But in <a href="exercises/docs/level-1/3_three_violins/three_violins.html">Three violins, one melody</a>, three voices copy each other as well.</p>
+    </div>
+  </section>
+  <section class="era" id="singer_and_bass" style="--color: light-dark(#8a7a12, #cdbb4d)">
+    <div>
+      <p class="when">About 1600 to 1680</p>
+      <h3>One singer above a bass</h3>
+      <p class="about">Early Baroque</p>
+      <p>One person sings, full of feeling, and you can understand every word. Below that is a bass, and players fill in the chords themselves. In Italy, the first operas are made like this.</p>
+      <p><strong>Why this piece?</strong> The bass is so simple that you can follow it and the singer at the same time. Monteverdi is more famous. But in the middle of the 17th century, nobody in Venice had more songs in print than Barbara Strozzi, and this is one of her last.</p>
+      <p><strong>Look it up:</strong> <em>Dido’s Lament</em> by Purcell, from a bit later. There, the bass walks down again and again too.</p>
+    </div>
+    <ol class="cards pieces">
+      <li id="che_si_puo_fare">
+        <button class="play" type="button" data-piece="classical/strozzi/che_si_puo_fare" aria-pressed="false" aria-label="Play Che si può fare"><canvas width="640" height="360"></canvas><span></span></button>
+        <p class="when">1664</p>
+        <h3>Che si può fare</h3>
+        <p class="about">Barbara Strozzi, a song from Venice, the first part</p>
+        <p>Follow the lowest voice. What does it do?</p>
+        <details><summary>What happens?</summary><p>It has only four notes, one step down each time, and plays them 14 times. The singer doesn’t wait for it: many of her sentences start in the middle of those four notes.</p></details>
+        <p class="about">Another bass that repeats: <a href="exercises/docs/level-1/3_three_violins/three_violins.html">Three violins, one melody</a></p>
+      </li>
+    </ol>
+  </section>
+  <section class="era" id="chords_lead_home" style="--color: light-dark(#c98a0c, #eab54a)">
+    <div>
+      <p class="when">About 1680 to 1750</p>
+      <h3>Chords that lead you home</h3>
+      <p class="about">Late Baroque</p>
+      <p>Some chords want to go on, and one chord feels like home. Composers had used that before, but now whole pieces are built on it: they leave home, travel, and come back. Most songs on the radio still work like that.</p>
+      <p><strong>Why this piece?</strong> Because Bach leaves out almost everything else. There is no tune to sing along with, so you only hear what this row is about.</p>
+      <p><strong>Look it up:</strong> <em>The Four Seasons</em> by Vivaldi, printed in 1725. Or try it yourself in <a href="exercises/docs/level-2/1_going_home/going_home.html">The chord that wants to go home</a>.</p>
+    </div>
+    <ol class="cards pieces">
+      <li id="prelude_in_c">
+        <button class="play" type="button" data-piece="classical/bach/prelude_in_c" aria-pressed="false" aria-label="Play Prelude in C"><canvas width="640" height="360"></canvas><span></span></button>
+        <p class="when">1722</p>
+        <h3>Prelude in C</h3>
+        <p class="about">Johann Sebastian Bach, for keyboard</p>
+        <p>It’s the same pattern again and again. What does change?</p>
+        <details><summary>What happens?</summary><p>The chord. For 32 bars, the hands do the same thing, but almost every bar has other notes.</p></details>
+        <p class="about">Find out more: <a href="exercises/docs/level-2/4_one_pattern/one_pattern.html">One pattern, a whole piece</a></p>
+      </li>
+    </ol>
+  </section>
+  <section class="era" id="question_and_answer" style="--color: light-dark(#c2571a, #ee8b55)">
+    <div>
+      <p class="when">About 1750 to 1820</p>
+      <h3>Question and answer</h3>
+      <p class="about">Classical</p>
+      <p>The music starts to talk in short sentences. The first one sounds like a question, and the next one, just as long, gives the answer. You can often guess what comes, and a composer like Haydn plays with that: he makes you wait, or gives a wrong answer.</p>
+      <p><strong>Listen for:</strong> the place where you want to breathe. That’s the end of a sentence.</p>
+      <p><strong>Why is it here?</strong> Because it’s so clear that it became a game. Around 1793, you could throw dice and get a waltz: the first half goes away from home, and the second half comes back. You can play it in <a href="exercises/docs/level-2/6_dice_waltz/dice_waltz.html">Can dice write a waltz?</a>.</p>
+      <p><strong>Look it up:</strong> the start of <em>Eine kleine Nachtmusik</em> by Mozart (1787), and the slow part of Haydn’s <em>Surprise Symphony</em> (1791). We don’t have a whole piece from this time here.</p>
+    </div>
+  </section>
+  <section class="era pair" id="small_idea_grows" style="--color: light-dark(#b03a55, #e77f97)">
+    <div>
+      <p class="when">About 1800 to 1890</p>
+      <h3>A small idea grows</h3>
+      <p class="about">From Beethoven to Brahms</p>
+      <p>You don’t need a long melody. A few notes are enough, if you do something with them: repeat them, move them, make them louder. Others did that before Beethoven, but he built long pieces from very little.</p>
+      <p><strong>Why these two?</strong> Both begin with something very small, but Beethoven makes it grow in two different ways. Play them one after the other, and compare.</p>
+      <p><strong>Look it up:</strong> the start of Brahms’s <em>Fourth Symphony</em> (1885).</p>
+    </div>
+    <ol class="cards pieces">
+      <li id="symphony_5_opening">
+        <button class="play" type="button" data-piece="classical/beethoven/symphony_5_opening" aria-pressed="false" aria-label="Play Symphony No. 5"><canvas width="640" height="360"></canvas><span></span></button>
+        <p class="when">1808</p>
+        <h3>Symphony No. 5</h3>
+        <p class="about">Ludwig van Beethoven, for orchestra, the opening</p>
+        <p>Da da da DAAA. Where does it go after the first time?</p>
+        <details><summary>What happens?</summary><p>From one instrument to the next. Almost four of every five notes here belong to it.</p></details>
+        <p class="about">Find out more: <a href="exercises/docs/level-2/5_four_notes/four_notes.html">How far can you get with four notes?</a></p>
+      </li>
+      <li id="symphony_7_allegretto">
+        <button class="play" type="button" data-piece="classical/beethoven/symphony_7_allegretto" aria-pressed="false" aria-label="Play Symphony No. 7"><canvas width="640" height="360"></canvas><span></span></button>
+        <p class="when">1812</p>
+        <h3>Symphony No. 7</h3>
+        <p class="about">Ludwig van Beethoven, for orchestra, the start of the second part</p>
+        <p>It starts very softly. What happens to the tune?</p>
+        <details><summary>What happens?</summary><p>Nothing: you hear the same tune four times. But every time more instruments join, and at the end they all play loudly.</p></details>
+        <p class="about">Find out more: <a href="exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.html">From a whisper to a storm</a></p>
+      </li>
+    </ol>
+  </section>
+  <section class="era" id="chords_as_color" style="--color: light-dark(#7a4a9a, #b98fd8)">
+    <div>
+      <p class="when">About 1830 to 1920</p>
+      <h3>Chords as color</h3>
+      <p class="about">Romantic music, and Debussy</p>
+      <p>Until now, a chord had a job: it took you home. Now composers take a detour, and stay with a chord because it sounds sad, strange or beautiful. Chopin’s chords still go home, but they take their time. Sixty years later, Debussy sometimes doesn’t go home at all.</p>
+      <p><strong>Why this piece?</strong> The melody is almost asleep. So if the feeling changes, it must come from something else.</p>
+      <p><strong>Look it up:</strong> <em>Prélude à l’après-midi d’un faune</em> by Debussy (1894). Do you still know where home is?</p>
+    </div>
+    <ol class="cards pieces">
+      <li id="prelude_e_minor">
+        <button class="play" type="button" data-piece="classical/chopin/prelude_e_minor" aria-pressed="false" aria-label="Play Prelude in E minor"><canvas width="640" height="360"></canvas><span></span></button>
+        <p class="when">1839</p>
+        <h3>Prelude in E minor</h3>
+        <p class="about">Frédéric Chopin, for piano</p>
+        <p>The melody hardly moves. So what does?</p>
+        <details><summary>What happens?</summary><p>The chords below it. They slide down in tiny steps, most of the time one finger after the other.</p></details>
+        <p class="about">Find out more: <a href="exercises/docs/level-3/3_tiny_steps/tiny_steps.html">Sad in tiny steps</a></p>
+      </li>
+    </ol>
+  </section>
+  <section class="era" id="beat_in_front" style="--color: light-dark(#3b6ea5, #7aaee2)">
+    <div>
+      <p class="when">About 1890 until now</p>
+      <h3>The beat in front</h3>
+      <p class="about">Ragtime, blues, jazz, rock and pop</p>
+      <p>A steady beat, and notes that come just before or after it. That makes you want to move. The trick itself is old, but African American musicians made whole new kinds of music with it: ragtime, blues and jazz. Rock and pop came from there.</p>
+      <p><strong>Why this piece?</strong> There is only one piano, and each hand has its own job. So you can hear how it works. It’s also old enough for everybody to use. Later songs often still belong to somebody, so for those we made our own examples: <a href="exercises/docs/level-1/5_twelve_bars/twelve_bars.html">a blues</a> and <a href="exercises/docs/level-1/1_four_chords/four_chords.html">the four chords of many pop songs</a>.</p>
+      <p><strong>Look it up:</strong> <em>West End Blues</em> by Louis Armstrong (1928), and <em>Johnny B. Goode</em> by Chuck Berry (1958).</p>
+    </div>
+    <ol class="cards pieces">
+      <li id="the_entertainer">
+        <button class="play" type="button" data-piece="ragtime/joplin/the_entertainer" aria-pressed="false" aria-label="Play The Entertainer"><canvas width="640" height="360"></canvas><span></span></button>
+        <p class="when">1902</p>
+        <h3>The Entertainer</h3>
+        <p class="about">Scott Joplin, ragtime for piano, the first part</p>
+        <p>Tap along with the low notes, in the left hand. Where do the high notes come?</p>
+        <details><summary>What happens?</summary><p>Often just between two taps. The left hand is as steady as a clock, and the right hand plays around it. That is called <strong>syncopation</strong>.</p></details>
+        <p class="about">Another rhythm for two hands: <a href="exercises/docs/level-1/4_two_hands/two_hands.html">Two hands that disagree</a></p>
+      </li>
+    </ol>
+  </section>
+  <section class="era" id="other_places" style="--color: light-dark(#6b7280, #9aa3af)">
+    <div>
+      <p class="when">All the time</p>
+      <h3>Meanwhile, somewhere else</h3>
+      <p class="about">Music with a history of its own</p>
+      <p>The rows above are about Europe and America. Other places have a long history of their own, and it doesn’t fit in those rows. A lot of it doesn’t fit on a piano either:</p>
+      <ul>
+      <li><strong>India:</strong> in a raga, the way you slide from note to note is part of the music.</li>
+      <li><strong>The Arab world:</strong> many scales have notes between two keys of the piano.</li>
+      <li><strong>Java:</strong> every gamelan, an orchestra of gongs and metal bars, has its own tuning.</li>
+      <li><strong>West Africa:</strong> in many pieces, drums, bells and claps play different rhythms on top of each other.</li>
+      </ul>
+      <p><strong>Why this piece?</strong> <em>Sakura</em> does fit on our keys, but it chooses other ones than most songs from Europe. One song can’t stand for a whole country, of course. It only shows that with other notes, you get another world.</p>
+    </div>
+    <ol class="cards pieces">
+      <li id="sakura">
+        <button class="play" type="button" data-piece="folk/traditional/sakura" aria-pressed="false" aria-label="Play Sakura"><canvas width="640" height="360"></canvas><span></span></button>
+        <p class="when">1888</p>
+        <h3>Sakura</h3>
+        <p class="about">A song from Japan, for a singer and a koto. The song is in a book of 1888, and nobody knows who made it</p>
+        <p>How many different notes does the singer need?</p>
+        <details><summary>What happens?</summary><p>Only five: A, B, C, E and F. And you hear the first two bars again near the end.</p></details>
+        <p class="about">Find out more: <a href="exercises/docs/level-1/7_cherry_blossoms/cherry_blossoms.html">Cherry blossoms</a></p>
+      </li>
+    </ol>
+  </section>
+  <div class="two choice">
+    <div>
+      <h3>How do we choose?</h3>
+      <p>A row starts where an idea becomes a normal way to make music. That’s almost never the first time: most ideas are older. And no idea goes away. A song of today can have all of them.</p>
+      <p>A piece is here if you can <strong>clearly hear the idea of its row</strong>, and if everybody may use it. It doesn’t have to be the first one, or the most famous. The years are rounded, and books don’t always agree about them.</p>
+    </div>
+    <div>
+      <h3>What is not here?</h3>
+      <p>A lot! Most of it is music from Europe and America that was written down, because our tools work with the notes of a piano. Nobody wrote down most of the music that was ever made.</p>
+      <p>In the 20th century, composers also went other ways: Schoenberg without a home, Stravinsky with wild rhythms, and Steve Reich with patterns that slowly shift. And the names are only a few of many. Do you miss a piece? <a href="docs/add_a_piece.html">Add it yourself</a>.</p>
+    </div>
+  </div>
 
   <h2 id="ideas">What do you want to know?</h2>
   <p class="text">These ideas are in songs of now just as well as in music of 300 years ago. <a href="docs/learning.html">Read what you learn here</a>.</p>

@@ -217,16 +217,19 @@ bass for low ones.</p>
 <p><code>Pieces.byComposer()</code> and <code>Pieces.byGenre()</code>
 give you all pieces in groups.</p>
 <h2 id="on-the-homepage">On the homepage</h2>
-<p>The <a href="../index.html#time">homepage</a> shows a few pieces from
-old to new. A piece gets a place there if it has <strong>one idea that
-you can really hear</strong>. It doesn&#39;t matter who wrote it, or how
-famous it is.</p>
+<p>The <a href="../index.html#time">homepage</a> shows the history of
+music in rows. Every row is one idea that changed what you hear, such as
+&quot;Question and answer&quot;. A piece gets a place there if you can
+<strong>clearly hear the idea of its row</strong>. It doesn&#39;t have to be
+the first one, or the most famous.</p>
 <ol type="1">
-<li>Copy a card in <code>index.html</code>, below &quot;Music through time&quot;.
-The name behind <code>data-piece</code> is the one from
-<code>list.txt</code>. Ask one question that people can answer with
-their ears.</li>
-<li>Add a dot to the line above the cards.</li>
+<li>Find the row of your piece in <code>index.html</code>, below &quot;Music
+through time&quot;. Add a dot to it, with the year of the piece.</li>
+<li>Copy a card to the period with the same name. The name behind
+<code>data-piece</code> is the one from <code>list.txt</code>. Ask one
+question that people can answer with their ears.</li>
+<li>Tell why you chose it, at &quot;Why this piece?&quot;. But don&#39;t give away the
+answer to your question.</li>
 <li>A browser can&#39;t read abc. So write the notes again for the homepage:
 <code>mvn -pl lib test -Dtest=MusicPageTest -Dwrite=true</code>.</li>
 </ol>

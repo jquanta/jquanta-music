@@ -61,9 +61,9 @@ function sound(audio, out, note, at, loud) {
   tone.start(at); tone.stop(at + Math.max(length, .4) + .4);
 }
 
-// The dot of a piece on the line of time
+// The dot of a piece in the history of music
 function dot(button) {
-  return document.querySelector(`.time a[href="#${button.closest('li').id}"]`);
+  return document.querySelector(`.history a[href="#${button.closest('li').id}"]`);
 }
 
 function stop() {
@@ -107,3 +107,40 @@ for (const button of document.querySelectorAll('[data-piece]')) {
   draw(canvas, piece, -1);
   button.addEventListener('click', () => play(button, canvas, piece));
 }
+
+// The history of music shows one period at a time. Without JavaScript, all periods are simply below each other
+const eras = [...document.querySelectorAll('.era')];
+
+function openEra(era) {
+  if (playing && !era.contains(playing.button)) stop();
+  for (const other of eras) {
+    other.hidden = other !== era;
+    const row = document.querySelector(`.history .open[href="#${other.id}"]`);
+    if (other === era) row.setAttribute('aria-current', 'true'); else row.removeAttribute('aria-current');
+  }
+}
+
+// A link to a period opens it, and a link to a piece opens its period
+function eraFromAddress() {
+  const place = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  const era = place && place.closest('.era');
+  if (!era) return;
+  openEra(era);
+  place.scrollIntoView();
+}
+
+for (const link of document.querySelectorAll('.history a')) {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    const place = document.querySelector(link.hash), era = place.closest('.era');
+    openEra(era);
+    history.replaceState(null, '', link.hash);
+    if (link.classList.contains('dot')) place.querySelector('.play').click();
+    // On a small screen, the period is far below the row that you clicked
+    if (era.getBoundingClientRect().top > innerHeight * .7) era.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+
+openEra(eras.find(era => era.querySelector('.play')));
+eraFromAddress();
+addEventListener('hashchange', eraFromAddress);

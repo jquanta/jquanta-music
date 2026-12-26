@@ -33,6 +33,14 @@ public class MusicPageTest {
     private static final Pattern CARD = Pattern.compile("<li id=\"[a-z_0-9]+\">\\s*<button [^>]*data-piece=\"([^\"]+)\"(.*?)</li>",
             Pattern.DOTALL);
 
+    /** A row in the history of music: the name of its period, and the rest of the row. */
+    private static final Pattern ROW = Pattern.compile("(?=<li [^>]*--from[^>]*><a class=\"open\" href=\"#([a-z_]+)\">)(<li .*?</li>)");
+
+    /** What you see when you click a row. */
+    private static final Pattern PERIOD = Pattern.compile("<section class=\"era[^\"]*\" id=\"([a-z_]+)\"(.*?)</section>", Pattern.DOTALL);
+
+    private static final Pattern YEARS = Pattern.compile("--from: (\\d+); --to: (\\d+)");
+
     @Test
     public void testTheBrowserHasTheSameNotes() throws IOException {
         StringBuilder text = new StringBuilder("// The notes of the pieces on the homepage. MusicPageTest writes this file, so don't change it here\n"
@@ -49,33 +57,65 @@ public class MusicPageTest {
                 "Write docs/music/pieces.js again: mvn -pl lib test -Dtest=MusicPageTest -Dwrite=true");
     }
 
-    /** The cards name the right composer and year, from old to new, and every piece is on the line above them. */
+    /** The cards name the right composer and year, and every piece has a dot, in the row of its period and at its own year. */
     @Test
     public void testTheCards() throws IOException {
-        String page = Files.readString(PAGE);
-        int before = 0;
+        Map<String, String> periods = find(PERIOD);
+        Map<String, String> rows = find(ROW);
         for (var card : cards().entrySet()) {
             Piece piece = Pieces.get(card.getKey());
             assertTrue(card.getValue().contains(piece.year() + ""), card.getKey() + ": the year is " + piece.year());
             if (!piece.composer().equals("Traditional")) {
                 assertTrue(card.getValue().contains(piece.composer()), card.getKey() + ": the composer is " + piece.composer());
             }
-            assertTrue(piece.year() >= before, card.getKey() + " is older than the piece before it");
-            before = piece.year();
             String id = card.getKey().substring(card.getKey().lastIndexOf('/') + 1);
-            assertTrue(page.contains("<li id=\"" + id + "\">"), id);
-            assertTrue(page.contains("<a href=\"#" + id + "\">"), id + " is not on the line");
+            String period = periods.keySet().stream().filter(p -> periods.get(p).contains("<li id=\"" + id + "\">")).findFirst()
+                    .orElseThrow(() -> new AssertionError(id + " is not in a period"));
+            assertTrue(Pattern.compile("href=\"#" + id + "\" style=\"--year: " + piece.year() + "\"").matcher(rows.get(period)).find(),
+                    id + " has no dot at " + piece.year() + " in the row " + period);
+            Matcher years = YEARS.matcher(rows.get(period));
+            assertTrue(years.find(), period);
+            assertTrue(Integer.parseInt(years.group(1)) <= piece.year() && piece.year() <= Integer.parseInt(years.group(2)),
+                    id + " is outside the years of " + period);
+        }
+    }
+
+    /** Every row opens a period with the same title, the rows go from old to new, and every period tells why it is there. */
+    @Test
+    public void testThePeriods() throws IOException {
+        Map<String, String> periods = find(PERIOD);
+        Map<String, String> rows = find(ROW);
+        assertEquals(List.copyOf(rows.keySet()), List.copyOf(periods.keySet()));
+        int before = 0;
+        for (var row : rows.entrySet()) {
+            String period = periods.get(row.getKey());
+            Matcher title = Pattern.compile("<strong>([^<]+)</strong>").matcher(row.getValue());
+            assertTrue(title.find(), row.getKey());
+            assertTrue(period.contains("<h3>" + title.group(1) + "</h3>"), row.getKey());
+            assertTrue(period.contains("<strong>Why "), row.getKey() + " doesn't tell why it is there");
+            Matcher years = YEARS.matcher(row.getValue());
+            assertTrue(years.find(), row.getKey());
+            // The last row is about other places, and has no period of its own
+            if (!row.getKey().equals("other_places")) {
+                assertTrue(Integer.parseInt(years.group(1)) > before, row.getKey() + " begins before the row above it");
+                before = Integer.parseInt(years.group(1));
+            }
         }
     }
 
     private static Map<String, String> cards() throws IOException {
-        Map<String, String> cards = new LinkedHashMap<>();
-        Matcher matcher = CARD.matcher(Files.readString(PAGE));
+        return find(CARD);
+    }
+
+    /** What the pattern finds on the homepage: its first group, with its second group. */
+    private static Map<String, String> find(Pattern pattern) throws IOException {
+        Map<String, String> found = new LinkedHashMap<>();
+        Matcher matcher = pattern.matcher(Files.readString(PAGE));
         while (matcher.find()) {
-            cards.put(matcher.group(1), matcher.group(2));
+            found.put(matcher.group(1), matcher.group(2));
         }
-        assertFalse(cards.isEmpty());
-        return cards;
+        assertFalse(found.isEmpty());
+        return found;
     }
 
     private static String piece(String name, Piece piece) {

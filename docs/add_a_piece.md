@@ -46,11 +46,12 @@ The line of a voice can also name its clef: `V:3 clef=alto name="Viola"`. You ca
 
 ## On the homepage
 
-The [homepage](../index.html#time) shows a few pieces from old to new. A piece gets a place there if it has **one idea that you can really hear**. It doesn't matter who wrote it, or how famous it is.
+The [homepage](../index.html#time) shows the history of music in rows. Every row is one idea that changed what you hear, such as "Question and answer". A piece gets a place there if you can **clearly hear the idea of its row**. It doesn't have to be the first one, or the most famous.
 
-1. Copy a card in `index.html`, below "Music through time". The name behind `data-piece` is the one from `list.txt`. Ask one question that people can answer with their ears.
-2. Add a dot to the line above the cards.
-3. A browser can't read abc. So write the notes again for the homepage: `mvn -pl lib test -Dtest=MusicPageTest -Dwrite=true`.
+1. Find the row of your piece in `index.html`, below "Music through time". Add a dot to it, with the year of the piece.
+2. Copy a card to the period with the same name. The name behind `data-piece` is the one from `list.txt`. Ask one question that people can answer with their ears.
+3. Tell why you chose it, at "Why this piece?". But don't give away the answer to your question.
+4. A browser can't read abc. So write the notes again for the homepage: `mvn -pl lib test -Dtest=MusicPageTest -Dwrite=true`.
 
 If you forget something, the tests tell you.
 
