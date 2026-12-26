@@ -23,6 +23,7 @@
 | [The song machine](exercises/docs/level-3/4_song_machine/song_machine.md) | 3 | Can a computer invent a folk song? |
 
 - **Start:** open `exercises/src/main/java/jquanta/music/exercises/level1/FourChords.java`. You need Java 25 or newer, and your sound on.
+- **To check that everything works:** `./mvnw test` in a terminal, or `.\mvnw test` on Windows. You need only Java: it gets Maven for you.
 - **Your own music:** [Making your own music](exercises/docs/making_music.md) has small, complete examples.
 - **See the pictures move:** run [`ChordAnimationExample`](exercises/src/main/java/jquanta/music/exercises/examples/ChordAnimationExample.java), [`TonnetzAnimationExample`](exercises/src/main/java/jquanta/music/exercises/examples/TonnetzAnimationExample.java) or [`PieceSheetExample`](exercises/src/main/java/jquanta/music/exercises/examples/PieceSheetExample.java).
 - **Whole pieces:** [Add a piece](docs/add_a_piece.md) shows how to add your own, as one text file.
