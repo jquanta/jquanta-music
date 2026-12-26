@@ -145,6 +145,40 @@ public class PiecesTest {
         return notes.stream().filter(moment -> key(moment) == key).findFirst().orElseThrow();
     }
 
+    /** Three times, the voices begin from high to low. The fourth time, the alto is first. And only near the end, all four sing at once. */
+    @Test
+    public void testJosquin() {
+        Piece piece = Pieces.get("classical/josquin/ave_maria_virgo_serena");
+        assertEquals(List.of("Soprano", "Alto", "Tenor", "Bass"), piece.voices().stream().map(Voice::name).toList());
+        assertEquals(31, piece.bars());
+        assertEquals(List.of(1, 8, 16, 25), phrases(piece, "Soprano"));
+        assertEquals(List.of(3, 10, 18, 23), phrases(piece, "Alto"));
+        assertEquals(List.of(5, 12, 20, 26), phrases(piece, "Tenor"));
+        assertEquals(List.of(7, 14, 22, 28), phrases(piece, "Bass"));
+        double together = piece.voices().stream().flatMap(voice -> voice.notes().stream()).map(TimedNotes::start).sorted()
+                .filter(beat -> piece.voices().stream().allMatch(voice -> sings(voice, beat))).findFirst().orElseThrow();
+        assertEquals(45, together * 60 / piece.beatsPerMinute(), 0.5);
+    }
+
+    /** In which bar a voice begins to sing after at least a whole bar of rest, or at the start. */
+    private static List<Integer> phrases(Piece piece, String name) {
+        List<Integer> bars = new ArrayList<>();
+        double end = -piece.beats();
+        for (TimedNotes moment : piece.voice(name).notes()) {
+            if (!moment.isRest()) {
+                if (moment.start() - end >= piece.beats() / piece.bars()) {
+                    bars.add((int) (moment.start() * piece.bars() / piece.beats()) + 1);
+                }
+                end = moment.start() + moment.beats();
+            }
+        }
+        return bars;
+    }
+
+    private static boolean sings(Voice voice, double beat) {
+        return voice.notes().stream().anyMatch(moment -> !moment.isRest() && moment.start() <= beat && beat < moment.start() + moment.beats());
+    }
+
     /** The bass has the same four notes 14 times. The first time, the singer waits, and later many sentences start in the middle of them. */
     @Test
     public void testStrozzi() {
