@@ -1,0 +1,46 @@
+%abc-2.1
+X:1
+T:Karitas habundat
+C:Hildegard von Bingen
+%%year 1175
+%%genre chant
+S:The Riesencodex, about 1180 to 1190: Wiesbaden, Hochschul- und Landesbibliothek RheinMain, Hs. 2, folio 466v. Compared with the notes of both old books in the Cantus Database, chants 588494 and 588605
+Z:JQuanta
+M:4/8
+L:1/8
+Q:1/8=150
+K:Dm
+% Nobody knows the exact year. The oldest book with this song is from about 1175: the Dendermonde codex, folio 157r
+% The old notes tell how high to sing, but not how long. So all notes are equally long here, and we chose the tempo,
+% the bars, the rests and the longer last note of every line
+% The song ends on D, but it is older than our major and minor. K:Dm is the nearest key that this reader knows. In the
+% Riesencodex, only the last staff has a flat, from "regi" on. So before that, every B has a natural sign
+% The Dendermonde codex has more flats, and a few other notes
+% Karitas
+DAAG | c=BAG | AADD | DFGF |
+EDCD | DDFG | FEDE | DCD2- |
+D2z2 |
+% habundat
+A=BAG | FFGF | EDF2- | F2z2 |
+% in omnia,
+CCCF | FEDF | EDDE | D3z |
+% de imis
+Acdc | =BAGF | GFED- | D2z2 |
+% excellentissima
+CDFG | FEDF | EDED | D3z |
+% super sidera
+A,C=B,C | DFGF | EDFE | DDCD- |
+D2z2 |
+% atque amantissima
+AAAG | c=BAG | GAAA | GAFE |
+DCD2- | D2z2 |
+% in omnia,
+A,A,A,C | DFED | EDCD- | D2z2 |
+% quia summo
+DAGF | GGAA | cd2z |
+% regi osculum pacis
+dBcB | ABGF | GBAG | A3z |
+% dedit.
+DAGA | GFdc | BAGA | DABG |
+FFDC | CDDD | FGGF | GFED |
+CD2z |]

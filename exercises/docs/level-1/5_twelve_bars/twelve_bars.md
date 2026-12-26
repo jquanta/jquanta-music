@@ -361,4 +361,4 @@ These links go to YouTube.
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-**Next:** [The chord that wants to go home](../../level-2/1_going_home/going_home.md)
+**Next:** [From a whisper to a storm](../6_whisper_to_storm/whisper_to_storm.md)

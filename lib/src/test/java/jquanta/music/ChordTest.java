@@ -36,6 +36,21 @@ public class ChordTest {
     }
 
     @Test
+    public void testAChordByItsName() {
+        for (PitchClass root : List.of(C, C_SHARP, D_FLAT, E, F_SHARP, B_FLAT, B)) {
+            for (ChordQuality quality : ChordQuality.values()) {
+                Chord chord = new Chord(root, quality);
+                assertEquals(chord, Chord.named(chord.toString()));
+            }
+        }
+        assertEquals(Chord.named("B♭m7♭5"), Chord.named("Bbm7b5"));
+        assertEquals(Chord.minor(F_SHARP), Chord.named(" F#m "));
+        for (String wrong : List.of("", "H", "am", "Cmajor", "#")) {
+            assertThrows(IllegalArgumentException.class, () -> Chord.named(wrong), wrong);
+        }
+    }
+
+    @Test
     public void testNames() {
         assertEquals("C", Chord.major(C).toString());
         assertEquals("F♯m", Chord.minor(F_SHARP).toString());
@@ -49,6 +64,9 @@ public class ChordTest {
             Chord chord = new Chord(D, quality);
             assertEquals(Optional.of(chord), Chord.of(chord.notes()));
         }
+        // The last chord of C♯ major starts on a B♯, where some kinds of chords can't be written
+        assertEquals("[B♯, D♯, F♯, A♯]", Scale.major(C_SHARP).seventhChord(7).notes().toString());
+        assertEquals(ChordQuality.HALF_DIMINISHED_SEVENTH, Scale.major(C_SHARP).seventhChord(7).quality());
         assertEquals(Optional.empty(), Chord.of(List.of(C, D, E)));
         assertEquals(Optional.empty(), Chord.of(List.of()));
     }

@@ -10,6 +10,7 @@ import java.util.Map;
 
 import jquanta.common.sound.Clef;
 import jquanta.common.sound.Instrument;
+import jquanta.common.sound.Loudness;
 import jquanta.common.sound.OnPaper;
 import jquanta.common.sound.SheetMusic;
 import jquanta.common.sound.SimpleSound;
@@ -156,6 +157,36 @@ public class PieceSheetTest {
         assertSamePicture(expected, actual);
     }
 
+    /// Two voices on one staff have the same signs, so they are there once. Times on paper count in quarter notes.
+    @Test
+    public void testLoudAndSoft() {
+        SheetMusic expected = new SheetMusic("A test", 100);
+        SheetMusic.Staff staff = expected.addStaff(Clef.TREBLE);
+        staff.setLoudness(Loudness.SOFT);
+        staff.changeLoudnessAt(4, 4, Loudness.LOUD);
+        String[][] notes = {{"C5", "E4"}, {"D5", "F4"}, {"E5", "G4"}};
+        for (int bar = 0; bar < notes.length; bar++) {
+            staff.addAt(4 * bar, 4, notes[bar][0]);
+            staff.addAt(4 * bar, 4, notes[bar][1]);
+        }
+        SheetMusic actual = PieceSheet.of(piece("4/4", "1/4=100", "C", """
+                V:1 name="Piano, high"
+                V:2 name="Piano, low"
+                [V:1] !p!c4 | !<(!d4 | !<)!!f!e4 |
+                [V:2] !p!E4 | !<(!F4 | !<)!!f!G4 |
+                """));
+        assertSamePicture(expected, actual);
+        assertEquals(List.of(49, 49, 49, 49, 96, 96), OnPaper.loudness(OnPaper.sound(actual)));
+    }
+
+    /// The Allegretto is still getting louder there, so nothing on paper may come after the last bar.
+    @Test
+    public void testTheFirstBarsStopALongSign() {
+        SheetMusic sheet = PieceSheet.of(Pieces.get("classical/beethoven/symphony_7_allegretto"), 56);
+        assertEquals(112, sheet.beats());
+        OnPaper.picture(sheet, WIDTH);
+    }
+
     /// Only the first voice on a staff writes rests, so it needs the fermatas above the rests of the others too.
     @Test
     public void testTheFirstVoiceOnAStaffHasAllHeldRests() {
@@ -207,6 +238,7 @@ public class PieceSheetTest {
                 assertEquals(expected.notesAt(beat).stream().distinct().sorted().toList(), sound.notesAt(beat * quarters).stream().distinct().sorted().toList(),
                         piece.title() + ", beat " + beat);
             }
+            assertEquals(OnPaper.loudness(expected).stream().sorted().toList(), OnPaper.loudness(sound).stream().sorted().toList(), piece.title());
         }
     }
 }

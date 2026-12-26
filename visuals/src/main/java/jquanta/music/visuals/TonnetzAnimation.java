@@ -4,11 +4,13 @@ import java.awt.Graphics2D;
 import java.util.List;
 import javax.swing.JPanel;
 import jquanta.common.sound.Instrument;
+import jquanta.common.sound.SheetMusic;
 import jquanta.music.Arpeggio;
 import jquanta.music.Chord;
 import jquanta.music.Direction;
 import jquanta.music.Note;
 import jquanta.music.Progression;
+import jquanta.music.Scale;
 
 /// Plays chords, and shows how they walk over the map of notes that Leonhard Euler drew in 1739. Musicians call it the
 /// *Tonnetz*, which is German for a net of tones. It takes three steps: create it, add chords, show it.
@@ -129,9 +131,34 @@ public final class TonnetzAnimation {
         player.setInstrument(instrument);
     }
 
+    /// Shows the music as sheet music too, in a window of its own below this one. The notes that sound are red. It opens with
+    /// [#show()], and has the names of the chords above it. An arpeggio has the left hand on the lower staff, and the right hand on
+    /// the upper one. It is always in 4/4: four beats in a bar.
+    ///
+    /// ```
+    /// map.addScore(Scale.minor(PitchClass.A));
+    /// ```
+    ///
+    /// Not every length fits on paper: 0.3 beats doesn't, for example. Then [#show()] gives an [IllegalArgumentException] that
+    /// tells you why.
+    ///
+    /// @param key the key, for the sharps or flats at the start of every line
+    public void addScore(Scale key) {
+        player.addScore(key);
+    }
+
+    /// Plays the music without a picture, and waits until it is over. So you can listen first, and look later with [#show()].
+    public void play() {
+        player.play();
+    }
+
     /// Opens the window and plays the music. If another window plays, it waits until that music is over.
     public void show() {
         player.show();
+    }
+
+    SheetMusic sheet(Scale key) {
+        return player.sheet(key);
     }
 
     JPanel panel() {

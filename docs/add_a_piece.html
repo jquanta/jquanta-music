@@ -216,6 +216,24 @@ clef, <code>PieceSheet</code> chooses one: treble for high notes, and
 bass for low ones.</p>
 <p><code>Pieces.byComposer()</code> and <code>Pieces.byGenre()</code>
 give you all pieces in groups.</p>
+<h2 id="on-the-homepage">On the homepage</h2>
+<p>The <a href="../index.html#time">homepage</a> shows the history of
+music in rows. Every row is one idea that changed what you hear, such as
+&quot;Question and answer&quot;. A piece gets a place there if you can
+<strong>clearly hear the idea of its row</strong>. It doesn&#39;t have to be
+the first one, or the most famous.</p>
+<ol type="1">
+<li>Find the row of your piece in <code>index.html</code>, below &quot;Music
+through time&quot;. Add a dot to it, with the year of the piece.</li>
+<li>Copy a card to the period with the same name. The name behind
+<code>data-piece</code> is the one from <code>list.txt</code>. Ask one
+question that people can answer with their ears.</li>
+<li>Tell why you chose it, at &quot;Why this piece?&quot;. But don&#39;t give away the
+answer to your question.</li>
+<li>A browser can&#39;t read abc. So write the notes again for the homepage:
+<code>mvn -pl lib test -Dtest=MusicPageTest -Dwrite=true</code>.</li>
+</ol>
+<p>If you forget something, the tests tell you.</p>
 <h2 id="the-lines-at-the-top">The lines at the top</h2>
 <table>
 <thead>
@@ -238,8 +256,9 @@ give you all pieces in groups.</p>
 </tr>
 <tr>
 <td><code>%%year</code></td>
-<td>The year when it was finished or first printed. For a folk song,
-nobody knows that: take the year of the book with your notes</td>
+<td>The year when it was finished or first printed. For a folk song or a
+very old piece, nobody knows that: take the year of a book that has
+it</td>
 <td><code>%%year 1722</code></td>
 </tr>
 <tr>
@@ -328,6 +347,22 @@ until the end of the bar</td>
 <tr>
 <td><code>!fermata!C</code> <code>!fermata!z</code></td>
 <td>A note or a rest that is held for longer</td>
+</tr>
+<tr>
+<td><code>!p!C</code> <code>!ff!C</code></td>
+<td>Soft or loud, from this note on: <code>!pp!</code>,
+<code>!p!</code>, <code>!mp!</code>, <code>!mf!</code>, <code>!f!</code>
+and <code>!ff!</code>, from very soft to very loud. A voice without a
+sign is <code>!mf!</code></td>
+</tr>
+<tr>
+<td><code>!&lt;(!C D E !&lt;)!!f!F</code></td>
+<td>Louder and louder, until the F is loud. The end needs its own
+letters</td>
+</tr>
+<tr>
+<td><code>!&gt;(!C D E !&gt;)!!p!F</code></td>
+<td>Softer and softer, in the same way</td>
 </tr>
 <tr>
 <td><code>C | DEFG | ABc |]</code></td>

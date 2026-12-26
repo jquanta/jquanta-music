@@ -47,9 +47,12 @@ public class ExamplesTest {
     public void testPieceSheetExample() {
         SheetMusic sheet = PieceSheetExample.create();
         assertEquals(PieceSheetExample.PIECE.beats(), sheet.beats(), 1e-9, "a beat is a quarter note in 2/4");
-        assertEquals(24, barsOfRest(PieceSheetExample.PIECE.voices().get(1)), "the second violins join in bar 25");
-        assertEquals(48, barsOfRest(PieceSheetExample.PIECE.voices().get(0)), "the first violins join in bar 49");
-        for (Voice low : PieceSheetExample.PIECE.voices().subList(2, 5)) {
+        assertEquals(24, barsOfRest(PieceSheetExample.PIECE.voices().get(3)), "the second violins join in bar 25");
+        assertEquals(48, barsOfRest(PieceSheetExample.PIECE.voices().get(2)), "the first violins join in bar 49");
+        for (Voice wind : PieceSheetExample.PIECE.voices().subList(0, 2)) {
+            assertEquals(64, barsOfRest(wind), wind.name());
+        }
+        for (Voice low : PieceSheetExample.PIECE.voices().subList(4, 7)) {
             assertEquals(0, barsOfRest(low), low.name());
         }
     }

@@ -5,8 +5,10 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import jquanta.common.sound.Instrument;
+import jquanta.common.sound.OnPaper;
 import jquanta.common.sound.SimpleSound;
 import jquanta.music.pieces.AbcReader;
+import jquanta.music.pieces.Piece;
 import jquanta.music.pieces.Pieces;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -42,6 +44,24 @@ public class PieceSoundTest {
         assertEquals(List.of(55, 62), sound.notesAt(5.5));
         assertEquals(List.of(64), sound.notesAt(6.5));
         assertEquals(List.of(60, 64), sound.notesAt(8.5));
+    }
+
+    @Test
+    public void testLoudAndSoft() {
+        Piece piece = AbcReader.read("""
+                T:A test
+                C:Nobody
+                S:This file
+                %%year 1800
+                %%genre folk
+                M:4/4
+                L:1/4
+                Q:1/4=100
+                K:C
+                C !p!C !<(!C C | C !<)!!f!C C !pp!C |
+                """);
+        // It gets louder from beat 2 to beat 5: from 49 to 96, so by about 16 for each beat
+        assertEquals(List.of(80, 49, 49, 65, 80, 96, 96, 33), OnPaper.loudness(PieceSound.of(piece, Instrument.PIANO)));
     }
 
     /// In bar 23 of Chopin's prelude, the fermata is above a rest. The silence is twice as long then.
