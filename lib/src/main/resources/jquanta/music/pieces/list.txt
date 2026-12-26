@@ -3,6 +3,7 @@ classical/bach/prelude_in_c
 classical/beethoven/symphony_5_opening
 classical/beethoven/symphony_7_allegretto
 classical/chopin/prelude_e_minor
+classical/debussy/apres_midi_d_un_faune
 classical/josquin/ave_maria_virgo_serena
 classical/mozart/eine_kleine_nachtmusik
 classical/strozzi/che_si_puo_fare

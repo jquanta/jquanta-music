@@ -22,14 +22,14 @@ Not released yet.
 
 ### The pages
 
-- [The homepage](https://jquanta.dev/music/#time) has a history of music now, from 1100 until today: eight ideas that changed what you hear, with the people who used them, and why we chose them. You can play ten pieces right there, from Hildegard von Bingen to Scott Joplin, and listen for one idea. The exercises are also grouped by what you want to know, and the parts for programmers are at the end.
+- [The homepage](https://jquanta.dev/music/#time) has a history of music now, from 1100 until today: eight ideas that changed what you hear, with the people who used them, and why we chose them. You can play eleven pieces right there, from Hildegard von Bingen to Scott Joplin, and listen for one idea. The exercises are also grouped by what you want to know, and the parts for programmers are at the end.
 - [What do you learn with music?](https://jquanta.dev/music/docs/learning.html): the goal, four moments to learn from, and the ideas that the exercises are about.
 - [Add a piece](https://jquanta.dev/music/docs/add_a_piece.html): how to add a piece of your own, as one text file.
 - [Making your own music](https://jquanta.dev/music/exercises/docs/making_music.html) has three new examples that you can run, one for each picture that moves with the music: `ChordAnimationExample`, `TonnetzAnimationExample` and `PieceSheetExample`. The last one plays the Allegretto from Beethoven's Seventh.
 
 ### The library
 
-- `Pieces` has whole pieces of music, by composer and by genre: Bach's Prelude in C, the opening of Beethoven's Fifth, the Allegretto from his Seventh until the whole orchestra plays, a prelude by Chopin, 176 bars for a dice waltz, eight folk songs, a song by Hildegard von Bingen from about 1175, the first part of Josquin's *Ave Maria … virgo serena* for four voices, the opening of Mozart's *Eine kleine Nachtmusik* for strings, *Sakura* for a singer and a koto, the first part of a song by Barbara Strozzi, and the first part of Joplin's *The Entertainer*. Each piece is one text file in abc, and `AbcReader` tells you the line if there is a mistake in it.
+- `Pieces` has whole pieces of music, by composer and by genre: Bach's Prelude in C, the opening of Beethoven's Fifth, the Allegretto from his Seventh until the whole orchestra plays, a prelude by Chopin, the opening of Debussy's *Prélude à l'après-midi d'un faune*, 176 bars for a dice waltz, eight folk songs, a song by Hildegard von Bingen from about 1175, the first part of Josquin's *Ave Maria … virgo serena* for four voices, the opening of Mozart's *Eine kleine Nachtmusik* for strings, *Sakura* for a singer and a koto, the first part of a song by Barbara Strozzi, and the first part of Joplin's *The Entertainer*. Each piece is one text file in abc, and `AbcReader` tells you the line if there is a mistake in it.
 - `PieceSound` plays a whole piece, with all its voices.
 - A piece can be soft and loud. A file has the signs from `!pp!` to `!ff!`, and `!<(!` and `!>(!` for louder and softer. You hear them in `PieceSound`, and you see them in `PieceSheet`.
 - `PieceMap` shows a whole piece at once, with a row for every voice, how many notes there are, and how loud it is. It moves along while the piece plays. You can switch voices off, jump to another bar, and mark a tune or a rhythm wherever it comes back.
