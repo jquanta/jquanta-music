@@ -14,6 +14,7 @@ import java.util.stream.Stream;
 import jquanta.music.PitchClass;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -177,6 +178,29 @@ public class PiecesTest {
 
     private static boolean sings(Voice voice, double beat) {
         return voice.notes().stream().anyMatch(moment -> !moment.isRest() && moment.start() <= beat && beat < moment.start() + moment.beats());
+    }
+
+    /** Two sentences of nine notes with the same rhythm: the first one goes up, the second one comes down. Everybody plays them together. */
+    @Test
+    public void testMozart() {
+        Piece piece = Pieces.get("classical/mozart/eine_kleine_nachtmusik");
+        assertEquals(27, piece.bars());
+        assertEquals(49, piece.beats() * 60 / piece.beatsPerMinute(), 0.5);
+        for (Voice voice : piece.voices()) {
+            List<TimedNotes> question = voice.notes().stream().filter(moment -> !moment.isRest() && moment.start() < 8).toList();
+            List<TimedNotes> answer = voice.notes().stream().filter(moment -> !moment.isRest() && moment.start() >= 8 && moment.start() < 16).toList();
+            assertEquals(9, question.size(), voice.name());
+            assertEquals(question.stream().map(moment -> moment.start() + 8).toList(), answer.stream().map(TimedNotes::start).toList(), voice.name());
+            assertEquals(question.stream().map(TimedNotes::beats).toList(), answer.stream().map(TimedNotes::beats).toList(), voice.name());
+            assertEquals(7, top(question.getLast()) - top(question.getFirst()), voice.name() + " climbs");
+            assertEquals(-10, top(answer.getLast()) - top(answer.getFirst()), voice.name() + " comes down");
+            assertFalse(sings(voice, 7.5), "It is silent after the question");
+            assertFalse(sings(voice, 15.5), "It is silent after the answer");
+        }
+    }
+
+    private static int top(TimedNotes moment) {
+        return moment.notes().getLast().midi();
     }
 
     /** The bass has the same four notes 14 times. The first time, the singer waits, and later many sentences start in the middle of them. */
