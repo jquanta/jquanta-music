@@ -147,6 +147,11 @@ public final class TonnetzAnimation {
         player.addScore(key);
     }
 
+    /// Plays the music without a picture, and waits until it is over. So you can listen first, and look later with [#show()].
+    public void play() {
+        player.play();
+    }
+
     /// Opens the window and plays the music. If another window plays, it waits until that music is over.
     public void show() {
         player.show();

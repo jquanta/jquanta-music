@@ -15,7 +15,7 @@ So the goal is not a program, and not a right answer. Somebody who has done an e
 | **3. Change** | Change **one** thing, and listen again. Is the effect still there? | So you find out what really does it, and what is only there too |
 | **4. Make** | Use the idea in something of your own, and let somebody listen | You only know an idea well if you can use it. And your listener tells you if it works |
 
-[From a whisper to a storm](../exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.md) goes through them one by one. With the other exercises, you can ask for them yourself: *What did you hear, before you saw it? What if you change only this? Can you make one of your own?*
+[Four chords](../exercises/docs/level-1/1_four_chords/four_chords.md) and [From a whisper to a storm](../exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.md) go through them one by one. With the other exercises, you can ask for them yourself: *What did you hear, before you saw it? What if you change only this? Can you make one of your own?*
 
 ## The ideas
 
@@ -36,7 +36,7 @@ Every exercise is about one of these ideas. You find them in songs of now just a
 
 **Not when the program only measures.** Counting the notes in 96 bars takes a lot of code, and says little about music. A tool can do that, so you have time to listen.
 
-Java is always there, but sometimes only as a remote control: you change a word, run it, and hear what happens. In *From a whisper to a storm*, that is all you need. If you do like to program, [Build the storm yourself](../exercises/docs/level-1/6_whisper_to_storm/build_the_storm.md) is there for you.
+Java is always there, but sometimes only as a remote control: you change a word, run it, and hear what happens. In *Four chords* and *From a whisper to a storm*, that is all you need. If you do like to program, [Build the four chords yourself](../exercises/docs/level-1/1_four_chords/build_the_chords.md) and [Build the storm yourself](../exercises/docs/level-1/6_whisper_to_storm/build_the_storm.md) are there for you.
 
 ## How do you see that somebody learned it?
 

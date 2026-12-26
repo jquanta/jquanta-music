@@ -278,6 +278,11 @@ final class Player implements Turns.Piece {
         clicked = null;
     }
 
+    /// Plays the music without a window, and waits until it is over.
+    void play() {
+        sound.play();
+    }
+
     /// Opens the window and plays the music, or waits until the music of another window is over.
     void show() {
         // If something doesn't fit on paper, you see it in your own program, and not in the window

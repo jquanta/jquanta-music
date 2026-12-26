@@ -16,6 +16,7 @@ Not released yet.
 - [Two hands that disagree](https://jquanta.dev/music/exercises/docs/level-1/4_two_hands/two_hands.html): the rhythm 3 against 2. Why is it so hard to tap, and what do you hear if it goes very fast?
 - [Twelve bars](https://jquanta.dev/music/exercises/docs/level-1/5_twelve_bars/twelve_bars.html): build a small blues band, and play a solo with five notes
 - [From a whisper to a storm](https://jquanta.dev/music/exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.html): listen to the Allegretto from Beethoven's Seventh, look at its map, find out what makes it exciting, and make a storm of your own. You only change a few words in a program. If you like to program, [build it yourself](https://jquanta.dev/music/exercises/docs/level-1/6_whisper_to_storm/build_the_storm.html)
+- [Four chords](https://jquanta.dev/music/exercises/docs/level-1/1_four_chords/four_chords.html) is new: you get a program that works, listen to two rows of chords, look at them, change one, and make your own row. The old exercise is now an extra page, [Build the four chords yourself](https://jquanta.dev/music/exercises/docs/level-1/1_four_chords/build_the_chords.html)
 - [The song machine](https://jquanta.dev/music/exercises/docs/level-3/4_song_machine/song_machine.html): a program learns from eight old folk songs, and invents new ones
 
 ### The pages
@@ -40,6 +41,7 @@ Not released yet.
 - `addScore` opens a second window with the same music as sheet music. The notes that sound are red, on the wheel or the map and on paper at the same time.
 - `addKeySignatures` puts a ring around the circle of fifths, with the sharps or flats that every key has on paper.
 - C♯ major works. Before, asking for its last chord was an error, and so was a `ChordAnimation` in that key.
+- `play()` plays the music of `ChordAnimation` or `TonnetzAnimation` without a picture. So you can listen first, and look later.
 - `addAt` plays notes together with the chords of an animation, such as a melody. On the map, the note of now has a bigger dot.
 - On the circle of fifths, the ball waits during a chord that has no place on the wheel, such as Esus4. Before, it went away.
 - The upper voices of an animation always stay above the lowest one.

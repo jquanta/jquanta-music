@@ -26,7 +26,7 @@ Short on time? After the step in the last column, students have the answer to th
 
 | Exercise | Music | Java | Stop after |
 |---|---|---|---|
-| [1. Four chords](../exercises/docs/level-1/1_four_chords/four_chords.md) | The major scale, chords with three notes | Lists, loops, `record`, counting 100,000 tries | Step 6 |
+| [1. Four chords](../exercises/docs/level-1/1_four_chords/four_chords.md) | Chords that belong together, major and minor, keys | Running a program, changing a few words. [An extra page](../exercises/docs/level-1/1_four_chords/build_the_chords.md) is for programmers | Step 3 |
 | [2. Bright or dark?](../exercises/docs/level-1/2_bright_or_dark/bright_or_dark.md) | Major and minor | Lists, random numbers, `record`. Is it luck? | Step 4 |
 | [3. Three violins, one melody](../exercises/docs/level-1/3_three_violins/three_violins.md) | A canon, a bass that repeats, notes of a chord | Arrays, loops, `%`, counting, a chart | Step 5 |
 | [4. Two hands that disagree](../exercises/docs/level-1/4_two_hands/two_hands.md) | Rhythm, 3 against 2, from rhythm to tone | Loops, text, `%`, whole numbers and numbers with a point, a chart | Step 5 |
@@ -53,13 +53,13 @@ Short on time? After the step in the last column, students have the answer to th
 | [3. Sad in tiny steps](../exercises/docs/level-3/3_tiny_steps/tiny_steps.md) | Chords that slide in half steps, music and feelings | A method as a parameter, an experiment, recursion with a memory | Step 3 |
 | [4. The song machine](../exercises/docs/level-3/4_song_machine/song_machine.md) | Melodies, upbeats, songs with a plan | Maps with lists as keys, records, chance, learning from examples | Step 3 |
 
-**They don't want to program:** choose From a whisper to a storm. The program works already, and students only change a few words in it.
+**They don't want to program:** choose Four chords or From a whisper to a storm. The program works already, and students only change a few words in it.
 
-**They are new to Java:** begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Four chords: it starts with an empty file, but the page helps with every step. [Making your own music](../exercises/docs/making_music.md) has small programs that are complete.
+**They are new to Java:** begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Four chords, and then its extra page, [Build the four chords yourself](../exercises/docs/level-1/1_four_chords/build_the_chords.md): it starts with an empty file, but the page helps with every step. [Making your own music](../exercises/docs/making_music.md) has small programs that are complete.
 
 **Do these first:** it helps to do
 
-- Four chords before all the others, except From a whisper to a storm
+- Four chords before all the others, except From a whisper to a storm. For the exercises in which students program, its extra page helps too
 - The chord that wants to go home before A walk over Euler's map, One pattern, a whole piece, Can dice write a waltz? and Four voices, like Bach
 
 Two hands that disagree, Why 12 keys? and Why do some chords clash? also fit in a maths or a physics lesson.
@@ -68,7 +68,7 @@ Two hands that disagree, Why 12 keys? and Why do some chords clash? also fit in 
 
 | Exercise | What you do | What you need |
 |---|---|---|
-| Four chords | Repeat the four chords, and let the class find songs that fit | A piano or a guitar, or the program |
+| Four chords | Play the four chords again and again, and let the class find songs that fit. Then put in one stranger. Who raises a hand? | A piano or a guitar, or the program |
 | Bright or dark? | Play ten chords for the class. Everybody writes down what they hear. Compare the results with luck | The program, paper |
 | Three violins, one melody | Sing Frère Jacques in three groups. Then let the second group start one beat after the first one | Nothing |
 | Two hands that disagree | Half of the class claps 2, the other half claps 3. Then everybody tries both, with two hands on the table | Nothing |
@@ -91,6 +91,7 @@ Two hands that disagree, Why 12 keys? and Why do some chords clash? also fit in 
 
 **What do you hear?**
 
+- **Four chords, step 3:** compare the numbers of the whole class. Is a gray chord always a bad one?
 - **Bright or dark?, step 6:** the scale says happy, and the speed says sad. Which one wins? Does everybody agree?
 - **Three violins, one melody, step 6:** all notes of your part fit. So why does one part sound better than another one?
 - **The chord that wants to go home, step 6:** for the model, Am is just as much home as C. What do your ears know that the model doesn't?
