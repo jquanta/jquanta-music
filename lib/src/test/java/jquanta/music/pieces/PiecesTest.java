@@ -105,6 +105,20 @@ public class PiecesTest {
         }
     }
 
+    /** The singer has five different notes in 14 bars, and then the koto goes on alone. The plan of the tune is A B B A C. */
+    @Test
+    public void testSakura() {
+        Piece piece = Pieces.get("folk/traditional/sakura");
+        assertEquals(18, piece.bars());
+        assertEquals(List.of("A", "B", "C", "E", "F"), piece.voice("Voice").notes().stream().flatMap(moment -> moment.notes().stream())
+                .map(note -> note.pitchClass().toString()).distinct().sorted().toList());
+        assertTrue(piece.bar(piece.voice("Voice"), 15).getFirst().isRest());
+        assertEquals(List.of(8.0, 24.0, 8.0, 24.0), Motif.tune(piece, "Voice", 3, 6).placesIn(piece).stream().map(Motif.Place::start)
+                .toList());
+        assertEquals(List.of(0.0, 40.0, 0.0, 40.0), Motif.tune(piece, "Voice", 1, 2).placesIn(piece).stream().map(Motif.Place::start)
+                .toList());
+    }
+
     private static PitchClass highest(Piece piece, int voice, int bar) {
         return piece.bar(piece.voices().get(voice), bar).getFirst().notes().getLast().pitchClass();
     }

@@ -1,6 +1,6 @@
 # For teachers: choose a music exercise
 
-**Sixteen exercises in which students discover how music works, by listening, looking and programming. This page helps you choose one, prepare it and discuss it.**
+**Seventeen exercises in which students discover how music works, by listening, looking and programming. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers](https://jquanta.dev/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
 
@@ -32,6 +32,7 @@ Short on time? After the step in the last column, students have the answer to th
 | [4. Two hands that disagree](../exercises/docs/level-1/4_two_hands/two_hands.md) | Rhythm, 3 against 2, from rhythm to tone | Loops, text, `%`, whole numbers and numbers with a point, a chart | Step 5 |
 | [5. Twelve bars](../exercises/docs/level-1/5_twelve_bars/twelve_bars.md) | The blues, a bass, the shuffle, the minor pentatonic scale | Arrays, loops, `%`, counting, random numbers | Step 4 |
 | [6. From a whisper to a storm](../exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.md) | A tune with more and more voices, an orchestra, loud and soft | Running a program, changing a few words. [An extra page](../exercises/docs/level-1/6_whisper_to_storm/build_the_storm.md) is for programmers | Step 3 |
+| [7. Cherry blossoms](../exercises/docs/level-1/7_cherry_blossoms/cherry_blossoms.md) | What makes a melody, five notes, the plan of a song | Running a program, changing a few words | Step 3 |
 
 ### Level 2: from about 15 years old
 
@@ -53,13 +54,13 @@ Short on time? After the step in the last column, students have the answer to th
 | [3. Sad in tiny steps](../exercises/docs/level-3/3_tiny_steps/tiny_steps.md) | Chords that slide in half steps, music and feelings | A method as a parameter, an experiment, recursion with a memory | Step 3 |
 | [4. The song machine](../exercises/docs/level-3/4_song_machine/song_machine.md) | Melodies, upbeats, songs with a plan | Maps with lists as keys, records, chance, learning from examples | Step 3 |
 
-**They don't want to program:** choose Four chords or From a whisper to a storm. The program works already, and students only change a few words in it.
+**They don't want to program:** choose Four chords, From a whisper to a storm or Cherry blossoms. The program works already, and students only change a few words in it.
 
 **They are new to Java:** begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Four chords, and then its extra page, [Build the four chords yourself](../exercises/docs/level-1/1_four_chords/build_the_chords.md): it starts with an empty file, but the page helps with every step. [Making your own music](../exercises/docs/making_music.md) has small programs that are complete.
 
 **Do these first:** it helps to do
 
-- Four chords before all the others, except From a whisper to a storm. For the exercises in which students program, its extra page helps too
+- Four chords before all the others, except From a whisper to a storm and Cherry blossoms. For the exercises in which students program, its extra page helps too
 - The chord that wants to go home before A walk over Euler's map, One pattern, a whole piece, Can dice write a waltz? and Four voices, like Bach
 
 Two hands that disagree, Why 12 keys? and Why do some chords clash? also fit in a maths or a physics lesson.
@@ -74,6 +75,7 @@ Two hands that disagree, Why 12 keys? and Why do some chords clash? also fit in 
 | Two hands that disagree | Half of the class claps 2, the other half claps 3. Then everybody tries both, with two hands on the table | Nothing |
 | Twelve bars | Let the program play the band. In turns, everybody sings or plays a question, the same question again, and an answer | The program. If you have them: instruments with the notes C, E♭, F, G and B♭ |
 | From a whisper to a storm | Everybody taps the rhythm *daaa da da daaa daaa* on the table, very softly. Every four times, one more group joins, and it gets a bit louder. Then stop all together | Tables |
+| Cherry blossoms | Put five bells or five tones of a xylophone on a table: E, F, A, B and C. In pairs, students make two bars that the others can sing back. Then the class chooses a plan, such as A A B A | A xylophone, bells or a piano |
 | The chord that wants to go home | Sing a song together, and stop one note too early | Nothing |
 | A walk over Euler's map | Draw the map on the floor. Three students stand on the notes of a chord. For the next chord, only one may move | Chalk, a large floor |
 | Why 12 keys? | Look inside a piano, and measure two strings that are an octave apart. Is one twice as long? Why not exactly? | A piano |
@@ -97,6 +99,7 @@ Two hands that disagree, Why 12 keys? and Why do some chords clash? also fit in 
 - **The chord that wants to go home, step 6:** for the model, Am is just as much home as C. What do your ears know that the model doesn't?
 - **Twelve bars, step 4:** the note that rubs is one of the best. When is a note wrong?
 - **From a whisper to a storm, step 3:** compare the numbers of the whole class. Which change makes the storm weaker for most of you? And what does the waiting do?
+- **Cherry blossoms, step 3:** which version is still the same song? So what makes a song that song? And does somebody hear another mood than *dark* or *bright*?
 - **Why do some chords clash?, step 1:** C and E sound nice, and two octaves lower they growl. What does that tell you about "nice" chords?
 - **The song machine, the last question:** who made the new song: the people of the old songs, the machine, or the person who wrote the program?
 

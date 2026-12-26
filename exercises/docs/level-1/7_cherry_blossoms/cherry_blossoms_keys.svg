@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#222" role="img" aria-label="Eight white keys, from E to E, with the black keys between them. The keys E, F, A, B and C are pink. E and F are next to each other, and B and C too">
+<rect width="800" height="250" rx="12" fill="#f4f7fb"/>
+<rect x="120" y="54" width="70" height="170" rx="4" fill="#f7bfd3" stroke="#222" stroke-width="2"/>
+<text x="155.0" y="210" text-anchor="middle" font-weight="bold">E</text>
+<rect x="190" y="54" width="70" height="170" rx="4" fill="#f7bfd3" stroke="#222" stroke-width="2"/>
+<text x="225.0" y="210" text-anchor="middle" font-weight="bold">F</text>
+<rect x="260" y="54" width="70" height="170" rx="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<rect x="330" y="54" width="70" height="170" rx="4" fill="#f7bfd3" stroke="#222" stroke-width="2"/>
+<text x="365.0" y="210" text-anchor="middle" font-weight="bold">A</text>
+<rect x="400" y="54" width="70" height="170" rx="4" fill="#f7bfd3" stroke="#222" stroke-width="2"/>
+<text x="435.0" y="210" text-anchor="middle" font-weight="bold">B</text>
+<rect x="470" y="54" width="70" height="170" rx="4" fill="#f7bfd3" stroke="#222" stroke-width="2"/>
+<text x="505.0" y="210" text-anchor="middle" font-weight="bold">C</text>
+<rect x="540" y="54" width="70" height="170" rx="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<rect x="610" y="54" width="70" height="170" rx="4" fill="#f7bfd3" stroke="#222" stroke-width="2"/>
+<text x="645.0" y="210" text-anchor="middle" font-weight="bold">E</text>
+<rect x="240.4" y="54" width="39.2" height="98.6" rx="3" fill="#222"/>
+<rect x="310.4" y="54" width="39.2" height="98.6" rx="3" fill="#222"/>
+<rect x="380.4" y="54" width="39.2" height="98.6" rx="3" fill="#222"/>
+<rect x="520.4" y="54" width="39.2" height="98.6" rx="3" fill="#222"/>
+<rect x="590.4" y="54" width="39.2" height="98.6" rx="3" fill="#222"/>
+<path d="M156 44v-10h68v10" fill="none" stroke="#c8517f" stroke-width="3"/><text x="190" y="25" text-anchor="middle" fill="#c8517f" font-weight="bold">neighbors</text>
+<path d="M436 44v-10h68v10" fill="none" stroke="#c8517f" stroke-width="3"/><text x="470" y="25" text-anchor="middle" fill="#c8517f" font-weight="bold">neighbors</text>
+</svg>

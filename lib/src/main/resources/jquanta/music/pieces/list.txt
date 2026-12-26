@@ -9,5 +9,6 @@ folk/traditional/farmer_in_the_dell
 folk/traditional/frere_jacques
 folk/traditional/lightly_row
 folk/traditional/loch_lomond
+folk/traditional/sakura
 folk/traditional/twinkle
 folk/traditional/yankee_doodle
