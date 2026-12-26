@@ -15,6 +15,7 @@ Not released yet.
 - [Sad in tiny steps](https://jquanta.dev/music/exercises/docs/level-3/3_tiny_steps/tiny_steps.html): follow the chords of a famous prelude by Chopin, do an experiment about sad music, and find one of 3 billion slides
 - [Two hands that disagree](https://jquanta.dev/music/exercises/docs/level-1/4_two_hands/two_hands.html): the rhythm 3 against 2. Why is it so hard to tap, and what do you hear if it goes very fast?
 - [Twelve bars](https://jquanta.dev/music/exercises/docs/level-1/5_twelve_bars/twelve_bars.html): build a small blues band, and play a solo with five notes
+- [From a whisper to a storm](https://jquanta.dev/music/exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.html): build up the Allegretto from Beethoven's Seventh, voice by voice, until the whole orchestra plays
 - [The song machine](https://jquanta.dev/music/exercises/docs/level-3/4_song_machine/song_machine.html): a program learns from eight old folk songs, and invents new ones
 
 ### The pages

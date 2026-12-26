@@ -9,6 +9,7 @@
 | [Three violins, one melody](exercises/docs/level-1/3_three_violins/three_violins.md) | 1 | How can three violins play the same melody at different times, and still fit? |
 | [Two hands that disagree](exercises/docs/level-1/4_two_hands/two_hands.md) | 1 | Three taps with one hand, two with the other. Each hand is easy, so why is it so hard together? |
 | [Twelve bars](exercises/docs/level-1/5_twelve_bars/twelve_bars.md) | 1 | Somebody says "a blues in C", and the whole band starts. How does everybody know what to play? |
+| [From a whisper to a storm](exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.md) | 1 | Beethoven uses the same tune again and again. How can it grow from a few soft strings to a whole orchestra? |
 | [The chord that wants to go home](exercises/docs/level-2/1_going_home/going_home.md) | 2 | How can a chord make you wait for the end? |
 | [A walk over Euler's map](exercises/docs/level-2/2_eulers_map/eulers_map.md) | 2 | How do you go to another key, without a bump? |
 | [Why 12 keys?](exercises/docs/level-2/3_twelve_keys/twelve_keys.md) | 2 | Why do the notes start again after 12 keys, and not after 10 or 20? |
