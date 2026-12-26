@@ -53,6 +53,7 @@ Not released yet.
 ### Uses
 
 - JQuanta Common 0.6.0, for the sheet music, and for loud and soft.
+- You no longer need to install Maven. `./mvnw test`, or `.\mvnw test` on Windows, gets it for you and checks that everything works.
 
 ## 0.1.0 (25 December 2026)
 
