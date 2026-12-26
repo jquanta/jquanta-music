@@ -374,7 +374,7 @@ And the tune itself? It stays the same. So you always know where you are, and yo
 
 ## Where this comes from
 
-- **The notes:** the first printed edition of [all works of Beethoven, on IMSLP](https://imslp.org/wiki/Symphony_No.7,_Op.92_(Beethoven,_Ludwig_van)), a library of free scores, and the score of [Mutopia](https://www.mutopiaproject.org/cgibin/make-table.cgi?searchingfor=beethoven+op.+92).
+- **The notes:** the printed book of 1863, on [IMSLP](https://imslp.org/wiki/Symphony_No.7,_Op.92_(Beethoven,_Ludwig_van)), a library of free scores, and the typed copy of [Mutopia](https://www.mutopiaproject.org/cgibin/make-table.cgi?searchingfor=beethoven+op.+92).
 - **The first concert, and how long it lasts:** Wikipedia, [Symphony No. 7](https://en.wikipedia.org/wiki/Symphony_No._7_(Beethoven)).
 - **The film:** Wikipedia, [The King's Speech (soundtrack)](https://en.wikipedia.org/wiki/The_King%27s_Speech_(soundtrack)).
 
