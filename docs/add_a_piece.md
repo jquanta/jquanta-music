@@ -61,7 +61,7 @@ If you forget something, the tests tell you.
 |---|---|---|
 | `T:` | The title | `T:Prelude in C` |
 | `C:` | The composer, or `Traditional` | `C:Johann Sebastian Bach` |
-| `%%year` | The year when it was finished or first printed. For a folk song, nobody knows that: take the year of the book with your notes | `%%year 1722` |
+| `%%year` | The year when it was finished or first printed. For a folk song or a very old piece, nobody knows that: take the year of a book that has it | `%%year 1722` |
 | `%%genre` | The kind of music, the same as the folder | `%%genre classical` |
 | `S:` | Where the notes come from | `S:The first edition` |
 | `Z:` | Who typed them | `Z:Your name` |

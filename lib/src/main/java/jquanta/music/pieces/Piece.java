@@ -11,7 +11,7 @@ import jquanta.music.Scale;
 ///
 /// @param title          its name
 /// @param composer       who made it, or "Traditional" if nobody knows
-/// @param year           the year in which it was finished or first printed. For a folk song: the year of the book
+/// @param year           the year in which it was finished or first printed. For a folk song or a very old piece: the year of a book that has it
 /// @param genre          the kind of music, in small letters, such as "classical" or "folk"
 /// @param source         where the notes come from
 /// @param beatsPerMinute how fast it goes
