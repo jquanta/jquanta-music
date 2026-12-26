@@ -1,6 +1,7 @@
 package jquanta.music.pieces;
 
 import java.util.List;
+import java.util.stream.Collectors;
 import jquanta.music.Scale;
 
 /// A piece of music, with everything that you need to play it.
@@ -37,6 +38,15 @@ public record Piece(String title, String composer, int year, String genre, Strin
     /// How many bars it has. An upbeat doesn't count.
     public int bars() {
         return (int) Math.ceil((beats() - upbeat) / meter.beats());
+    }
+
+    /// The voice with this name, such as "Viola".
+    ///
+    /// @throws IllegalArgumentException if there is no such voice. The message has the names that you can choose from
+    public Voice voice(String name) {
+        return voices.stream().filter(voice -> voice.name().equalsIgnoreCase(name.strip())).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("There is no voice with the name \"" + name + "\". Choose one of "
+                        + voices.stream().map(Voice::name).collect(Collectors.joining(", ")) + "."));
     }
 
     /// What a voice starts to play in one bar.
