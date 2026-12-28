@@ -22,6 +22,7 @@ Not released yet.
 
 ### The pages
 
+- [For teachers](https://jquanta.dev/music/docs/for_teachers.html) shows which topics the exercises cover, and which ones are not there yet. What is the same for every subject moved to [For teachers and parents](https://jquanta.dev/docs/for_teachers.html).
 - [The homepage](https://jquanta.dev/music/#time) has a history of music now, from 1100 until today: eight ideas that changed what you hear, with the people who used them, and why we chose them. You can play eleven pieces right there, from Hildegard von Bingen to Scott Joplin, and listen for one idea. The exercises are also grouped by what you want to know, and the parts for programmers are at the end.
 - [What do you learn with music?](https://jquanta.dev/music/docs/learning.html): the goal, four moments to learn from, and the ideas that the exercises are about.
 - [Add a piece](https://jquanta.dev/music/docs/add_a_piece.html): how to add a piece of your own, as one text file.
