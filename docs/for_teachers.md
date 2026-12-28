@@ -2,9 +2,16 @@
 
 **Seventeen exercises in which students discover how music works, by listening, looking and programming. This page helps you choose one, prepare it and discuss it.**
 
-**Read first:** [For teachers](https://jquanta.dev/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
+**Read first:** [For teachers and parents](https://jquanta.dev/docs/for_teachers.html) has everything that is the same for every subject: how you can help, how to install it, and what the three levels mean.
 
-**On this page:** [What is different in music](#what-is-different-in-music) · [Choose an exercise](#choose-an-exercise) · [Do it for real](#do-it-for-real) · [Questions to discuss](#questions-to-discuss) · [Solutions and tests](#solutions-and-tests)
+**On this page:** [Where to start](#where-to-start) · [What is different in music](#what-is-different-in-music) · [What it covers](#what-it-covers) · [Choose an exercise](#choose-an-exercise) · [Do it for real](#do-it-for-real) · [Questions to discuss](#questions-to-discuss) · [Solutions and tests](#solutions-and-tests)
+
+## Where to start
+
+- **They don't want to program:** choose Four chords, From a whisper to a storm or Cherry blossoms. The program works already, and students only change a few words in it.
+- **They are new to Java:** begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Four chords, and then its extra page, [Build the four chords yourself](../exercises/docs/level-1/1_four_chords/build_the_chords.md): it starts with an empty file, but the page helps with every step. [Making your own music](../exercises/docs/making_music.md) has small programs that are complete.
+
+**The maths:** most exercises only need counting. Some use chance and percentages, and Why 12 keys? uses powers and logarithms.
 
 ## What is different in music
 
@@ -17,6 +24,21 @@
 **You need sound.** Give every student headphones, or one pair for two. Without them, a class with thirty different songs is hard to work in. The computer needs no other software: the sounds are in Java already.
 
 **There are two kinds of answers.** That four chords fit in one scale is a fact, and a program can prove it. That they are beautiful is something that people decide, and not everybody decides the same. Every page tells which is which, under *How sure is this?*
+
+## What it covers
+
+Curricula for music differ a lot, so this table follows the parts that music is made of. [What do you learn with music?](learning.md) sorts the same exercises by idea.
+
+| Topic | Exercises | In the library |
+|---|---|---|
+| Chords and harmony | [Four chords](../exercises/docs/level-1/1_four_chords/four_chords.md), [The chord that wants to go home](../exercises/docs/level-2/1_going_home/going_home.md), [A walk over Euler's map](../exercises/docs/level-2/2_eulers_map/eulers_map.md), [Four voices, like Bach](../exercises/docs/level-3/1_four_voices/four_voices.md), [Sad in tiny steps](../exercises/docs/level-3/3_tiny_steps/tiny_steps.md) | `Chord`, `Progression`, `VoiceLeading` |
+| Scales, major and minor | [Bright or dark?](../exercises/docs/level-1/2_bright_or_dark/bright_or_dark.md), [Twelve bars](../exercises/docs/level-1/5_twelve_bars/twelve_bars.md), [Cherry blossoms](../exercises/docs/level-1/7_cherry_blossoms/cherry_blossoms.md) | `Scale`, `ScaleKind`, `Interval` |
+| Melody | [Cherry blossoms](../exercises/docs/level-1/7_cherry_blossoms/cherry_blossoms.md), [The song machine](../exercises/docs/level-3/4_song_machine/song_machine.md) | `Tune`, `Remix` |
+| Rhythm | [Two hands that disagree](../exercises/docs/level-1/4_two_hands/two_hands.md), [Twelve bars](../exercises/docs/level-1/5_twelve_bars/twelve_bars.md) | `Meter`, `TimedNotes` |
+| Voices together | [Three violins, one melody](../exercises/docs/level-1/3_three_violins/three_violins.md), [From a whisper to a storm](../exercises/docs/level-1/6_whisper_to_storm/whisper_to_storm.md), [Four voices, like Bach](../exercises/docs/level-3/1_four_voices/four_voices.md) | `Voice`, `Layers` |
+| How a piece is built | [One pattern, a whole piece](../exercises/docs/level-2/4_one_pattern/one_pattern.md), [How far can you get with four notes?](../exercises/docs/level-2/5_four_notes/four_notes.md), [Can dice write a waltz?](../exercises/docs/level-2/6_dice_waltz/dice_waltz.md) | `Arpeggio`, `Motif`, `Piece` |
+| Sound and tuning | [Why 12 keys?](../exercises/docs/level-2/3_twelve_keys/twelve_keys.md), [Why do some chords clash?](../exercises/docs/level-3/2_why_clash/why_clash.md) |  |
+| **Not yet** | Playing an instrument, singing from sheet music, recording and mixing, music with other tones than those of a piano, most music from outside Europe and America |  |
 
 ## Choose an exercise
 
@@ -53,10 +75,6 @@ Short on time? After the step in the last column, students have the answer to th
 | [2. Why do some chords clash?](../exercises/docs/level-3/2_why_clash/why_clash.md) | Consonance and dissonance, overtones | `record`, going through pairs, charts | Step 3 |
 | [3. Sad in tiny steps](../exercises/docs/level-3/3_tiny_steps/tiny_steps.md) | Chords that slide in half steps, music and feelings | A method as a parameter, an experiment, recursion with a memory | Step 3 |
 | [4. The song machine](../exercises/docs/level-3/4_song_machine/song_machine.md) | Melodies, upbeats, songs with a plan | Maps with lists as keys, records, chance, learning from examples | Step 3 |
-
-**They don't want to program:** choose Four chords, From a whisper to a storm or Cherry blossoms. The program works already, and students only change a few words in it.
-
-**They are new to Java:** begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Four chords, and then its extra page, [Build the four chords yourself](../exercises/docs/level-1/1_four_chords/build_the_chords.md): it starts with an empty file, but the page helps with every step. [Making your own music](../exercises/docs/making_music.md) has small programs that are complete.
 
 **Do these first:** it helps to do
 
@@ -126,10 +144,6 @@ Two hands that disagree, Why 12 keys? and Why do some chords clash? also fit in 
 
 ## Solutions and tests
 
-The complete programs are on a separate branch on GitHub, with the name `solutions`.
+The complete programs are on the branch `solutions`: [see the solutions](https://github.com/jquanta/jquanta-music/tree/solutions/exercises/src/main/java/jquanta/music/exercises), in a folder for each level, [see their tests](https://github.com/jquanta/jquanta-music/tree/solutions/exercises/src/test/java/jquanta/music/exercises), or [download everything](https://github.com/jquanta/jquanta-music/archive/refs/heads/solutions.zip) to run them yourself.
 
-- [See the solutions](https://github.com/jquanta/jquanta-music/tree/solutions/exercises/src/main/java/jquanta/music/exercises), in a folder for each level
-- [See their tests](https://github.com/jquanta/jquanta-music/tree/solutions/exercises/src/test/java/jquanta/music/exercises)
-- [Download everything with the solutions](https://github.com/jquanta/jquanta-music/archive/refs/heads/solutions.zip), to run them yourself
-
-The tests only fit our own programs, because students choose their own names for methods.
+There are no tests for students, because they choose their own names for methods. The tests of the solutions only fit our own programs.
