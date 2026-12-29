@@ -2,9 +2,9 @@
 
 Every version of JQuanta Music, newest first. The version on top, with "Not released yet", is the one that is being made: add a line there for every change that you notice when you use it. Start a version with one sentence that sums it up: the page Development shows it on the line of that version.
 
-## 0.2.0
+## 0.2.0 (29 December 2026)
 
-Not released yet.
+Ten new exercises, and whole pieces of music that you can hear, see and change.
 
 ### The exercises
 
