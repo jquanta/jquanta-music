@@ -188,9 +188,9 @@ is called the <strong>bass</strong>. It has only eight notes, and plays
 them again and again, 28 times.</p>
 <p>Work in
 <code>exercises/src/main/java/jquanta/music/exercises/level1/ThreeViolins.java</code>.
-The notes are in <code>BASS</code>. Every number is a key on the piano,
-and every note lasts one beat. Put this in <code>main</code>, and run
-it:</p>
+The notes are in <a href="https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level1/ThreeViolins.java#L11"><code>BASS</code></a>.
+Every number is a key on the piano, and every note lasts one beat. Put
+this in <code>main</code>, and run it:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>SimpleSound sound <span class="op">=</span> <span class="kw">new</span> <span class="fu">SimpleSound</span><span class="op">(</span><span class="bu">Instrument</span><span class="op">.</span><span class="fu">STRINGS</span><span class="op">,</span> <span class="dv">60</span><span class="op">);</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">8</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    sound<span class="op">.</span><span class="fu">addAt</span><span class="op">(</span>i<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> BASS<span class="op">[</span>i<span class="op">]);</span></span>
@@ -220,9 +220,10 @@ weddings.</p>
 </details>
 
 <h2 id="step-2-one-violin">Step 2: one violin</h2>
-<p>The start of the melody is in <code>MELODY</code>. It has four parts,
-and each part lasts 8 beats. The first two parts have 8 notes. The last
-two have 16 notes in the same time, so they are twice as fast.</p>
+<p>The start of the melody is in <a href="https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level1/ThreeViolins.java#L14-L19"><code>MELODY</code></a>.
+It has four parts, and each part lasts 8 beats. The first two parts have
+8 notes. The last two have 16 notes in the same time, so they are twice
+as fast.</p>
 <p>Finish <code>addViolin</code>. It gets the sound and the beat where
 the violin starts, and adds all four parts. Then let one violin start at
 beat 8, together with your bass.</p>
@@ -291,10 +292,10 @@ that moves along</a>, so you can see the violins follow each other</li>
 <p>At the same moment, three violins play three different parts of the
 melody. Why does that sound good?</p>
 <p>Each note of the bass has a <strong>chord</strong>: three notes that
-sound good together, just like in <a href="../1_four_chords/four_chords.html">Four chords</a>. They are in
-<code>CHORDS</code>. The first one has the keys 62, 66 and 69. So on the
-first beat of the bass, a violin fits if it plays one of these notes. A
-higher or lower octave is fine too.</p>
+sound good together, just like in <a href="../1_four_chords/four_chords.html">Four chords</a>. They are in <a href="https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level1/ThreeViolins.java#L22-L25"><code>CHORDS</code></a>.
+The first one has the keys 62, 66 and 69. So on the first beat of the
+bass, a violin fits if it plays one of these notes. A higher or lower
+octave is fine too.</p>
 <p>Finish <code>fits</code>. Then count for each of the four parts: how
 many notes fit in the chord of their beat?</p>
 <details>

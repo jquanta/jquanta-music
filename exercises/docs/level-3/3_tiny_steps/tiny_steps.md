@@ -20,7 +20,7 @@ Guess first, and write it down. What makes it sound sad: the melody, the chords,
 
 ## Step 1: the melody
 
-Work in `exercises/src/main/java/jquanta/music/exercises/level3/TinySteps.java`. The piece is already there, as `PRELUDE`. It has two voices, the right hand with the melody and the left hand with the chords. One bar has 2 beats, and `PRELUDE.bar(voice, 1)` gives you what one voice plays in bar 1.
+Work in `exercises/src/main/java/jquanta/music/exercises/level3/TinySteps.java`. The piece is already there, as [`PRELUDE`](https://github.com/jquanta/jquanta-music/blob/master/lib/src/main/resources/jquanta/music/pieces/classical/chopin/prelude_e_minor.abc). It has two voices, the right hand with the melody and the left hand with the chords. One bar has 2 beats, and `PRELUDE.bar(voice, 1)` gives you what one voice plays in bar 1.
 
 How many beats does each piano key sound in the melody, in bars 1 to 4?
 

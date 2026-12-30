@@ -6,6 +6,10 @@ Every version of JQuanta Music, newest first. The version on top, with "Not rele
 
 Not released yet.
 
+### The exercises
+
+- On many exercise pages, the names of data and of ready-made code are links now. One click shows you the numbers or the code on GitHub.
+
 ## 0.2.0 (29 December 2026)
 
 Ten new exercises, and whole pieces of music that you can hear, see and change.

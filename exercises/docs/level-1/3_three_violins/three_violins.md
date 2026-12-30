@@ -19,7 +19,7 @@ Guess first, and write it down. The second violin starts 8 beats after the first
 
 Below the violins, there is a low instrument, such as a cello. This is called the **bass**. It has only eight notes, and plays them again and again, 28 times.
 
-Work in `exercises/src/main/java/jquanta/music/exercises/level1/ThreeViolins.java`. The notes are in `BASS`. Every number is a key on the piano, and every note lasts one beat. Put this in `main`, and run it:
+Work in `exercises/src/main/java/jquanta/music/exercises/level1/ThreeViolins.java`. The notes are in [`BASS`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level1/ThreeViolins.java#L11). Every number is a key on the piano, and every note lasts one beat. Put this in `main`, and run it:
 
 ```java
 SimpleSound sound = new SimpleSound(Instrument.STRINGS, 60);
@@ -55,7 +55,7 @@ You may know these notes already. Many people hear them at weddings.
 
 ## Step 2: one violin
 
-The start of the melody is in `MELODY`. It has four parts, and each part lasts 8 beats. The first two parts have 8 notes. The last two have 16 notes in the same time, so they are twice as fast.
+The start of the melody is in [`MELODY`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level1/ThreeViolins.java#L14-L19). It has four parts, and each part lasts 8 beats. The first two parts have 8 notes. The last two have 16 notes in the same time, so they are twice as fast.
 
 Finish `addViolin`. It gets the sound and the beat where the violin starts, and adds all four parts. Then let one violin start at beat 8, together with your bass.
 
@@ -123,7 +123,7 @@ Do you want to hear it on real violins? These links go to YouTube:
 
 At the same moment, three violins play three different parts of the melody. Why does that sound good?
 
-Each note of the bass has a **chord**: three notes that sound good together, just like in [Four chords](../1_four_chords/four_chords.md). They are in `CHORDS`. The first one has the keys 62, 66 and 69. So on the first beat of the bass, a violin fits if it plays one of these notes. A higher or lower octave is fine too.
+Each note of the bass has a **chord**: three notes that sound good together, just like in [Four chords](../1_four_chords/four_chords.md). They are in [`CHORDS`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level1/ThreeViolins.java#L22-L25). The first one has the keys 62, 66 and 69. So on the first beat of the bass, a violin fits if it plays one of these notes. A higher or lower octave is fine too.
 
 Finish `fits`. Then count for each of the four parts: how many notes fit in the chord of their beat?
 

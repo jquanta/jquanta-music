@@ -17,7 +17,7 @@ Guess first, and write it down. Will it sound like a folk song, or like a cat on
 
 ## Step 1: the songs
 
-Work in `exercises/src/main/java/jquanta/music/exercises/level3/SongMachine.java`. The songs are already there, as `SONGS`. There are eight of them, such as *Twinkle, Twinkle, Little Star*, *Frère Jacques* and *Auld Lang Syne*.
+Work in `exercises/src/main/java/jquanta/music/exercises/level3/SongMachine.java`. The songs are already there, as [`SONGS`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level3/SongMachine.java#L13-L15). There are eight of them, such as *Twinkle, Twinkle, Little Star*, *Frère Jacques* and *Auld Lang Syne*.
 
 They are in different keys, and then you can't compare them. Move every song so that its home note becomes 60, the C in the middle of the piano. If a rest comes after a note, count it as a part of that note.
 

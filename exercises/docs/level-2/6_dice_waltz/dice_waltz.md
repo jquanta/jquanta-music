@@ -60,9 +60,9 @@ With `nextInt(11)`, every number comes equally often. Those are not two dice!
 
 ## Step 2: sixteen throws, one waltz
 
-`TABLE` has one row for each throw and one column for each place in the waltz. The first row is for a 2, and the last one for a 12. Finish `compose`: throw the dice for all 16 places, and look up the bars.
+[`TABLE`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level2/DiceWaltz.java#L25-L36) has one row for each throw and one column for each place in the waltz. The first row is for a 2, and the last one for a 12. Finish `compose`: throw the dice for all 16 places, and look up the bars.
 
-Now you need the sound. `BARS` is one long piece with all 176 bars, for the right hand and the left hand. `BARS.bar(hand, 96)` gives you what one hand plays in bar 96. Finish `addBar`, and play your waltz.
+Now you need the sound. [`BARS`](https://github.com/jquanta/jquanta-music/blob/master/lib/src/main/resources/jquanta/music/pieces/classical/unknown/dice_waltz.abc) is one long piece with all 176 bars, for the right hand and the left hand. `BARS.bar(hand, 96)` gives you what one hand plays in bar 96. Finish `addBar`, and play your waltz.
 
 Play five of them, or ten. Do they sound good? Do they sound different?
 
