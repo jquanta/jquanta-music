@@ -180,8 +180,8 @@ follows the other one, or they both stop. Musicians call this <strong>3
 against 2</strong>. Pianists practice it a lot. And in much of the music
 of West Africa, it&#39;s one of the most important rhythms.</p>
 <p>Your computer has no trouble with it at all. So let it teach you.</p>
-<p>Guess first, and write it down. What is harder: 4 against 8, or 4
-against 5?</p>
+<p><strong>Guess first:</strong> What is harder to tap: <strong>4
+against 8</strong>, or <strong>4 against 5</strong>?</p>
 <h2 id="step-1-one-hand">Step 1: one hand</h2>
 <p>Work in
 <code>exercises/src/main/java/jquanta/music/exercises/level1/TwoHands.java</code>.
@@ -203,7 +203,7 @@ the right hand. Then try 2 notes with the left hand.</p>
 
 <p><code>sound.addAt(1.5, 0.5, 76)</code> plays the key 76. It starts at
 beat 1.5, and lasts half a beat.</p>
-<p>With 3 notes in a round, each note lasts 1/3 of a beat. So the notes
+<p>With 3 notes in a round, each note lasts 1/3 of a beat. The notes
 start at 0, 1/3, 2/3, 1, and so on.</p>
 <p>Do all notes of a round come at the same time? Then you have used
 <code>1 / 3</code>. For Java, that&#39;s 0! With whole numbers, it throws
@@ -418,8 +418,9 @@ the top.</p>
 </table>
 <p>A big number isn&#39;t always hard. 8 against 4 is easy: every note of
 the slow hand comes together with a note of the fast hand. But 5 against
-4 needs 20 steps, and after the first note, the hands never meet until
-the next round.</p>
+4 needs 20 steps. After the first note, the hands don&#39;t meet until the
+next round. So for most people, <strong>4 against 5</strong> is
+harder.</p>
 <p>In mathematics, this smallest number is called the <strong>least
 common multiple</strong>.</p>
 </details>
@@ -444,8 +445,8 @@ the left hand 220 times. How would that sound?</p>
 <summary>The answer</summary>
 
 <p>You don&#39;t hear a rhythm anymore. You hear two <strong>tones</strong>!
-A tone is nothing else than something that repeats very fast. Above
-about 20 times in a second, your ear makes a tone of it.</p>
+A tone is just something that repeats very fast. Above about 20 times in
+a second, your ear makes a tone of it.</p>
 <p>On the piano, the key 57 vibrates 220 times in a second, and the key
 64 almost exactly 330 times. Listen to them together:</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>SimpleSound fifth <span class="op">=</span> <span class="kw">new</span> <span class="fu">SimpleSound</span><span class="op">(</span><span class="bu">Instrument</span><span class="op">.</span><span class="fu">STRINGS</span><span class="op">,</span> <span class="dv">60</span><span class="op">);</span></span>
@@ -505,44 +506,63 @@ easier.</li>
 
 <h2 id="how-sure-is-this">How sure is this?</h2>
 <ul>
-<li><strong>The counting is certain.</strong> You can check every pair
-with a pencil.</li>
-<li><strong>What is hard, is not.</strong> Fewer steps are often easier,
-but there is no exact rule. It depends on the speed, on your practice,
-and on the music that you know.</li>
-<li><strong>It&#39;s not hard for everybody.</strong> Arthur Jones studied
-the music of Africa. He wrote in 1959 that if you grow up with 3 against
-2, it&#39;s just as normal as tapping together. So a part of &quot;hard&quot; is only
-&quot;new&quot;.</li>
-<li><strong>The piano is a tiny bit off.</strong> The key 64 vibrates
-329.6 times in a second, and not 330. <a href="../../level-2/3_twelve_keys/twelve_keys.html">Why 12 keys?</a> is
+<li><strong>Exact:</strong> the steps and the sounds of every pair. You
+can check them with a pencil.</li>
+<li><strong>From real sources:</strong> the experiment with two tones,
+and that you hear a tone from about 20 times in a second.</li>
+<li><strong>From real sources:</strong> it&#39;s not hard for everybody.
+Arthur Jones studied the music of Africa. He wrote in 1959 that if you
+grow up with 3 against 2, it&#39;s just as normal as tapping together. So a
+part of &quot;hard&quot; is only &quot;new&quot;.</li>
+<li><strong>Our choice:</strong> we use the number of steps to say how
+hard a pair is. Fewer steps are often easier, but it&#39;s not an exact
+rule.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li>Your speed, your practice, and the music that you know. They matter
+a lot.</li>
+<li>The piano is a tiny bit off. The key 64 vibrates 329.6 times in a
+second, and not 330. <a href="../../level-2/3_twelve_keys/twelve_keys.html">Why 12 keys?</a> is
 about that.</li>
 </ul>
+<p>So the counting is right for everybody. How hard it is for
+<em>you</em>, only your own hands can tell.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
-<ul>
-<li><strong>Learn it.</strong> Use your program as a teacher. Start with
-20 rounds per minute. Which speed can you reach today? And
-tomorrow?</li>
-<li><strong>Three hands.</strong> Ask a friend, and tap 4 against 5
-against 6. How many steps do you need? Then listen to it as tones: the
-keys 57, 61 and 64.</li>
-<li><strong>A rule.</strong> Count for a few pairs how often the hands
-meet in one round. What do you get if you multiply that by the number of
-steps?</li>
-</ul>
+<p><strong>Learn it.</strong> Use your program as a teacher. Start with
+20 rounds per minute. Which speed can you reach today? And tomorrow?</p>
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><strong>Three hands:</strong> 60 steps. As a rhythm, it&#39;s a mess.
-But as tones, it&#39;s a major chord, the bright one of <a href="../2_bright_or_dark/bright_or_dark.html">Bright or dark?</a></li>
-<li><strong>A rule:</strong> you get the two numbers of notes,
-multiplied. For 6 against 4, the hands meet 2 times, and 2 × 12 = 24 = 6
-× 4. So if the hands meet only once, the number of steps is as large as
-it can be.</li>
-</ul>
+<p>Every person gets another number, so write yours down. This often
+helps: say the words of step 4 first, without tapping. Then tap with
+them. Only go faster when it goes well five rounds in a row. Is it a
+mess again? Then go back to the last speed that worked.</p>
 </details>
 
+<p><strong>Three hands.</strong> Ask a friend, and tap 4 against 5
+against 6. How many steps do you need? Then listen to it as tones: the
+keys 57, 61 and 64.</p>
+<details>
+<summary>The answer</summary>
+
+<p>60 steps. As a rhythm, it&#39;s a mess. But as tones, it&#39;s a major chord,
+the bright one of <a href="../2_bright_or_dark/bright_or_dark.html">Bright or dark?</a></p>
+</details>
+
+<p><strong>A rule.</strong> Count for a few pairs how often the hands
+meet in one round. What do you get if you multiply that by the number of
+steps?</p>
+<details>
+<summary>The answer</summary>
+
+<p>You get the two numbers of notes, multiplied. For 6 against 4, the
+hands meet 2 times, and 2 × 12 = 24 = 6 × 4. So if the hands meet only
+once, the number of steps is as large as it can be.</p>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>3 against 2, and the words to say with it:</strong>
@@ -554,8 +574,6 @@ range</a>.</li>
 <li><strong>The experiment:</strong> Stuart Klapp and others, <a href="https://pubmed.ncbi.nlm.nih.gov/2934510/">On marching to two
 different drummers</a>, 1985.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../5_twelve_bars/twelve_bars.html">Twelve bars</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>
 </body>

@@ -179,8 +179,10 @@ learn the piano play it.</p>
 surprises in the rhythm. For 32 bars, the hands do exactly the same
 thing. (A <strong>bar</strong> is a small piece of the music, here four
 beats.) So why doesn&#39;t it get boring?</p>
-<p>Guess first, and write it down. What changes, if the pattern stays
-the same?</p>
+<p><strong>Guess first:</strong> Some chords feel like rest. Other
+chords are tense: you want the music to go on. Where in the 32 bars are
+the most tense chords: <strong>at the start</strong>, <strong>in the
+middle</strong>, or <strong>in the last third</strong>?</p>
 <h2 id="step-1-five-notes-become-eight">Step 1: five notes become
 eight</h2>
 <p>Bach needs only five notes for a bar. Call them 1 to 5, from low to
@@ -358,8 +360,10 @@ after the first one, so that no pair counts twice.</p>
 </tr>
 </tbody>
 </table>
-<p>All other bars have 1 or 2. Look at the first four: 0, 1, 2, 0.
-That&#39;s a small wave: rest, tension, more tension, and rest again.</p>
+<p>The most tense bars are 23 and 28, both <strong>in the last
+third</strong>. All other bars have 1 or 2.</p>
+<p>Look at the first four: 0, 1, 2, 0. That&#39;s a small wave: rest,
+tension, more tension, and rest again.</p>
 <p>Now play bar 23 as one chord:
 <code>sound.add(4, 44, 53, 59, 60, 62)</code>. That&#39;s quite harsh, for a
 piece that sounds so sweet!</p>
@@ -433,53 +437,65 @@ two octaves, waits for eight bars, and comes home.</li>
 </details>
 
 <h2 id="how-sure-is-this">How sure is this?</h2>
-<p>The notes are facts. We compared two copies of the piece, typed by
-different people, and all 35 bars are the same. The tension is our own
-model, and it has weak points.</p>
 <ul>
-<li><strong>It counts, and doesn&#39;t listen.</strong> Two notes next to
-each other clash much more than two notes that are far apart. For our
-model, that&#39;s the same.</li>
-<li><strong>It sees no order.</strong> It says that bar 7 has no
-tension. But a chord also gets tension from what you heard before
-it.</li>
-<li><strong>It may fit by luck.</strong> We tried a few rules on this
-piece, and chose a simple one that shows the journey well. That&#39;s no
-proof. Does it also work for another piece? You have to try that to know
-it.</li>
-<li><strong>The speed is our choice.</strong> Pianists play this piece
-at very different speeds.</li>
+<li><strong>Exact:</strong> the clashes in every bar, and the lowest
+notes.</li>
+<li><strong>From real sources:</strong> the notes. We compared two
+copies of the piece, typed by different people, and all 35 bars are the
+same.</li>
+<li><strong>Our choice:</strong> what a clash is. We tried a few rules
+on this piece, and chose a simple one that shows the journey well. So it
+may fit by luck. Does it also work for another piece? You have to try
+that to know it.</li>
+<li><strong>Our choice:</strong> the speed. Pianists play this piece at
+very different speeds.</li>
 </ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li>How far apart the notes are. Two notes next to each other clash much
+more than two notes with octaves between them. For our model, that&#39;s the
+same.</li>
+<li>The order. Our model says that bar 7 has no tension. But a chord
+also gets tension from what you heard before it.</li>
+</ul>
+<p>So believe the two high peaks. Don&#39;t make too much of the difference
+between a bar with 1 clash and a bar with 2.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
-<ul>
-<li><strong>Copy and paste.</strong> Bach used one part of his piece
+<p><strong>Copy and paste.</strong> Bach used one part of his piece
 twice, but lower. Let the program find it: which bars are the same as an
-earlier one, if you move every note by the same number of keys?</li>
-<li><strong>The missing key.</strong> In bar 22, the lowest note is F♯.
-In bar 23, it is A♭. In between is one key that Bach doesn&#39;t play. Some
-old books have an extra bar there, with a G. Write a bar like that, and
-listen. Which one do you like better?</li>
-<li><strong>Your own pattern.</strong> Keep the notes of Bach, and
-change only the order in <code>pattern</code>. Is it still his
-piece?</li>
-</ul>
+earlier one, if you move every note by the same number of keys?</p>
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><strong>Copy and paste:</strong> bars 7 to 11 come back as bars 15
-to 19, and every note is 7 keys lower. Bar 19 is also the same as bar 1,
-one octave lower. So after 19 bars, you are home again, but deeper.</li>
-<li><strong>The missing key:</strong> the extra bar has the chord Cm
-with a G below it, for example <code>{43, 51, 55, 60, 63}</code>. The
-step from F♯ to G to A♭ is smoother. But a student of Bach copied the
-piece in 1725, and his copy doesn&#39;t have it. So it is probably not by
-Bach.</li>
-<li><strong>Your own pattern:</strong> there is no wrong answer. If you
-play it for somebody who knows the piece, you will find out.</li>
-</ul>
+<p>Bars 7 to 11 come back as bars 15 to 19, and every note is 7 keys
+lower. Bar 19 is also the same as bar 1, one octave lower. So after 19
+bars, you are home again, but deeper.</p>
 </details>
 
+<p><strong>The missing key.</strong> In bar 22, the lowest note is F♯.
+In bar 23, it is A♭. In between is one key that Bach doesn&#39;t play. Some
+old books have an extra bar there, with a G. Write a bar like that, and
+listen. Which one do you like better?</p>
+<details>
+<summary>The answer</summary>
+
+<p>The extra bar has the chord Cm with a G below it, for example
+<code>{43, 51, 55, 60, 63}</code>. The step from F♯ to G to A♭ is
+smoother. But a student of Bach copied the piece in 1725, and his copy
+doesn&#39;t have it. So it is probably not by Bach.</p>
+</details>
+
+<p><strong>Your own pattern.</strong> Keep the notes of Bach, and change
+only the order in <code>pattern</code>. Is it still his piece?</p>
+<details>
+<summary>The answer</summary>
+
+<p>There is no wrong answer. If you play it for somebody who knows the
+piece, you will find out.</p>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The notes:</strong> the scores of <a href="https://www.mutopiaproject.org/cgibin/make-table.cgi?searchingfor=BWV+846">Mutopia</a>
@@ -490,8 +506,6 @@ Well-Tempered Clavier</a>.</li>
 <li><strong>The extra bar:</strong> Wikipedia, <a href="https://en.wikipedia.org/wiki/Prelude_and_Fugue_in_C_major,_BWV_846">Prelude
 and Fugue in C major, BWV 846</a>.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../5_four_notes/four_notes.html">How
 far can you get with four notes?</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>

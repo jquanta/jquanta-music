@@ -61,4 +61,11 @@ public class BrightOrDarkTest {
         }
         assertEquals(1_074, lucky, 150);
     }
+
+    /** The extra challenge: the last line uses only the notes 1 and 5, and they are the same in both scales. */
+    @Test
+    public void testTheLastLineIsNotBrightOrDark() {
+        assertEquals(MAJOR.get(0), MINOR.get(0));
+        assertEquals(MAJOR.get(4), MINOR.get(4));
+    }
 }

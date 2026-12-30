@@ -178,8 +178,10 @@ together. That is a <strong>fifth</strong>. People knew this more than
 2000 years ago.</p>
 <p>So you want a piano with perfect octaves <em>and</em> perfect fifths.
 That can&#39;t be hard, can it?</p>
-<p>Guess first, and write it down. Start at the lowest C, and go up in
-fifths. After how many fifths are you at a C again?</p>
+<p><strong>Guess first:</strong> You go up in pure fifths, from one note
+to the next. When do you land <em>exactly</em> on an octave:
+<strong>after 12 fifths</strong>, <strong>after many more
+fifths</strong>, or <strong>never</strong>?</p>
 <h2 id="step-1-up-the-stairs">Step 1: up the stairs</h2>
 <p>On a piano, a fifth is 7 keys, and an octave is 12 keys. Work in
 <code>exercises/src/main/java/jquanta/music/exercises/level2/TwelveKeys.java</code>.</p>
@@ -317,8 +319,9 @@ scale.</p>
 one place, that one fifth sounds terrible. In the past, people really
 had such a fifth on their instruments. They called it the <em>wolf</em>,
 because it howled.</p>
-<p>Today, we share the miss: all keys get the same step. So every fifth
-is a tiny bit too small, and none of them howls.</p>
+<p>Today, we share the miss: the step from each key to the next is the
+same. So every fifth is a tiny bit too small, and none of them
+howls.</p>
 <p>Now you can try every number of keys. Say an octave has
 <code>keys</code> equal steps, of <code>1200.0 / keys</code> cents. How
 far is the best key from a pure fifth? Make a chart for 5 to 55 keys. Do
@@ -402,46 +405,96 @@ in every octave. Try to play that with ten fingers!</li>
 </details>
 
 <h2 id="how-sure-is-this">How sure is this?</h2>
-<p>The proof and the numbers are certain. But nobody ever sat down and
-<em>chose</em> 12 with a calculation like this. It grew slowly, because
-people tuned their instruments by ear.</p>
 <ul>
-<li><strong>There is a price.</strong> Look at the major third: it is
-13.7 cents too high on every piano. Choirs often sing it lower, and that
-sounds calmer.</li>
-<li><strong>Other numbers work too.</strong> Christiaan Huygens, a Dutch
-scientist, wrote about 31 keys in 1691. In Amsterdam there is an organ
-that has them. With 31 keys, the third is almost perfect.</li>
-<li><strong>Not all music starts with the fifth.</strong> Arabic and
-Turkish music use steps between our keys. The gongs of a gamelan, from
-Indonesia, have steps that don&#39;t fit on a piano at all.</li>
+<li><strong>Exact:</strong> the proof, and all numbers in the
+tables.</li>
+<li><strong>From real sources:</strong> other numbers work too.
+Christiaan Huygens, a Dutch scientist, wrote about 31 keys in 1691. In
+Amsterdam there is an organ that has them. With 31 keys, the third is
+almost perfect.</li>
+<li><strong>Our choice:</strong> we only look at the fifth and the major
+third. If you find other steps more important, you get other
+numbers.</li>
 </ul>
-<p>Your program can&#39;t let you hear pure fifths. The sound of
-<code>SimpleSound</code> has 12 equal keys, just like a piano.</p>
+<p><strong>Left out:</strong></p>
+<ul>
+<li>How it really went. Nobody ever sat down and <em>chose</em> 12 with
+a calculation like this. It grew slowly, because people tuned their
+instruments by ear.</li>
+<li>The price. The major third is 13.7 cents too high on every piano.
+Choirs often sing it lower, and that sounds calmer.</li>
+<li>Music that doesn&#39;t start with the fifth. Arabic and Turkish music
+use steps between our keys. The gongs of a gamelan, from Indonesia, have
+steps that don&#39;t fit on a piano at all.</li>
+<li>The sound of pure fifths. <code>SimpleSound</code> has 12 equal
+keys, just like a piano.</li>
+</ul>
+<p>So the calculation shows why 12 works so well. It doesn&#39;t show that
+it had to be 12.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
-<ul>
-<li><strong>Exactly.</strong> How big is the miss after 12 fifths, as a
-fraction? Use <code>Fraction</code> from JQuanta Common.</li>
-<li><strong>For the third.</strong> Which number of keys, up to 60, has
-the best major third? And which one is good for both? Decide yourself
-what &quot;good for both&quot; means.</li>
-<li><strong>Your own beautiful step.</strong> The minor third is 6/5
-times as fast. Add it to your chart. Does your choice change?</li>
-</ul>
+<p><strong>Exactly.</strong> How big is the miss after 12 fifths, as a
+fraction? Use <code>Fraction</code> from JQuanta Common.</p>
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><strong>Exactly:</strong> 531441/524288. The top is 3 to the power
-12, and the bottom is 2 to the power 19. It&#39;s called the Pythagorean
-comma.</li>
-<li><strong>For the third:</strong> 59 keys have the best third, but
-their fifth is bad. If you add up both misses, 53 is the best one up to
-60. Do you want fewer than 50 keys? Then 34 and 31 are almost equally
-good.</li>
-</ul>
+<p>531441/524288. The top is 3 to the power 12, and the bottom is 2 to
+the power 19. It&#39;s called the Pythagorean comma.</p>
 </details>
 
+<p><strong>For the third.</strong> Which number of keys, up to 60, has
+the best major third? And which one is good for both? Decide yourself
+what &quot;good for both&quot; means.</p>
+<details>
+<summary>The answer</summary>
+
+<p>59 keys have the best third, but their fifth is bad. If you add up
+both misses, 53 is the best one up to 60. Do you want fewer than 50
+keys? Then 34 and 31 are almost equally good.</p>
+</details>
+
+<p><strong>Your own beautiful step.</strong> The minor third is 6/5
+times as fast. Add it to your chart. Does your choice change?</p>
+<details>
+<summary>The answer</summary>
+
+<p>Not much. Add up the three misses, and look at every number from 12
+up that is better than all numbers before it:</p>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>All three misses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>31.3</td>
+</tr>
+<tr>
+<td>19</td>
+<td>14.7</td>
+</tr>
+<tr>
+<td>31</td>
+<td>11.9</td>
+</tr>
+<tr>
+<td>34</td>
+<td>7.9</td>
+</tr>
+<tr>
+<td>53</td>
+<td>2.8</td>
+</tr>
+</tbody>
+</table>
+<p>With 19 keys, the minor third is almost perfect. But 12 is still the
+best one for a small keyboard.</p>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The miss:</strong> Wikipedia explains the <a href="https://en.wikipedia.org/wiki/Pythagorean_comma">Pythagorean
@@ -449,8 +502,6 @@ comma</a>, and the <a href="https://en.wikipedia.org/wiki/Wolf_interval">wolf</a
 <li><strong>31 keys:</strong> Wikipedia tells you about <a href="https://en.wikipedia.org/wiki/31_equal_temperament">31 equal
 temperament</a>, Huygens, and the organ in Amsterdam.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../4_one_pattern/one_pattern.html">One pattern, a whole
 piece</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>

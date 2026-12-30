@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.BiPredicate;
+import java.util.function.Function;
+import java.util.function.ToIntBiFunction;
 
 import jquanta.common.sound.Instrument;
 import jquanta.music.Chord;
@@ -54,6 +56,8 @@ public class FourVoices {
         int[] melody = {67, 69, 69, 69, 71, 72, 72, 71, 72, 69, 71, 72};
         System.out.println("With a melody: " + movement(best(ROW.chords(), (i, voicing) -> voicing.soprano() == melody[i]))
                 + " keys");
+        System.out.println("With any note in the bass: " + movement(freeBass(ROW.chords())) + " keys");
+        System.out.println("With a nicer alto: " + movement(nicerAlto(ROW.chords(), 3)) + " keys");
 
         ChordAnimation music = new ChordAnimation("Four voices", KEY, 80);
         music.setInstrument(Instrument.STRINGS);
@@ -65,13 +69,18 @@ public class FourVoices {
 
     /** All ways to give the notes of this chord to four voices, with its root in the lowest one. */
     static List<Voicing> voicings(Chord chord) {
+        return anyBass(chord).stream().filter(voicing -> voicing.bass() % OCTAVE == chord.root().semitonesAboveC()).toList();
+    }
+
+    /** All ways to give the notes of this chord to four voices, with any of its notes in the lowest one. */
+    static List<Voicing> anyBass(Chord chord) {
         List<Voicing> all = new ArrayList<>();
         for (int bass : keys(chord, 0)) {
             for (int tenor : keys(chord, 1)) {
                 for (int alto : keys(chord, 2)) {
                     for (int soprano : keys(chord, 3)) {
                         Voicing voicing = new Voicing(bass, tenor, alto, soprano);
-                        if (bass % OCTAVE == chord.root().semitonesAboveC() && isGood(voicing, chord)) {
+                        if (isGood(voicing, chord)) {
                             all.add(voicing);
                         }
                     }
@@ -194,21 +203,37 @@ public class FourVoices {
      * @throws IllegalArgumentException if no row is allowed
      */
     static List<Voicing> best(List<Chord> chords, BiPredicate<Integer, Voicing> allowed) {
+        return best(chords, FourVoices::voicings, FourVoices::movement, allowed);
+    }
+
+    /** The extra challenge: the same without rule 3, so the bass can sing any note of the chord. */
+    static List<Voicing> freeBass(List<Chord> chords) {
+        return best(chords, FourVoices::anyBass, FourVoices::movement, (i, voicing) -> true);
+    }
+
+    /** The extra challenge: if the alto repeats its note, that costs as much as moving this number of keys. */
+    static List<Voicing> nicerAlto(List<Chord> chords, int extra) {
+        return best(chords, FourVoices::voicings, (from, to) -> movement(from, to) + (from.alto() == to.alto() ? extra : 0),
+                (i, voicing) -> true);
+    }
+
+    private static List<Voicing> best(List<Chord> chords, Function<Chord, List<Voicing>> ways,
+            ToIntBiFunction<Voicing, Voicing> cost, BiPredicate<Integer, Voicing> allowed) {
         List<Place> places = new ArrayList<>();
-        for (Voicing voicing : voicings(chords.getFirst())) {
+        for (Voicing voicing : ways.apply(chords.getFirst())) {
             if (allowed.test(0, voicing)) {
                 places.add(new Place(voicing, 0, null));
             }
         }
         for (int i = 1; i < chords.size(); i++) {
             List<Place> next = new ArrayList<>();
-            for (Voicing voicing : voicings(chords.get(i))) {
+            for (Voicing voicing : ways.apply(chords.get(i))) {
                 if (!allowed.test(i, voicing)) {
                     continue;
                 }
                 Place best = null;
                 for (Place place : places) {
-                    int moved = place.moved() + movement(place.voicing(), voicing);
+                    int moved = place.moved() + cost.applyAsInt(place.voicing(), voicing);
                     if (mayFollow(place.voicing(), voicing) && (best == null || moved < best.moved())) {
                         best = new Place(voicing, moved, place);
                     }

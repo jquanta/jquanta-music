@@ -180,13 +180,17 @@ who made the song. It&#39;s one of the first pieces that you learn on the
 13 strings.</p>
 <p>After this page, you can hear what holds a melody together, in this
 song and in others. And you can make one yourself.</p>
+<p><strong>Guess first:</strong> If a part of a song comes back, you
+have to learn it only once. How much of this song does a singer have to
+learn: <strong>all of it</strong>, <strong>a bit more than
+half</strong>, or <strong>less than a quarter</strong>?</p>
 <h2 id="step-1-hear">Step 1: hear</h2>
 <p>Run
 <code>exercises/src/main/java/jquanta/music/exercises/level1/CherryBlossoms.java</code>.
 You hear a singer and a koto, for almost a minute. We don&#39;t have a voice
 or a koto, so a guitar plays both. There is nothing to look at. That&#39;s
 on purpose: close your eyes.</p>
-<p>Guess first, and write it down. You will need your paper later.</p>
+<p>Write down what you think. You will need your paper later.</p>
 <ul>
 <li>Sing the first six notes. What do you notice?</li>
 <li>One part comes back right away. Can you raise a hand when it starts
@@ -245,7 +249,7 @@ whole <strong>plan</strong>.</p>
 
 <p><strong>A B B A C.</strong> In bars 11 and 12, the beginning comes
 back. Only the last two bars are new. So the singer has to learn 8 bars,
-and sings 14.</p>
+and sings 14. That&#39;s <strong>a bit more than half</strong>.</p>
 </details>
 
 <p>One more thing to see. Look at the five notes on a piano:</p>
@@ -257,46 +261,46 @@ gaps. Remember this for the next step.</p>
 <p>A melody is a few notes, how long they are, and their order. Which
 one makes it <em>Sakura</em>? You can find out. Change one thing, and
 listen if it&#39;s still the same song.</p>
-<p>Make this table on paper. Before you listen, write down your guess.
-Then give every version a number from 1 (never heard it before) to 10
-(yes, that&#39;s <em>Sakura</em>!).</p>
+<p>Make this table on paper. Before you listen, write down what you
+think. Then give every version a number from 1 (never heard it before)
+to 10 (yes, that&#39;s <em>Sakura</em>!).</p>
 <table>
 <thead>
 <tr>
 <th>Version</th>
-<th>What you run</th>
-<th>My guess</th>
-<th>My number</th>
+<th>In the code</th>
+<th>I think</th>
+<th>I hear</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>The real one</td>
-<td><code>play(TUNE);</code></td>
+<td><code>TUNE</code></td>
 <td></td>
 <td>10</td>
 </tr>
 <tr>
 <td>Two other notes</td>
-<td><code>play(Remix.otherNotes(…));</code></td>
+<td><code>otherNotes</code></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td>All notes just as long</td>
-<td><code>play(Remix.sameLengths(TUNE));</code></td>
+<td><code>sameLengths</code></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td>Another order</td>
-<td><code>play(Remix.mixedUp(TUNE));</code></td>
+<td><code>mixedUp</code></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td>Backwards</td>
-<td><code>play(Remix.backwards(TUNE));</code></td>
+<td><code>backwards</code></td>
 <td></td>
 <td></td>
 </tr>
@@ -449,73 +453,91 @@ do with them.</p>
 
 <h2 id="how-sure-is-this">How sure is this?</h2>
 <ul>
-<li><strong>The notes are facts.</strong> We took them from a Japanese
-book of 1888, and compared them with a modern score. Bars 1 to 12 are
-the same in both. In bars 13 and 14, the rhythm is a bit different, and
-we followed the old book.</li>
-<li><strong>Which version is still <em>Sakura</em>, is not a
-fact.</strong> You tested it with your own ears. And you knew the real
-one already. Somebody who grew up with this song can hear it very
-differently.</li>
-<li><strong><em>Dark</em> and <em>bright</em> are words.</strong> You
-find them in books, but you can&#39;t measure them. Maybe we learn it from
+<li><strong>Exact:</strong> what you count in the notes: five different
+ones, the long ones, the parts that come back, and the small steps.</li>
+<li><strong>By chance:</strong> the version with another order. It&#39;s new
+every time. The 24 moves that skip a height are an average.</li>
+<li><strong>From real sources:</strong> the notes. We took them from a
+Japanese book of 1888, and compared them with a modern score. Bars 1 to
+12 are the same in both. In bars 13 and 14, the rhythm is a bit
+different, and we followed the old book.</li>
+<li><strong>From real sources:</strong> the song isn&#39;t as old as people
+often say. It comes from the city, from the time before 1868. The words
+in the book aren&#39;t the same as the ones that most children learn now.
+Those are from 1941.</li>
+<li><strong>Our choice:</strong> how fast it goes. The book doesn&#39;t say
+that.</li>
+<li><strong>Your own ears:</strong> which version is still
+<em>Sakura</em>. You knew the real one already. Somebody who grew up
+with this song can hear it very differently.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li>Why <em>dark</em> and <em>bright</em> sound like that. You find
+these words in books, but you can&#39;t measure them. Maybe we learn it from
 the songs around us. In <a href="../2_bright_or_dark/bright_or_dark.html">Bright or dark?</a>, you
 do a test about that.</li>
-<li><strong>The song isn&#39;t as old as people often say.</strong> It comes
-from the city, from the time before 1868. The words of the book aren&#39;t
-the same as the ones that most children learn now. Those are from
-1941.</li>
-<li><strong>The tempo is ours.</strong> The book doesn&#39;t say how fast it
-goes.</li>
-<li><strong>We don&#39;t know why the long E comes last.</strong> We only
-counted. Maybe the maker did it on purpose, and maybe it just felt
-right.</li>
+<li>Why the long E comes last. We only counted. Maybe the maker did it
+on purpose, and maybe it just felt right.</li>
+<li>The words of the song, the voice, and the sound of a real koto.</li>
 </ul>
+<p>So the plan of the song is sure. What makes it <em>Sakura</em> for
+you, only you can say.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
-<ul>
-<li><strong>The visitor.</strong> The koto has the same five notes. But
+<p><strong>The visitor.</strong> The koto has the same five notes. But
 once, it plays another one! Write
 <code>new PieceMap(SAKURA).show();</code> and listen. Can you find
-it?</li>
-<li><strong>Only black keys.</strong> Run
+it?</p>
+<details>
+<summary>The answer</summary>
+
+<p>It&#39;s in bar 13, the first note, where the singer is silent. It&#39;s a D.
+In the book, none of the 13 strings is tuned to a D. But a koto player
+can push a string down with the left hand, and then it sounds higher. So
+a C can become a D.</p>
+</details>
+
+<p><strong>Only black keys.</strong> Run
 <code>play(Remix.otherNotes(TUNE, &quot;E F A B C&quot;, &quot;Eb Gb Ab Bb Db&quot;));</code>.
 All five notes are black keys now. You have heard this version before.
-When?</li>
-<li><strong>Another end.</strong> Can you write <em>Sakura</em> with
+When?</p>
+<details>
+<summary>The answer</summary>
+
+<p>It&#39;s the version with two other notes, one key lower. So if you play
+only on the black keys of a piano, you always have five notes of the
+bright kind.</p>
+</details>
+
+<p><strong>Another end.</strong> Can you write <em>Sakura</em> with
 <code>addPart</code> and <code>setPlan</code>? You have the beginning
 already. Then change only the last note into an F, and listen. Does the
-song still sound finished?</li>
-<li><strong>The other five notes.</strong> Make your own tune again with
-<code>tune.setNotes(&quot;E G A B D&quot;);</code>. Does it have another
-mood?</li>
-</ul>
+song still sound finished?</p>
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><p><strong>The visitor:</strong> it&#39;s in bar 13, the first note,
-where the singer is silent. It&#39;s a D. In the book, none of the 13
-strings is tuned to a D. But a koto player can push a string down with
-the left hand, and then it sounds higher. So a C can become a
-D.</p></li>
-<li><p><strong>Only black keys:</strong> it&#39;s the version with two other
-notes, one key lower. So if you play only on the black keys of a piano,
-you always have five notes of the bright kind.</p></li>
-<li><p><strong>Another end:</strong> this is <em>Sakura</em>. For the
-other end, make the last <code>E2</code> an <code>F2</code>.</p>
+<p>This is <em>Sakura</em>. For the other end, make the last
+<code>E2</code> an <code>F2</code>.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>tune<span class="op">.</span><span class="fu">addPart</span><span class="op">(</span><span class="st">&quot;A&quot;</span><span class="op">,</span> <span class="st">&quot;A A B2 | A A B2&quot;</span><span class="op">);</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>tune<span class="op">.</span><span class="fu">addPart</span><span class="op">(</span><span class="st">&quot;B&quot;</span><span class="op">,</span> <span class="st">&quot;A B c B | A B/A/ F2 | E C E F | E E/C/ B,2&quot;</span><span class="op">);</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>tune<span class="op">.</span><span class="fu">addPart</span><span class="op">(</span><span class="st">&quot;C&quot;</span><span class="op">,</span> <span class="st">&quot;z E F2 | B/A/ F E2&quot;</span><span class="op">);</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>tune<span class="op">.</span><span class="fu">setPlan</span><span class="op">(</span><span class="st">&quot;ABBAC&quot;</span><span class="op">);</span></span></code></pre></div>
 <p>Now the last long note is an F, just like in the middle of the song.
-Do you want one more note after it?</p></li>
-<li><p><strong>The other five notes:</strong> they are the same kind as
-the five notes of the solo in <a href="../5_twelve_bars/twelve_bars.html">Twelve bars</a>: the steps
-between them are just as big. So your tune can sound a bit like the
-blues.</p></li>
-</ul>
+Do you want one more note after it?</p>
 </details>
 
+<p><strong>The other five notes.</strong> Make your own tune again with
+<code>tune.setNotes(&quot;E G A B D&quot;);</code>. Does it have another mood?</p>
+<details>
+<summary>The answer</summary>
+
+<p>They are the same kind as the five notes of the solo in <a href="../5_twelve_bars/twelve_bars.html">Twelve bars</a>: the steps
+between them are just as big. So your tune can sound a bit like the
+blues.</p>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The notes:</strong> <a href="https://dl.ndl.go.jp/pid/857651/1/22">Collection of Japanese Koto
@@ -528,8 +550,6 @@ Sakura</a>.</li>
 push a string down: <a href="https://kawai-samisen-koto-en.blogspot.com/2024/02/blog-post.html">Koto&#39;s
 technique</a>.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../../level-2/1_going_home/going_home.html">The chord that wants
 to go home</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>

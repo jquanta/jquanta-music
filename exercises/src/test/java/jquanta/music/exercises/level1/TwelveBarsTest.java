@@ -121,4 +121,13 @@ public class TwelveBarsTest {
         assertEquals(6561, 1 / all, 1e-6);
         assertEquals(110, five / all, 1);
     }
+
+    /** None of the five notes fits in all three chords. But C fits in chords 1 and 4, and G in chord 5. */
+    @Test
+    public void testNoNoteFitsEverywhere() {
+        assertTrue(Arrays.stream(TwelveBars.SOLO).noneMatch(key -> TwelveBars.fits(key, TwelveBars.chord(1))
+                && TwelveBars.fits(key, TwelveBars.chord(4)) && TwelveBars.fits(key, TwelveBars.chord(5))));
+        assertTrue(TwelveBars.fits(72, TwelveBars.chord(1)) && TwelveBars.fits(72, TwelveBars.chord(4)));
+        assertTrue(TwelveBars.fits(79, TwelveBars.chord(5)));
+    }
 }

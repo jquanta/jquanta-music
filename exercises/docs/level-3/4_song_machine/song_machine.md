@@ -13,7 +13,7 @@ Nobody knows who made most folk songs. People heard them, sang them, changed the
 
 Let's find out with a machine that knows nothing about music. It only looks at old songs, and counts: which note comes after which? Then it makes a new song, note by note, by chance.
 
-Guess first, and write it down. Will it sound like a folk song, or like a cat on a piano? And should the machine remember only the last note, or the last eight notes?
+**Guess first:** The machine looks back at the last notes before it chooses the next one. When does it make the best *new* songs: if it remembers **only the last note**, **a few notes**, or **the last eight notes**?
 
 ## Step 1: the songs
 
@@ -104,7 +104,7 @@ Listen to melodies with 2, 4 and 8 notes. And calculate two things for each numb
 1. In how many of all places in the songs does the machine have a choice? If only one key ever came next, it has none.
 2. How large is the chance that it sings one of the eight old songs, from the first note to the last?
 
-Guess the second one for eight notes. Then make a chart.
+What do you think the second one is for eight notes? Then make a chart.
 
 <details>
 <summary>Hint</summary>
@@ -149,7 +149,7 @@ static Map<List<Integer>, List<Integer>> learn(
 
 With a short memory, it's new but it wanders. With a long memory, it sounds like a real song, because it *is* one! The machine doesn't get better at inventing. It gets better at copying.
 
-The best place is somewhere in the middle, and it isn't perfect either. With more songs, you could look back further before it starts to copy.
+The best place is somewhere in the middle: **a few notes**. And that isn't perfect either. With more songs, you could look back further before it starts to copy.
 
 </details>
 
@@ -238,23 +238,48 @@ One problem is the same. In 2020, researchers showed that such a program sometim
 
 ## How sure is this?
 
-- **The notes.** We typed the songs from old song books, and compared each one with a second source. Folk songs have many versions: one book has a longer note, or a small extra note. The year in our files is the year of the book. The songs are older than that.
-- **The numbers** are exact for these eight songs. With other songs, you get other numbers. And eight songs are few. The researchers in 1957 had 37.
-- **What sounds good** is your opinion. Do you want to know more? Let people listen to one of your songs and to an old song that they don't know. Which one was made by a machine? If they are right about half of the time, they are only guessing.
+- **Exact:** all counts and chances, for these eight songs. With other songs, you get other numbers.
+- **By chance:** the songs that the machine invents. The 9 in 1,000 of step 5 is counted from many tries.
+- **From real sources:** the notes. We typed the songs from old song books, and compared each one with a second source. Folk songs have many versions: one book has a longer note, or a small extra note. The year in our files is the year of the book. The songs are older than that.
+- **Our choice:** the rules of the judge, and that "the best" is new and still sounds like a song. Do you want to test that? Let people listen to one of your songs and to an old song that they don't know. Which one was made by a machine? If they are right about half of the time, they are only guessing.
+
+**Left out:**
+
+- Many songs. Eight are few. The researchers in 1957 had 37.
+- The words, the chords, and the plan of a song.
+
+So the numbers are sure, but they belong to a very small machine. What sounds good is your opinion.
 
 ## Extra challenges
 
-- **A song with a plan.** In *Au clair de la lune*, the first line comes back: it goes A, A, B, A. Let your machine invent two lines of 8 beats, and put them in that order. What does it do to the song?
-- **Not an old song?** With a memory of eight notes, the machine sings an old song in 39% of the cases. So what does it do in the other 61%? Look at the places where it can still choose.
-- **More songs.** Type a song that you like, if it's old enough. [Add a piece](../../../../docs/add_a_piece.md) shows how. Which of the numbers change?
+**A song with a plan.** In *Au clair de la lune*, the first line comes back: it goes A, A, B, A. Let your machine invent two lines of 8 beats, and put them in that order. What does it do to the song?
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **A song with a plan:** the second time, you know the line already. The third time, it feels like coming back. Repeating is no work at all for the machine, and most of the eight songs do it too.
-- **Not an old song?** If it has seen eight notes, there are only 7 places where it can still choose. Each time, it's between two or three places in the *same* song. So it sings an old song after all, but it skips a part or sings a part again, like somebody who forgot which verse it was.
+The second time, you know the line already. The third time, it feels like coming back. Repeating is no work at all for the machine, and most of the eight songs do it too.
 
 </details>
+
+**Not an old song?** With a memory of eight notes, the machine sings an old song in 39% of the cases. So what does it do in the other 61%? Look at the places where it can still choose.
+
+<details>
+<summary>The answer</summary>
+
+If it has seen eight notes, there are only 7 places where it can still choose. Each time, it's between two or three places in the *same* song. So it sings an old song after all, but it skips a part or sings a part again, like somebody who forgot which verse it was.
+
+</details>
+
+**More songs.** Give the machine one more song, such as *Sakura* from [Cherry blossoms](../../level-1/7_cherry_blossoms/cherry_blossoms.md): `Pieces.get("folk/traditional/sakura")`. Or type a song that you like, if it's old enough. [Add a piece](../../../../docs/add_a_piece.md) shows how. Which of the numbers change?
+
+<details>
+<summary>The answer</summary>
+
+With *Sakura*, there are 444 notes and not 394, and 16 different keys and not 12. But with a memory of eight notes, the chance of an old song only goes from 39% to 37%. One more song hardly helps. You need many more before a long memory works.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 

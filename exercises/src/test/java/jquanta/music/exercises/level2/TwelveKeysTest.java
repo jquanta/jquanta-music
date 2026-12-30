@@ -75,4 +75,28 @@ public class TwelveKeysTest {
         assertEquals(53, IntStream.rangeClosed(5, 60).boxed().min(byBoth).orElseThrow());
         assertEquals(List.of(34, 31), IntStream.range(5, 50).boxed().sorted(byBoth).limit(2).toList());
     }
+
+    private static double allMisses(int keys) {
+        return Math.abs(TwelveKeys.miss(keys, FIFTH)) + Math.abs(TwelveKeys.miss(keys, MAJOR_THIRD))
+                + Math.abs(TwelveKeys.miss(keys, 6 / 5.0));
+    }
+
+    /** The extra challenge: with the minor third as well, these are better than all numbers before them. */
+    @Test
+    public void testWithTheMinorThird() {
+        List<Integer> records = new ArrayList<>();
+        double closest = 1200;
+        for (int keys = 5; keys <= 60; keys++) {
+            if (allMisses(keys) < closest) {
+                closest = allMisses(keys);
+                records.add(keys);
+            }
+        }
+        assertEquals(List.of(5, 7, 12, 19, 31, 34, 53), records);
+        double[] misses = {31.3, 14.7, 11.9, 7.9, 2.8};
+        for (int i = 0; i < misses.length; i++) {
+            assertEquals(misses[i], allMisses(records.get(i + 2)), 0.051);
+        }
+        assertEquals(0.1, Math.abs(TwelveKeys.miss(19, 6 / 5.0)), 0.06);
+    }
 }

@@ -181,8 +181,10 @@ This one begins with three short notes and a long one. You know them.
 Say it aloud: <em>da da da DAAA</em>.</p>
 <p>A small idea like that, which comes back again and again, is called a
 <strong>motif</strong>.</p>
-<p>Guess first, and write it down. The opening lasts 21 bars, and the
-strings play 113 notes in it. How many of them belong to this motif?</p>
+<p><strong>Guess first:</strong> The opening lasts 21 bars, and the
+strings play 113 notes in it. How many of them belong to this motif:
+<strong>about 1 in 4</strong>, <strong>about half</strong>, or
+<strong>almost 4 of every 5</strong>?</p>
 <h2 id="step-1-three-short-one-long">Step 1: three short, one long</h2>
 <p>Work in
 <code>exercises/src/main/java/jquanta/music/exercises/level2/FourNotes.java</code>.
@@ -387,7 +389,7 @@ one. What stays the same, and what does Beethoven change?</p>
 
 <p>The voices have 32, 31, 30 and 20 notes, so 113 together. (Three keys
 at the same moment count as one.) And 22 × 4 = 88 of them are in a
-motif. That&#39;s <strong>78%</strong>, so almost 4 of every 5 notes! The
+motif. That&#39;s 78%, so <strong>almost 4 of every 5</strong> notes! The
 rest are mostly long notes, and the three loud chords at the end.</p>
 <p>What stays, and what changes?</p>
 <ul>
@@ -491,53 +493,65 @@ and together it becomes a long melody.</li>
 
 <h2 id="how-sure-is-this">How sure is this?</h2>
 <ul>
-<li><strong>The notes are facts.</strong> We compared a copy that
-somebody typed with a printed book of 1862, bar by bar. In bar 20, the
-copy had one wrong note, and we followed the book.</li>
-<li><strong>We left something out.</strong> The double bass, the
-clarinets and the other wind instruments also play in these bars. They
-mostly play the same notes as the strings, higher or lower.</li>
-<li><strong>What a motif is, we chose ourselves.</strong> We only looked
-at the rhythm. If the three short notes must have the same key too, you
-find 15 and not 22.</li>
-<li><strong>It&#39;s only the opening.</strong> The whole first part of the
-symphony has about 500 bars. The motif comes back very often, but we
-didn&#39;t count it there.</li>
-<li><strong>&quot;This is how fate knocks at the door.&quot;</strong> Many books
-say that Beethoven said this about the four notes. But it was his
-secretary, Anton Schindler, who told that, and he made up many other
-things. So don&#39;t believe it too quickly.</li>
+<li><strong>Exact:</strong> how many motifs there are in these 21 bars,
+with our rule.</li>
+<li><strong>From real sources:</strong> the notes. We compared a copy
+that somebody typed with a printed book of 1862, bar by bar. In bar 20,
+the copy had one wrong note, and we followed the book.</li>
+<li><strong>Our choice:</strong> what a motif is. We only looked at the
+rhythm. If the three short notes must have the same key too, you find 15
+and not 22.</li>
 </ul>
-<h2 id="extra-challenges">Extra challenges</h2>
+<p><strong>Left out:</strong></p>
 <ul>
-<li><strong>Is it luck?</strong> Every voice has many short notes. Maybe
+<li>The double bass, the clarinets and the other wind instruments. They
+also play in these bars. They mostly play the same notes as the strings,
+higher or lower.</li>
+<li>The rest. The whole first part of the symphony has about 500 bars.
+The motif comes back very often, but we didn&#39;t count it there.</li>
+<li>A famous story. Many books say that Beethoven said about the four
+notes: &quot;This is how fate knocks at the door.&quot; But it was his secretary,
+Anton Schindler, who told that, and he made up many other things. So
+don&#39;t believe it too quickly.</li>
+</ul>
+<p>So &quot;almost 4 of every 5&quot; is true for the strings in the opening. For
+the whole symphony, we don&#39;t know.</p>
+<h2 id="extra-challenges">Extra challenges</h2>
+<p><strong>Is it luck?</strong> Every voice has many short notes. Maybe
 you find motifs in any order! Put the notes and rests of each voice in
 an order by chance with <code>Collections.shuffle</code>, and count
-again. Do that 1,000 times.</li>
-<li><strong>Another piece.</strong> Use your program on
-<code>Pieces.get(&quot;classical/bach/prelude_in_c&quot;)</code>, the piece from
-<a href="../4_one_pattern/one_pattern.html">One pattern, a whole
-piece</a>. How many motifs do you find?</li>
-<li><strong>A secret letter.</strong> In Morse code, three short signs
-and a long one are a letter. Which one? In the Second World War, the BBC
-used this motif on the radio. Why?</li>
-</ul>
+again. Do that 1,000 times.</p>
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><strong>Is it luck?</strong> No. By chance, about 5 motifs are left,
-and never as many as 22. Make a copy of the list first:
+<p>No. By chance, about 5 motifs are left, and never as many as 22. Make
+a copy of the list first:
 <code>new ArrayList&lt;&gt;(voice.notes())</code>, because you can&#39;t
-change the list of a voice.</li>
-<li><strong>Another piece:</strong> none. Bach has a pattern too, but
-with only short notes.</li>
-<li><strong>A secret letter:</strong> it&#39;s the V, and V stands for
-<em>victory</em>. Beethoven couldn&#39;t know that: Morse code didn&#39;t exist
-yet.</li>
-</ul>
+change the list of a voice.</p>
 </details>
 
+<p><strong>Another piece.</strong> Use your program on
+<code>Pieces.get(&quot;classical/bach/prelude_in_c&quot;)</code>, the piece from
+<a href="../4_one_pattern/one_pattern.html">One pattern, a whole
+piece</a>. How many motifs do you find?</p>
+<details>
+<summary>The answer</summary>
+
+<p>None. Bach has a pattern too, but with only short notes.</p>
+</details>
+
+<p><strong>A secret letter.</strong> In Morse code, three short signs
+and a long one are a letter. Which one? In the Second World War, the BBC
+used this motif on the radio. Why?</p>
+<details>
+<summary>The answer</summary>
+
+<p>It&#39;s the V, and V stands for <em>victory</em>. Beethoven couldn&#39;t
+know that: Morse code didn&#39;t exist yet.</p>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The notes:</strong> the first printed edition of <a href="https://imslp.org/wiki/Symphony_No.5,_Op.67_(Beethoven,_Ludwig_van)">all
@@ -548,8 +562,6 @@ scores of <a href="https://www.mutopiaproject.org/cgibin/make-table.cgi?searchin
 No. 5</a> and <a href="https://en.wikipedia.org/wiki/Beethoven_concert_of_22_December_1808">Beethoven
 concert of 22 December 1808</a>.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../6_dice_waltz/dice_waltz.html">Can
 dice write a waltz?</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>

@@ -1,6 +1,7 @@
 package jquanta.music.exercises.level3;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -160,5 +161,24 @@ public class TinyStepsTest {
     @Test
     public void testHowLongItTakes() {
         assertEquals(128, PieceSound.of(TinySteps.PRELUDE, Instrument.PIANO).beats() * 60 / 25, 1);
+    }
+
+    /** The extra challenge: a bass that sinks, and three voices that move only 4 keys together. */
+    @Test
+    public void testALament() {
+        List<List<Integer>> upper = List.of(List.of(57, 61, 64), List.of(57, 61, 64), List.of(57, 60, 65),
+                List.of(57, 60, 64), List.of(57, 60, 65), List.of(57, 60, 65));
+        // A7, F sharp m7, F, Am, F7 and Dm7: the names of the notes, counted from C
+        List<Set<Integer>> chords = List.of(Set.of(9, 1, 4, 7), Set.of(6, 9, 1, 4), Set.of(5, 9, 0),
+                Set.of(9, 0, 4), Set.of(5, 9, 0, 3), Set.of(2, 5, 9, 0));
+        int moved = 0;
+        for (int i = 0; i < 6; i++) {
+            Set<Integer> names = new HashSet<>(List.of((55 - i) % 12));
+            upper.get(i).forEach(key -> names.add(key % 12));
+            assertEquals(chords.get(i), names);
+            moved += i == 0 ? 0
+                    : TinySteps.moves(upper.get(i - 1), upper.get(i)).stream().mapToInt(Math::abs).sum();
+        }
+        assertEquals(4, moved);
     }
 }

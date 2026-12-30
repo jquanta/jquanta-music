@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.DoubleFunction;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -75,5 +76,31 @@ public class WhyClashTest {
         chords.sort((one, other) -> Double.compare(WhyClash.chord(one), WhyClash.chord(other)));
         assertArrayEquals(new int[] {60, 67, 70}, chords.getFirst());
         assertTrue(WhyClash.chord(60, 64, 67) > WhyClash.chord(60, 67, 70));
+    }
+
+    private static double times(DoubleFunction<List<Tone>> kind, double ratio) {
+        return rounded(WhyClash.together(kind, WhyClash.MIDDLE_C, ratio * WhyClash.MIDDLE_C));
+    }
+
+    /** The extra challenge: with tones 1, 3 and 5, only 5/3 stays, and the octave is smooth but not a valley. */
+    @Test
+    public void testAClarinet() {
+        assertEquals(List.of(1_419L, 1_667L), WhyClash.dips(WhyClash.MIDDLE_C, 2.1, WhyClash::clarinet).stream()
+                .map(dip -> Math.round(dip * 1000)).toList());
+        assertEquals(0.03, times(WhyClash::clarinet, 2));
+        assertTrue(times(WhyClash::clarinet, 1.95) < 0.1 && times(WhyClash::clarinet, 2.05) < 0.1);
+    }
+
+    /** The extra challenge: the valleys move with the tones. */
+    @Test
+    public void testANewKindOfMusic() {
+        List<Double> dips = WhyClash.dips(WhyClash.MIDDLE_C, 2.3, WhyClash::newString);
+        assertEquals(List.of(1_235L, 1_344L, 1_524L, 1_736L, 2_048L, 2_100L),
+                dips.stream().map(dip -> Math.round(dip * 1000)).toList());
+        assertEquals(1.344, 4.3 / 3.2, 0.0005);
+        assertEquals(1.524, 3.2 / 2.1, 0.0005);
+        assertEquals(1.38, times(WhyClash::newString, 2));
+        assertEquals(0.02, times(hertz -> WhyClash.string(hertz).subList(0, 4), 2));
+        assertTrue(times(WhyClash::newString, 2.1) < times(WhyClash::newString, 2) / 2);
     }
 }

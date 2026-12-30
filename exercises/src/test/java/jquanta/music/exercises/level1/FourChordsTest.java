@@ -85,4 +85,10 @@ public class FourChordsTest {
                 .allMatch(row -> FourChords.row(row, FourChords.FAMILY) != null));
         assertTrue(FourChords.mySong() != null);
     }
+
+    /** The dice: six blue chords for each of the four places. */
+    @Test
+    public void testHowManyRowsYouCanThrow() {
+        assertEquals(1_296, 6 * 6 * 6 * 6);
+    }
 }

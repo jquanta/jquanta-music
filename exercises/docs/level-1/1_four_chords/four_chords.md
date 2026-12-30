@@ -13,7 +13,9 @@
 
 A **chord** is a few notes that sound together. On a piano, you can choose from thousands of chords. So why these four?
 
-You don't have to play an instrument, or read music. After this page, you can hear if chords belong together, and make a row of your own.
+You don't have to play an instrument, or read music. After this page, you can hear if chords belong together, and you can make a row of your own.
+
+**Guess first:** What makes these four sound good together? Is it because they are **exactly these four chords**, because of **their order**, or because they **share a small group of notes**?
 
 ## Step 1: hear
 
@@ -21,7 +23,7 @@ Run `exercises/src/main/java/jquanta/music/exercises/level1/FourChords.java`. Is
 
 You hear two rows of four chords, first A and then B. Each row comes twice. One of them is in many songs. For the other one, a computer chose four chords at random. There is nothing to look at. That's on purpose: close your eyes.
 
-Guess first, and write it down. You will need your paper later.
+Write down what you think. You will need your paper later.
 
 - Which row is in many songs?
 - How do you hear that? Try to find words for the *other* row too.
@@ -181,45 +183,69 @@ So why do these four sound good together?
 <details>
 <summary>The answer</summary>
 
-- **They are one family.** All their notes come from the same seven. Together they use all seven, and no others. On the wheel, they are neighbors.
+- **They share a small group of notes.** They are one family: all their notes come from the same seven. Together they use all seven, and no others. On the wheel, they are neighbors.
 - **They are not all the same.** Three are major, and one is minor.
 - **You know them.** You have probably heard them in a lot of songs.
 
-It's *not* because they are C, G, Am and F: in another family, it works just as well. And the order isn't the only good one either.
+It's *not* because they are exactly C, G, Am and F: in another family, it works just as well. And their order isn't the only good one.
+
+Was your guess right?
 
 </details>
 
 ## How sure is this?
 
-That the four chords use the same seven notes is a fact. That they are beautiful isn't. That's something that people decide.
+- **Exact:** which notes are in each chord, and which chords are in one family. If a computer chooses four chords by chance, they fit in one family only about 1 in 27 times. You can count that yourself in [Build the four chords yourself](build_the_chords.md).
+- **From real sources:** two researchers looked at 100 famous rock songs, from the 1950s to the 1990s. About 79 of every 100 chords started at note 1, 4, 5 or 6 of the scale. So these four chords really are popular, but not always in this order.
+- **From real sources:** a part of our taste is learned. Researchers played chords to the Tsimane', a people in the Amazon rainforest who hardly heard any Western music. They liked chords that sound harsh to many of us just as much as the smooth ones.
+- **Our choice:** row A. We took a random row that doesn't fit in one family. Another random row can sound better, or worse.
 
-- **Is one family that special?** If a computer chooses four chords at random, they fit in one family only about 1 in 27 times. So it's hardly ever luck. For row A, we took a random row that doesn't fit. You can count it yourself in [Build the four chords yourself](build_the_chords.md).
-- **Which chords are used most?** Two researchers looked at 100 famous rock songs, from the 1950s to the 1990s. About 79 of every 100 chords started at note 1, 4, 5 or 6 of the scale. So these chords really are popular. But they are not always in this order, and it's only one kind of music.
-- **Is it in our ears, or do we learn it?** Researchers played chords to the Tsimane', a people in the Amazon rainforest who hardly heard any Western music. They liked chords that sound harsh to us just as much as the smooth ones. So a part of our taste is learned.
-- **Do other scales work too?** Yes. There is wonderful music with other scales, with more notes, or without any chords.
+**Left out:**
+
+- Chords with more than three different notes. Many songs use them.
+- Other scales. There is wonderful music with other scales, with more notes, or without any chords.
+
+So you can be sure that the four chords use the same seven notes. That they are beautiful is not a fact. People decide that.
 
 ## Extra challenges
 
-- **Dice.** Write the numbers 1 to 6 next to C, Dm, Em, F, G and Am. Throw a die four times, and play that row. Does it sound good? What does that tell you about the four chords?
-- **All dark.** Make a row with only minor chords from the family. Does it still sound like a pop song?
-- **A song has two parts.** Make a second row for the chorus. How do you let people hear that something new begins?
-- **Build it yourself.** Do you like to program? In [Build the four chords yourself](build_the_chords.md), you start with the keys of a piano, and make the scale and the chords with your own code.
+**Dice.** Write the numbers 1 to 6 next to C, Dm, Em, F, G and Am. Throw a die four times, and play that row. Does it sound good? What does that tell you about the four chords?
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **Dice:** all of them are from one family, whatever you throw. So the family does a large part of the work. The order C, G, Am, F is a good one, but not the only good one.
-- **All dark:** there are three: Dm, Em and Am. Compare it with a row that has one major chord. Where do you put it?
-- **A song has two parts:** you can start with another chord, use the stranger only there, or take another instrument.
+All of them are from one family, whatever you throw. So the family does a large part of the work.
+
+There are 6 × 6 × 6 × 6 = 1,296 rows that you can throw, and C, G, Am, F is only one of them. It's a good one, but not the only good one.
 
 </details>
+
+**All dark.** Make a row with only minor chords from the family. Does it still sound like a pop song?
+
+<details>
+<summary>The answer</summary>
+
+There are three: Dm, Em and Am. Then change one of your four chords into a major one from the family, and listen again. Where does it help most: at the start, in the middle or at the end? Only your ears can tell.
+
+</details>
+
+**A song has two parts.** Make a second row for the chorus. How do you let people hear that something new begins?
+
+<details>
+<summary>The answer</summary>
+
+You can start with another chord, use the stranger only there, or take another instrument. Change one thing first. Often, that is enough.
+
+</details>
+
+**Build it yourself.** Do you like to program? In [Build the four chords yourself](build_the_chords.md), you start with the keys of a piano, and make the scale and the chords with your own code.
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The songs:** Wikipedia has [a long list of songs](https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression) with these four chords.
 - **The 100 rock songs:** Trevor de Clercq and David Temperley, [A corpus analysis of rock harmony](https://doi.org/10.1017/S026114301000067X), 2011.
 - **The Tsimane':** Josh McDermott and others, [Indifference to dissonance in native Amazonians](https://pubmed.ncbi.nlm.nih.gov/27409816/), 2016.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Bright or dark?](../2_bright_or_dark/bright_or_dark.md)

@@ -11,9 +11,9 @@
 
 The **blues** was made by African Americans in the south of the United States, in the second half of the 19th century. Later, rock and roll grew out of it. "Johnny B. Goode" by Chuck Berry is a blues too.
 
-Many of these songs share one plan. It takes twelve bars, and then it starts again. You'll build a small band that knows the plan. Then you'll play a solo with it.
+Many of these songs share one plan. It takes twelve **bars**, and then it starts again. A bar is a short piece of music, here 4 beats. You'll build a small band that knows the plan. Then you'll play a solo with it.
 
-Guess first, and write it down. You play a solo on keys that you choose by chance. The band goes on, and its chord changes all the time. How many of your notes fit in the chord of that moment? And can you do better, if you leave out some keys?
+**Guess first:** You play a solo on keys that you choose by chance, from all 12. The band goes on, and its chord changes all the time. How many of your notes fit in the chord of that moment: about **1 in 10**, **1 in 3**, or **2 in 3**?
 
 ## Step 1: a chord with four notes
 
@@ -209,7 +209,7 @@ static long percentage(int[] notes) {
 | The major scale, 7 keys | 3 | 3 | 4 | 45% |
 | Five keys | 3 | 3 | 2 | **57%** |
 
-With the five keys, more than half of your notes fit, even if you don't think at all. And there are only five keys to remember, for all three chords. This group is called the **minor pentatonic scale**. *Penta* is Greek for five.
+With all keys, **1 in 3** fits. With the five keys, it's more than half, even if you don't think at all. And there are only five keys to remember, for all three chords. This group is called the **minor pentatonic scale**. *Penta* is Greek for five.
 
 </details>
 
@@ -320,27 +320,55 @@ The plan doesn't tell you what to play. It tells you where you are. And that's w
 
 ## How sure is this?
 
-- **The counting is certain.** But "fits in the chord" is not the same as "sounds good". The blue note doesn't fit in chord 1, and it's one of the best.
-- **There are many plans.** Ours is a common one. In others, bar 2 has chord 4, or bar 10 has chord 5. And some blues songs have 8 bars or 16.
-- **Not everybody counts to twelve.** In "Hound Dog", sung by Big Mama Thornton, some rounds have 13 bars.
-- **Long is not always twice as long.** Researchers measured jazz drummers. In slow music, the long note was up to 3.5 times as long as the short one. In fast music, both were almost the same.
-- **This is only the frame.** A blues is about life, and it's in the voice, the words and the small things between the keys. Our band knows nothing about that. So listen to the real ones.
+- **Exact:** the percentages. But "fits in the chord" is not the same as "sounds good". The blue note doesn't fit in chord 1, and it's one of the best.
+- **From real sources:** the plan, and the three lines of the text.
+- **From real sources:** long is not always twice as long as short. Researchers measured jazz drummers. In slow music, the long note was up to 3.5 times as long. In fast music, both were almost the same.
+- **Our choice:** this plan. It's a common one, but there are many. In others, bar 2 has chord 4, or bar 10 has chord 5. Some blues songs have 8 bars or 16. And in "Hound Dog", sung by Big Mama Thornton, some rounds have 13.
+
+**Left out:**
+
+- Drums, and the notes between the keys.
+- The most important part. A blues is about life. It's in the voice, the words and the small things that no program knows. So listen to the real ones, at the end of this page.
 
 ## Extra challenges
 
-- **Another home.** Change `HOME` to 52, and play your solo with it. What else do you have to change? That's what a band does if the singer says: "In E, please!"
-- **Another plan.** Put chord 4 in bar 2. What does it do with the long wait at the start?
-- **By chance.** You choose eight notes for bar 1 by chance. How often do all of them fit in chord 1, with the five keys? And with all twelve? Do it with a calculator, or let the program try it a million times.
-- **Play along.** Let the band play ten rounds. Then take your own instrument, or sing. On a piano, the five keys are C, E♭, F, G and B♭.
+**Another home.** Change `HOME` to 52, and play your solo with it. What else do you have to change? That's what a band does if the singer says: "In E, please!"
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **Another home:** the keys of the solo have to move as well. Write them as `HOME + 24`, `HOME + 27` and so on, and everything moves together.
-- **Another plan:** there is a change right away, so the start is less long. Musicians call it a *quick change*.
-- **By chance:** with the five keys, 3 of 5 fit, so it's (3/5)<sup>8</sup>. That's about 1 in 60. With all keys, it's (4/12)<sup>8</sup>, and that's 1 in 6,561.
+The keys of the solo have to move as well. Write them as `HOME + 24`, `HOME + 27` and so on, and everything moves together.
 
 </details>
+
+**Another plan.** Put chord 4 in bar 2. What does it do with the long wait at the start?
+
+<details>
+<summary>The answer</summary>
+
+There is a change right away, so the start feels less long. Musicians call it a *quick change*.
+
+</details>
+
+**By chance.** You choose eight notes for bar 1 by chance. How often do all of them fit in chord 1, with the five keys? And with all twelve? Do it with a calculator, or let the program try it a million times.
+
+<details>
+<summary>The answer</summary>
+
+With the five keys, 3 of 5 fit, so it's (3/5)<sup>8</sup>. That's about 1 in 60. With all keys, it's (4/12)<sup>8</sup>, and that's 1 in 6,561.
+
+</details>
+
+**Play along.** Let the band play ten rounds. Then take your own instrument, or sing. On a piano, the five keys are C, E♭, F, G and B♭. Which note is always safe?
+
+<details>
+<summary>The answer</summary>
+
+No note fits in all three chords. But two notes are enough: play G in the bars with chord 5, and C in all other bars. Those always fit. Now play them long and short, soft and loud, and leave some silence. Even with two notes, you can say something.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Listen to the real ones
 
@@ -358,7 +386,5 @@ These links go to YouTube.
 - **The song with 13 bars:** Wikipedia, [Hound Dog](https://en.wikipedia.org/wiki/Hound_Dog_(song)).
 - **Johnny B. Goode is a blues:** Hello Music Theory, [12-bar blues examples](https://hellomusictheory.com/learn/best-12-bar-blues-examples/).
 - **Long and short notes, measured:** Anders Friberg and Andreas Sundström, [Swing ratios and ensemble timing in jazz performance](https://doi.org/10.1525/mp.2002.19.3.333), 2002.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [From a whisper to a storm](../6_whisper_to_storm/whisper_to_storm.md)

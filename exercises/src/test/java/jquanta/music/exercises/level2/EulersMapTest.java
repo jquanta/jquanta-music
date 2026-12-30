@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Set;
 
 import static jquanta.music.PitchClass.*;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -72,5 +73,15 @@ public class EulersMapTest {
         for (int i = 0; i < 24; i++) {
             assertTrue(EulersMap.neighbors(round.get(i)).contains(round.get((i + 1) % 24)));
         }
+    }
+
+    /** Step 6: how many chords are 0, 1, 2, 3, 4 and 5 steps away from C. */
+    @Test
+    public void testHowFarTheChordsAre() {
+        long[] count = new long[6];
+        for (Chord chord : EulersMap.CHORDS) {
+            count[EulersMap.walk(Chord.major(C), chord).size() - 1]++;
+        }
+        assertArrayEquals(new long[] {1, 3, 6, 8, 5, 1}, count);
     }
 }

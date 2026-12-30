@@ -13,7 +13,7 @@ In 1722, Johann Sebastian Bach finished a book with 24 preludes, one for every k
 
 It has no melody that you can sing. It has no words, and almost no surprises in the rhythm. For 32 bars, the hands do exactly the same thing. (A **bar** is a small piece of the music, here four beats.) So why doesn't it get boring?
 
-Guess first, and write it down. What changes, if the pattern stays the same?
+**Guess first:** Some chords feel like rest. Other chords are tense: you want the music to go on. Where in the 32 bars are the most tense chords: **at the start**, **in the middle**, or **in the last third**?
 
 ## Step 1: five notes become eight
 
@@ -189,7 +189,9 @@ static int clashes(int[] five) {
 | 0 | 1, 4, 5, 7, 11, 13, 15, 19, 25, 29 |
 | 4 | 23, 28 |
 
-All other bars have 1 or 2. Look at the first four: 0, 1, 2, 0. That's a small wave: rest, tension, more tension, and rest again.
+The most tense bars are 23 and 28, both **in the last third**. All other bars have 1 or 2.
+
+Look at the first four: 0, 1, 2, 0. That's a small wave: rest, tension, more tension, and rest again.
 
 Now play bar 23 as one chord: `sound.add(4, 44, 53, 59, 60, 62)`. That's quite harsh, for a piece that sounds so sweet!
 
@@ -263,34 +265,53 @@ So how can one pattern be enough for a whole piece?
 
 ## How sure is this?
 
-The notes are facts. We compared two copies of the piece, typed by different people, and all 35 bars are the same. The tension is our own model, and it has weak points.
+- **Exact:** the clashes in every bar, and the lowest notes.
+- **From real sources:** the notes. We compared two copies of the piece, typed by different people, and all 35 bars are the same.
+- **Our choice:** what a clash is. We tried a few rules on this piece, and chose a simple one that shows the journey well. So it may fit by luck. Does it also work for another piece? You have to try that to know it.
+- **Our choice:** the speed. Pianists play this piece at very different speeds.
 
-- **It counts, and doesn't listen.** Two notes next to each other clash much more than two notes that are far apart. For our model, that's the same.
-- **It sees no order.** It says that bar 7 has no tension. But a chord also gets tension from what you heard before it.
-- **It may fit by luck.** We tried a few rules on this piece, and chose a simple one that shows the journey well. That's no proof. Does it also work for another piece? You have to try that to know it.
-- **The speed is our choice.** Pianists play this piece at very different speeds.
+**Left out:**
+
+- How far apart the notes are. Two notes next to each other clash much more than two notes with octaves between them. For our model, that's the same.
+- The order. Our model says that bar 7 has no tension. But a chord also gets tension from what you heard before it.
+
+So believe the two high peaks. Don't make too much of the difference between a bar with 1 clash and a bar with 2.
 
 ## Extra challenges
 
-- **Copy and paste.** Bach used one part of his piece twice, but lower. Let the program find it: which bars are the same as an earlier one, if you move every note by the same number of keys?
-- **The missing key.** In bar 22, the lowest note is F♯. In bar 23, it is A♭. In between is one key that Bach doesn't play. Some old books have an extra bar there, with a G. Write a bar like that, and listen. Which one do you like better?
-- **Your own pattern.** Keep the notes of Bach, and change only the order in `pattern`. Is it still his piece?
+**Copy and paste.** Bach used one part of his piece twice, but lower. Let the program find it: which bars are the same as an earlier one, if you move every note by the same number of keys?
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **Copy and paste:** bars 7 to 11 come back as bars 15 to 19, and every note is 7 keys lower. Bar 19 is also the same as bar 1, one octave lower. So after 19 bars, you are home again, but deeper.
-- **The missing key:** the extra bar has the chord Cm with a G below it, for example `{43, 51, 55, 60, 63}`. The step from F♯ to G to A♭ is smoother. But a student of Bach copied the piece in 1725, and his copy doesn't have it. So it is probably not by Bach.
-- **Your own pattern:** there is no wrong answer. If you play it for somebody who knows the piece, you will find out.
+Bars 7 to 11 come back as bars 15 to 19, and every note is 7 keys lower. Bar 19 is also the same as bar 1, one octave lower. So after 19 bars, you are home again, but deeper.
 
 </details>
+
+**The missing key.** In bar 22, the lowest note is F♯. In bar 23, it is A♭. In between is one key that Bach doesn't play. Some old books have an extra bar there, with a G. Write a bar like that, and listen. Which one do you like better?
+
+<details>
+<summary>The answer</summary>
+
+The extra bar has the chord Cm with a G below it, for example `{43, 51, 55, 60, 63}`. The step from F♯ to G to A♭ is smoother. But a student of Bach copied the piece in 1725, and his copy doesn't have it. So it is probably not by Bach.
+
+</details>
+
+**Your own pattern.** Keep the notes of Bach, and change only the order in `pattern`. Is it still his piece?
+
+<details>
+<summary>The answer</summary>
+
+There is no wrong answer. If you play it for somebody who knows the piece, you will find out.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The notes:** the scores of [Mutopia](https://www.mutopiaproject.org/cgibin/make-table.cgi?searchingfor=BWV+846) and of the [Humdrum project](https://github.com/humdrum-tools/bach-wtc), after an old printed edition of all works of Bach.
 - **The book of 1722:** Wikipedia, [The Well-Tempered Clavier](https://en.wikipedia.org/wiki/The_Well-Tempered_Clavier).
 - **The extra bar:** Wikipedia, [Prelude and Fugue in C major, BWV 846](https://en.wikipedia.org/wiki/Prelude_and_Fugue_in_C_major,_BWV_846).
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [How far can you get with four notes?](../5_four_notes/four_notes.md)

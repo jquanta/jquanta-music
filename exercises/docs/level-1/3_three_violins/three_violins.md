@@ -11,9 +11,9 @@
 
 Maybe you have sung *Frère Jacques* in groups at school. One group starts, and the next group starts the same song a bit later. That's called a **canon**.
 
-More than 300 years ago, the German composer Johann Pachelbel wrote a canon for three violins. The composer of one of the best-known pieces in the world never knew how famous it would become: his canon was printed for the first time in 1919, more than 200 years after he died.
+More than 300 years ago, the German composer Johann Pachelbel wrote a canon for three violins. Today, it's one of the best-known pieces in the world. He never knew that. His canon was printed for the first time in 1919, more than 200 years after he died.
 
-Guess first, and write it down. The second violin starts 8 beats after the first one. What if it starts only 1 beat later? Would that sound good too?
+**Guess first:** The second violin starts 8 beats after the first one. What if it starts only 1 beat later? Do **almost all** notes still fit, **about half** of them, or **almost none**?
 
 ## Step 1: eight low notes
 
@@ -223,7 +223,7 @@ static int howManyFit(int late) {
 
 ![A line with three peaks of 44, at 0, 8 and 16 beats. In between it is much lower, and at 1 beat it is only 6](three_violins_chart.png)
 
-With 1 beat, only **6 of the 48** notes fit. With 8 beats, there are 44, and with 16 again. Nothing in between is as good. The canon isn't magic: it works because the violin waits for exactly one round of the bass.
+With 1 beat, only 6 of the 48 notes fit. That's **almost none**. With 8 beats, 44 notes fit, and with 16 beats it's 44 again. Nothing in between is as good. The canon isn't magic: it works because the violin waits for exactly one round of the bass.
 
 </details>
 
@@ -259,38 +259,58 @@ So how can three violins play the same melody at different times, and still fit?
 
 - **The bass repeats.** After 8 beats, the same eight chords start again.
 - **Every part fits on these chords.** So any part goes together with any other part.
-- **The violins wait for exactly 8 beats.** With 1 beat less or more, almost nothing fits.
+- **The violins wait for exactly 8 beats.** With 1 beat less or more, almost no notes fit.
 
 </details>
 
 ## How sure is this?
 
-- **The notes are facts.** We compared the start of a printed book of 1929 with a copy that somebody else typed, and they are the same.
-- **We made one thing simpler.** At the very end of part 4, Pachelbel makes one note a little longer, and the last one shorter. With us, all notes in a part are equal.
-- **It's only the start.** The whole piece has 57 bars of 4 beats. We counted only the first four parts.
-- **Counting is not listening.** "It fits in the chord" is a simple rule. A note that doesn't fit can be the most beautiful one, if it comes at the right moment.
-- **Nobody knows when he wrote it.** Pachelbel lived from 1653 to 1706, and his own paper is lost. The oldest copy that we have is from about 1840.
+- **Exact:** how many notes fit, for each part and for each moment to start.
+- **From real sources:** the notes. We compared the start of a printed book of 1929 with a copy that somebody else typed, and they are the same.
+- **From real sources:** nobody knows when he wrote it. Pachelbel lived from 1653 to 1706, and his own paper is lost. The oldest copy that we have is from about 1840.
+- **Our choice:** all notes in a part are equally long. At the very end of part 4, Pachelbel makes one note a little longer, and the last one shorter.
+
+**Left out:**
+
+- The rest of the piece. It has 57 bars of 4 beats, and we only use the first four parts of the melody.
+- What your ears say. "It fits in the chord" is a simple rule. A note that doesn't fit can be the most beautiful one, if it comes at the right moment.
+
+So the difference between 44 and 6 is real. But 44 of 48 doesn't mean that the other 4 notes are mistakes.
 
 ## Extra challenges
 
-- **Mix them.** Play the four parts in another order. Does it still fit? How many orders are there?
-- **Side by side.** While the second violin plays part 1, the first one plays part 2. How many keys are they apart, for each note?
-- **Frère Jacques.** Take the song from [Bright or dark?](../2_bright_or_dark/bright_or_dark.md), and make a canon of it. How many beats must the second voice wait?
+**Mix them.** Play the four parts in another order. Does it still fit? How many orders are there?
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **Mix them:** it still fits, because every part has the same chords. There are 4 × 3 × 2 × 1 = 24 orders. But Pachelbel starts slowly, and becomes faster. That's more exciting.
-- **Side by side:** 4, 3, 3, 4, 4, 3, 4 and 9 keys. Two notes that are 3 or 4 keys apart sound sweet together. So the violins make a duet, without knowing it.
-- **Frère Jacques:** 8 beats. Each line is 4 beats long and comes twice, so after 8 beats, the first voice begins a new line. You can do it with four voices.
+It still fits, because every part has the same chords. There are 4 × 3 × 2 × 1 = 24 orders. But Pachelbel starts slowly, and becomes faster. That's more exciting.
 
 </details>
+
+**Side by side.** While the second violin plays part 1, the first one plays part 2. How many keys are they apart, for each note?
+
+<details>
+<summary>The answer</summary>
+
+4, 3, 3, 4, 4, 3, 4 and 9 keys. Two notes that are 3 or 4 keys apart sound sweet together. So the first two violins make a duet, and both of them only follow the same melody.
+
+</details>
+
+**Frère Jacques.** Take the song from [Bright or dark?](../2_bright_or_dark/bright_or_dark.md), and make a canon of it. How many beats must the second voice wait?
+
+<details>
+<summary>The answer</summary>
+
+8 beats. Each line is 4 beats long and comes twice. So after 8 beats, the first voice begins a new line. You can do it with four voices.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The notes:** an old edition of [the canon by Max Seiffert, on IMSLP](https://imslp.org/wiki/Canon_and_Gigue_in_D_major,_P.37_(Pachelbel,_Johann)), a library of free scores, and the score of [Mutopia](https://www.mutopiaproject.org/cgibin/make-table.cgi?searchingfor=pachelbel+canon).
 - **The story:** Wikipedia, [Pachelbel's Canon](https://en.wikipedia.org/wiki/Pachelbel%27s_Canon).
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Two hands that disagree](../4_two_hands/two_hands.md)

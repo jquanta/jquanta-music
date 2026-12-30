@@ -13,7 +13,7 @@ A film shows a house in the evening. With one kind of music, you think: how cozy
 
 Musicians have a simple trick for this. They call it **major** and **minor**.
 
-Guess first, and write it down. Somebody plays ten chords for you. How many times will you hear correctly if it is major or minor? And how many would you have right if you only guess?
+**Guess first:** An old song has 26 notes, and it sounds bright. You want to make it dark. How many of the notes do you have to change: **all 26**, **about half** of them, or **fewer than 10**?
 
 ## Step 1: one key
 
@@ -43,7 +43,9 @@ The first chord is major. The second one is minor.
 
 You knew which chord was which. Now test yourself without knowing.
 
-Let your program play ten chords. Each one starts at a random key from 55 to 66, and is major or minor by chance. Write down what you hear. Only when the music stops, the program prints the answers.
+What do you think? You hear ten chords, and you say for each one if it is major or minor. How many will you have right? And how many would you have right if you only guess? Write it down.
+
+Let your program play ten chords. Each one starts at a random key from 55 to 66, and is major or minor by chance. Write down what you hear. The program prints the answers when the music stops.
 
 <details>
 <summary>Hint</summary>
@@ -191,7 +193,7 @@ The melody is the same, and so is the rhythm. But it feels like another song! Ho
 <details>
 <summary>The answer</summary>
 
-Only **8** of the 26. Note 3 and note 6 of the scale are one key lower. Note 7 is lower too, but it's not in this song.
+Only **8** of the 26, so **fewer than 10**. Note 3 and note 6 of the scale are one key lower. Note 7 is lower too, but it's not in this song.
 
 The composer Gustav Mahler used this song in minor in his first symphony. There it sounds like a slow, sad march.
 
@@ -216,40 +218,60 @@ So why does one sound bright, and the other one dark?
 <summary>The answer</summary>
 
 - **What is different:** the middle key of the chord, and by only one step.
-- **Why it feels different:** we partly learn that. You have heard minor with sad words and in dark scenes since you were a baby, and major with parties. It's not sure if there is also another reason.
+- **Why it feels different:** we partly learn that. Since you were a baby, you have heard minor with sad words and in dark scenes, and major with parties. Nobody knows for sure if there is another reason too.
 - **It never works alone:** the speed, how loud it is, and the instrument matter too.
 
 </details>
 
 ## How sure is this?
 
-What you count is certain: one key in the chord, and 8 notes in the song. What people feel is something you can only ask.
+- **Exact:** one key is different in the chord, and 8 of the 26 notes are different in the song. The chances with the coins are exact too: 1 in 93 people has 9 or 10 right by luck.
+- **From real sources:** children learn it. Researchers in Canada let children listen to music. Children of 5 only used the speed to say if it was happy or sad. Children from 6 to 8 also used major and minor.
+- **From real sources:** maybe not everybody hears it. Researchers asked 170 people in Papua New Guinea which rows of chords made them happier. In every group, that was major more often, except in one: the group that knew the least Western music. The researchers write that they can't be sure if it is the same for all people.
+- **Our choice:** the song, and the speeds 70 and 160.
 
-- **Children learn it.** In Canada, researchers let children listen to music. Children of 5 only used the speed to say if it was happy or sad. Children from 6 to 8 also used major and minor.
-- **Does everybody hear it?** Researchers asked 170 people in Papua New Guinea. In almost every village, major sounded happier. But not in the village where people knew the least Western music. They write that they can't be sure if it is the same for all people.
-- **There are happy songs in minor.** A lot of dance music is in minor.
+**Left out:**
+
+- Happy songs in minor. A lot of dance music is in minor.
+- Loudness, high and low notes, and the instrument. They change the feeling too.
+
+So you can trust what you count. What people feel is something that you can only ask, and not everybody will say the same.
 
 ## Extra challenges
 
-- **The end of the song.** The last line of Frère Jacques is 1, 5, 1, but this 5 is an octave lower: 12 keys down. Play it twice.
-- **A bright end.** Play four minor chords, but make the last one major. What happens?
-- **Your own scale.** Make another row of seven steps that are 12 keys together, such as 1, 2, 2, 2, 1, 2, 2. Play the song in it. Which word fits?
+**The end of the song.** The last line of Frère Jacques is 1, 5, 1, but this 5 is an octave lower: 12 keys down. Play it twice.
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **The end of the song:** take the note of the scale and subtract 12: `scale.get(4) - 12`.
-- **A bright end:** it's as if somebody opens the curtains. In old church music, this happens so often that it has a name: a Picardy third.
-- **Your own scale:** 1, 2, 2, 2, 1, 2, 2 is called Phrygian. You can hear it in flamenco. The first step is so small that it sounds even darker than minor.
+Take the note of the scale and subtract 12: `scale.get(4) - 12`. In major and in minor, these three notes are the same. So if you hear only this line, you can't tell if the song is bright or dark!
 
 </details>
+
+**A bright end.** Play four minor chords, but make the last one major. What happens?
+
+<details>
+<summary>The answer</summary>
+
+It's as if somebody opens the curtains. In old church music, this happens so often that it has a name: a Picardy third.
+
+</details>
+
+**Your own scale.** Make another row of seven steps that are 12 keys together, such as 1, 2, 2, 2, 1, 2, 2. Play the song in it. Which word fits?
+
+<details>
+<summary>The answer</summary>
+
+The row 1, 2, 2, 2, 1, 2, 2 is called Phrygian. You can hear it in flamenco. The first step is only one key. Many people find it even darker than minor.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The children:** Simone Dalla Bella and others, [A developmental study of the affective value of tempo and mode in music](https://doi.org/10.1016/s0010-0277(00)00136-0), 2001.
 - **Papua New Guinea:** Eline Smit and others, [Emotional responses in Papua New Guinea show negligible evidence for a universal effect of major versus minor music](https://doi.org/10.1371/journal.pone.0269597), 2022.
 - **The song:** Wikipedia tells you about [Frère Jacques](https://en.wikipedia.org/wiki/Fr%C3%A8re_Jacques), and how Mahler used it.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Three violins, one melody](../3_three_violins/three_violins.md)

@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.DoubleFunction;
 
 import jquanta.common.charts.SimpleChart;
 import jquanta.common.sound.Instrument;
@@ -47,6 +48,8 @@ public class WhyClash {
         }
         strings.show();
         System.out.println("The dips: " + dips(MIDDLE_C));
+        System.out.println("With tones 1, 3 and 5: " + dips(MIDDLE_C, 2.1, WhyClash::clarinet));
+        System.out.println("With a new kind of string: " + dips(MIDDLE_C, 2.3, WhyClash::newString));
 
         for (int keys = 0; keys <= 12; keys++) {
             System.out.printf(Locale.ROOT, "%d keys: %.2f, and two octaves lower %.2f%n", keys, interval(60, keys),
@@ -82,11 +85,30 @@ public class WhyClash {
         return tones;
     }
 
-    /** All tones together: every pair of tones counts once. */
+    /** The extra challenge: only the tones 1, 3 and 5, a bit like a clarinet. */
+    static List<Tone> clarinet(double hertz) {
+        List<Tone> tones = string(hertz);
+        return List.of(tones.get(0), tones.get(2), tones.get(4));
+    }
+
+    /** The extra challenge: a string that doesn't exist, with tones that are 1, 2.1, 3.2 and 4.3 times as fast. */
+    static List<Tone> newString(double hertz) {
+        List<Tone> tones = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            tones.add(new Tone((1 + 1.1 * i) * hertz, Math.pow(WEAKER, i)));
+        }
+        return tones;
+    }
+
     static double together(double... strings) {
+        return together(WhyClash::string, strings);
+    }
+
+    /** All tones together: every pair of tones counts once. */
+    static double together(DoubleFunction<List<Tone>> kind, double... strings) {
         List<Tone> tones = new ArrayList<>();
         for (double hertz : strings) {
-            tones.addAll(string(hertz));
+            tones.addAll(kind.apply(hertz));
         }
         double sum = 0;
         for (int i = 0; i < tones.size(); i++) {
@@ -119,10 +141,15 @@ public class WhyClash {
 
     /** Where the curve goes down and then up again, between 1 and 2.1 times as fast. */
     static List<Double> dips(double low) {
+        return dips(low, 2.1, WhyClash::string);
+    }
+
+    static List<Double> dips(double low, double highest, DoubleFunction<List<Tone>> kind) {
         List<Double> dips = new ArrayList<>();
-        for (int i = 1; i < 1100; i++) {
-            double here = together(low, low * (1 + i / 1000.0));
-            if (here < together(low, low * (1 + (i - 1) / 1000.0)) && here < together(low, low * (1 + (i + 1) / 1000.0))) {
+        for (int i = 1; i < Math.round((highest - 1) * 1000); i++) {
+            double here = together(kind, low, low * (1 + i / 1000.0));
+            if (here < together(kind, low, low * (1 + (i - 1) / 1000.0))
+                    && here < together(kind, low, low * (1 + (i + 1) / 1000.0))) {
                 dips.add(1 + i / 1000.0);
             }
         }

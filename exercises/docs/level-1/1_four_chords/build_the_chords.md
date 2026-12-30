@@ -11,7 +11,7 @@
 
 This is an extra path. First do [Four chords](four_chords.md): there, you listen to the chords, look at them and change them. Here, you build them from the first key on.
 
-Guess first, and write it down. Your computer chooses four chords at random. How often do they all fit in one family: about 1 in 2 times, 1 in 5, or 1 in 25? Did you see the answer on the first page already? Here, you check if we were right.
+**Guess first:** Your computer chooses four chords by chance. How often do they all fit in one family: about **1 in 2** times, **1 in 5** times, or **1 in 25** times? Did you see the answer on the first page already? Then check here if we were right.
 
 ## Step 1: every key has a number
 
@@ -223,9 +223,9 @@ These seven numbers are your steps again, added up: 0, 0 + 2, 2 + 2, 4 + 1, and 
 <details>
 <summary>The answer</summary>
 
-Only about 3,760 of the 100,000. That's less than 4 in 100, or about **1 in 27**.
+Only about 3,760 of the 100,000. That's less than 4 in 100, or about **1 in 27**. So **1 in 25** was the best guess.
 
-You can also find it without luck. There are 24 × 24 × 24 × 24 = 331,776 ways to choose four chords. Let four loops go through all of them: 12,480 fit in one scale.
+You can also find it without chance. There are 24 × 24 × 24 × 24 = 331,776 ways to choose four chords. Let four loops go through all of them: 12,480 fit in one scale.
 
 </details>
 
@@ -270,24 +270,49 @@ One list of seven steps: 2, 2, 1, 2, 2, 2, 1. From that list come the scale, the
 
 ## How sure is this?
 
-- **That the four chords fit in one scale is a fact.** Your program checks every note.
-- **About 1 in 27 depends on our rules.** We only choose from major and minor chords, all 24 with the same chance, and the same chord may come twice. With other rules, you get another number.
-- **Your experiment is never exact.** With 100,000 tries, you get another number every time, but always close to 3,760. The four loops are exact.
-- **It doesn't prove that they are beautiful.** That's something that people decide.
+- **Exact:** the four chords fit in one scale. Your program checks every note. The four loops are exact too: 12,480 of the 331,776 rows fit.
+- **By chance:** your experiment. With 100,000 tries, you get another number every time, but always close to 3,760.
+- **Our choice:** the rules for the random chords. We only use major and minor chords, all 24 have the same chance, and a chord may come twice. With other rules, you get another number than 1 in 27.
+
+**Left out:**
+
+- If it sounds good. The program only checks if the notes fit. That a row is beautiful is something that people decide.
 
 ## Extra challenges
 
-- **Random, but from one family.** Choose four random chords out of the numbers 1 to 6. Let your program play ten of these rows. Which one do you like most?
-- **Another scale.** Start the steps at another place: 2, 1, 2, 2, 1, 2, 2. That's a *minor* scale. Which chords are major now?
-- **Your own song.** Make a row of four chords that you like. Then add a melody: `sound.addAt(0, 1, 76)` plays a note at beat 0, together with what is there already.
-- **Another instrument.** Try `Instrument.GUITAR` or `Instrument.STRINGS`. Which one fits your song?
+**Random, but from one family.** Choose four random chords out of the numbers 1 to 6. Let your program play ten of these rows. Which one do you like most?
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **Random, but from one family:** no answer is wrong here. But print the numbers of each row, so you can find your best one again.
-- **Another scale:** chords 3, 6 and 7. If you start at 69, you get only white keys again. It's the same family, but it starts at Am.
-- **Your own song:** a melody note that is also in the chord always fits. If it's not, it wants to move on. Both are useful.
+No answer is wrong here. But print the numbers of each row, so you can find your best one again.
+
+</details>
+
+**Another scale.** Start the steps at another place: 2, 1, 2, 2, 1, 2, 2. That's a *minor* scale. Which chords are major now?
+
+<details>
+<summary>The answer</summary>
+
+Chords 3, 6 and 7. If you start at 69, you get only white keys again. It's the same family, but it starts at Am.
+
+</details>
+
+**Your own song.** Make a row of four chords that you like. Then add a melody: `sound.addAt(0, 1, 76)` plays a note at beat 0, together with what is there already.
+
+<details>
+<summary>The answer</summary>
+
+A melody note that is also in the chord always fits. If it's not in the chord, it wants to move on. Both are useful.
+
+</details>
+
+**Another instrument.** Try `Instrument.GUITAR` or `Instrument.STRINGS`. What changes, and what stays the same?
+
+<details>
+<summary>The answer</summary>
+
+The notes are the same, so the family is the same too. But a note on a guitar starts strong and then dies away. Strings can hold a note for all four beats. So long chords can sound full with strings, and quick notes are clear on a guitar.
 
 </details>
 

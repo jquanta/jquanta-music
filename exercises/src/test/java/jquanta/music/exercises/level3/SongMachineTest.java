@@ -1,5 +1,6 @@
 package jquanta.music.exercises.level3;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -153,5 +154,16 @@ public class SongMachineTest {
         List<Sung> song = SongMachine.songWithPlan(new Random(3));
         assertEquals(32, SongMachine.beats(song));
         assertEquals(60, song.getLast().key());
+    }
+
+    /** The extra challenge: with Sakura, there are nine songs. The machine still sings an old one in 37% of the cases. */
+    @Test
+    public void testOneMoreSong() {
+        List<List<Integer>> nine = new ArrayList<>(SONGS);
+        nine.add(SongMachine.keys(Pieces.get("folk/traditional/sakura")));
+        assertEquals(444, nine.stream().mapToInt(List::size).sum());
+        assertEquals(16, nine.stream().flatMap(List::stream).distinct().count());
+        assertEquals(39, Math.round(100 * SongMachine.oldSong(SONGS, 8)));
+        assertEquals(37, Math.round(100 * SongMachine.oldSong(nine, 8)));
     }
 }

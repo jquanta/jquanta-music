@@ -177,8 +177,10 @@ the room knows that there must be one more note.</p>
 <p>Composers do this on purpose. They build tension, and let it go.
 Often they use one special chord for that: <strong>V7</strong>, the
 &quot;five seven&quot;.</p>
-<p>Guess first, and write it down. A chord has only three or four notes.
-What can be in it that makes you want to go on?</p>
+<p><strong>Guess first:</strong> The chord V has three notes. V7 is the
+same chord with <strong>one</strong> note more. What does that one note
+do: <strong>almost nothing</strong>, does it make you wait <strong>a bit
+more</strong>, or <strong>much more</strong>?</p>
 <h2 id="step-1-one-chord-too-few">Step 1: one chord too few</h2>
 <p>Work in
 <code>exercises/src/main/java/jquanta/music/exercises/level2/GoingHome.java</code>.
@@ -330,7 +332,8 @@ G7.</p>
 </tbody>
 </table>
 <p>Look at G and G7. One extra note, the F, and the pull goes from 1 to
-3!</p>
+3! So in our model, that one note makes you wait <strong>much
+more</strong>.</p>
 </details>
 
 <h2 id="step-5-see-the-tension">Step 5: see the tension</h2>
@@ -389,46 +392,60 @@ chord.</li>
 </details>
 
 <h2 id="how-sure-is-this">How sure is this?</h2>
-<p>The distances are facts. The <em>pull</em> is our own model, and a
-very small one.</p>
 <ul>
-<li><strong>It is too simple.</strong> It doesn&#39;t look at the lowest
-note, at the chord before, or at how long you wait. And it says that
-Bdim pulls as much as G7. Do you hear that too?</li>
-<li><strong>Researchers have a better one.</strong> Fred Lerdahl and
-Carol Krumhansl made a model with four parts, and compared it with what
-people heard. It worked well for very different music.</li>
-<li><strong>It is a habit too.</strong> In the blues, a chord like G7
-can be home itself, and nobody waits for anything. So the notes are not
-the whole story.</li>
+<li><strong>Exact:</strong> how many keys the notes are apart, and which
+chords have a tritone.</li>
+<li><strong>Our choice:</strong> the <em>pull</em>. It&#39;s our own model,
+and a very small one. Why one point for a tritone, and not two? We just
+chose that. Our model also says that Bdim pulls as much as G7. Do you
+hear that too?</li>
+<li><strong>From real sources:</strong> researchers have a better model.
+Fred Lerdahl and Carol Krumhansl made one with four parts, and compared
+it with what people heard. It worked well for very different music.</li>
 </ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li>The lowest note, the chord before, and how long you wait. They
+change the tension too.</li>
+<li>What you are used to. In the blues, a chord like G7 can be home
+itself, and nobody waits for anything. So the notes are not the whole
+story.</li>
+</ul>
+<p>So don&#39;t trust the numbers too much. You can trust the order for easy
+cases: G7 pulls harder than G, and C doesn&#39;t pull at all.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
-<ul>
-<li><strong>Another one with the same pair.</strong> There are 12 chords
+<p><strong>Another one with the same pair.</strong> There are 12 chords
 like G7, one for each key. Which other one has both the F and the B?
-What does your model say about it? Play it before C.</li>
-<li><strong>Another home.</strong> Make Am your home. Which chord does
-the work of G7 now?</li>
-<li><strong>Your own model.</strong> Change the rules until the numbers
-are close to what you wrote down in step 4. Then try it on another row
-of chords. Does it still work?</li>
-</ul>
+What does your model say about it? Play it before C.</p>
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><strong>Another one with the same pair:</strong> D♭7. All four notes
-are one key from home, so its pull is 5. In jazz, musicians often play
-it in the place of G7.</li>
-<li><strong>Another home:</strong> E7. It has the G♯, one key below the
-A, and it also has a pull of 3. There is no G♯ in the scale of A minor.
-Composers add it just for this.</li>
-<li><strong>Your own model:</strong> if you keep changing the rules for
-one row, it will fit that row perfectly. The real test is a row that you
-haven&#39;t used yet.</li>
-</ul>
+<p>D♭7. All four notes are one key from home, so its pull is 5. In jazz,
+musicians often play it in the place of G7.</p>
 </details>
 
+<p><strong>Another home.</strong> Make Am your home. Which chord does
+the work of G7 now?</p>
+<details>
+<summary>The answer</summary>
+
+<p>E7. It has the G♯, one key below the A, and it also has a pull of 3.
+There is no G♯ in the scale of A minor. Composers add it just for
+this.</p>
+</details>
+
+<p><strong>Your own model.</strong> Change the rules until the numbers
+are close to what you wrote down in step 4. Then try it on another row
+of chords. Does it still work?</p>
+<details>
+<summary>The answer</summary>
+
+<p>If you keep changing the rules for one row, they will fit that row
+perfectly. The real test is a row that you haven&#39;t used yet.</p>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The better model:</strong> Fred Lerdahl and Carol Krumhansl,
@@ -438,8 +455,6 @@ tension</a>, 2007.</li>
 seventh chord</a>, and about the <a href="https://en.wikipedia.org/wiki/Tritone_substitution">tritone
 substitution</a> with D♭7.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../2_eulers_map/eulers_map.html">A
 walk over Euler&#39;s map</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>
