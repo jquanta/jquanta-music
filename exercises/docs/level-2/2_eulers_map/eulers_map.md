@@ -13,7 +13,7 @@ Leonhard Euler was one of the greatest mathematicians ever. He also loved music.
 
 With a map, you can plan a trip. And that's just what you need here.
 
-Guess first, and write it down. There are 24 major and minor chords. If you may only go from a chord to its neighbor, how many steps is the farthest one away?
+**Guess first:** There are 24 major and minor chords. On Euler's map, you walk from a chord to its neighbor, and then to the next one. How many steps away is the farthest chord: **3 steps**, **5 steps**, or **11 steps**?
 
 ## Step 1: hear the bump
 
@@ -101,7 +101,7 @@ music.add(3, Progression.of(Scale.major(C), "I IV vi"));
 music.add(3, Progression.of(Scale.major(G), "V7 I"));
 ```
 
-You hear C, F, Am, D7, G. The Am is the bridge. When it starts, you think it is chord vi of C. When it is over, it turns out to be chord ii of G. There is no bump at all.
+You hear C, F, Am, D7, G. The Am is the bridge. When it starts, you think it is chord vi of C. When it's over, you notice that it was chord ii of G. There is no bump at all.
 
 </details>
 
@@ -110,7 +110,7 @@ Now try it from C to F♯. What goes wrong?
 <details>
 <summary>The answer</summary>
 
-There is no bridge: C and F♯ have not one major or minor chord in common. You have to go there in several steps. For that, you need a map.
+There is no bridge: C and F♯ don't share a single major or minor chord. You have to go there in several steps. For that, you need a map.
 
 </details>
 
@@ -216,7 +216,15 @@ You need **4 steps**: C, Cm, E♭, E♭m, F♯. Your program may find another wa
 
 Every step is small, and still you end up in a completely different place. Film music uses walks like this a lot, because they sound mysterious: you never know in which key you are.
 
-And the farthest chord? That is B♭m, **5 steps** away. All other chords are closer.
+And the farthest chord? That is B♭m, **5 steps** away. All other chords are closer:
+
+| Steps from C | How many chords |
+|---|---|
+| 1 | 3 |
+| 2 | 6 |
+| 3 | 8 |
+| 4 | 5 |
+| 5 | 1 |
 
 </details>
 
@@ -233,31 +241,51 @@ So how do you change key smoothly?
 
 ## How sure is this?
 
-The shared notes and the shortest walks are exact. You can prove them. If a change *sounds* smooth is up to the listener.
+- **Exact:** the notes and chords that two keys share, and the shortest walks. You can prove them.
+- **From real sources:** the map. Euler drew only a few notes. In the 19th century, others made it bigger, and used it for chords. The triangles in our picture are a modern version.
+- **Our choice:** two notes have one name if they are the same key on the piano. In our map, A♭ and G♯ are the same dot. For Euler, they were not the same. You find out why in the next exercise.
 
-- **More things help.** A melody that goes on, a steady rhythm, and time to get used to the new key all make a change smoother.
-- **The map has grown.** Euler drew only a few notes. In the 19th century, others made it bigger, and used it for chords. The triangles in our picture are a modern version.
-- **One key, one name.** In our map, A♭ and G♯ are the same dot, because they are the same key on the piano. For Euler, they were not the same. You find out why in the next exercise.
+**Left out:**
+
+- Your ears. If a change *sounds* smooth is up to the listener.
+- Everything else that helps. A melody that goes on, a steady rhythm, and time to get used to the new key all make a change smoother.
+
+So the map shows you a short way for sure. If it's also a beautiful way, you have to hear.
 
 ## Extra challenges
 
-- **The big round.** Start at C, and take these two steps again and again: down to the minor chord with two notes in common (C to Am), and then to the major chord with two notes in common (Am to F). So C, Am, F, Dm, B♭, and so on. When are you back? How many chords did you see?
-- **Off the edge.** On the map, you find every note many times. If you cut out one part with every note once, and glue the sides where the same notes meet, which shape do you get?
-- **Your own trip.** Choose a far key. Make one version with a bump, and one with a walk. Let a friend say in which one the key changes. Can they hear when?
+**The big round.** Start at C, and take these two steps again and again: down to the minor chord with two notes in common (C to Am), and then to the major chord with two notes in common (Am to F). So C, Am, F, Dm, B♭, and so on. When are you back? How many chords did you see?
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **The big round:** you see all 24 chords exactly once, and then you are back at C.
-- **Off the edge:** a ring, like a donut or a tire. If you walk off on the right, you come back on the left, and it's the same from top to bottom.
+You see all 24 chords exactly once, and then you are back at C.
 
 </details>
+
+**Off the edge.** On the map, you find every note many times. If you cut out one part with every note once, and glue the sides where the same notes meet, which shape do you get?
+
+<details>
+<summary>The answer</summary>
+
+A ring, like a donut or a tire. If you walk off on the right, you come back on the left, and it's the same from top to bottom.
+
+</details>
+
+**Your own trip.** Choose a far key. Make one version with a bump, and one with a walk. Let a friend say in which one the key changes. Can they hear when?
+
+<details>
+<summary>The answer</summary>
+
+With the bump, there is one clear moment: the first chord of the new key. In a walk such as C, Cm, E♭, E♭m, F♯, every chord has two notes from the chord before it. So there is no single moment that you can point at. Ask two friends. If they choose different moments, your walk is smooth.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **Euler's map:** Wikipedia shows [his own drawing](https://en.wikipedia.org/wiki/Tonnetz) from 1739, and what others did with it.
 - **Changing key:** Wikipedia has many examples of [modulation](https://en.wikipedia.org/wiki/Modulation_(music)), as musicians call it.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Why 12 keys?](../3_twelve_keys/twelve_keys.md)

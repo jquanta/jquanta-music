@@ -177,9 +177,11 @@ is something in them that you can learn just by listening.</p>
 <p>Let&#39;s find out with a machine that knows nothing about music. It only
 looks at old songs, and counts: which note comes after which? Then it
 makes a new song, note by note, by chance.</p>
-<p>Guess first, and write it down. Will it sound like a folk song, or
-like a cat on a piano? And should the machine remember only the last
-note, or the last eight notes?</p>
+<p><strong>Guess first:</strong> The machine looks back at the last
+notes before it chooses the next one. When does it make the best
+<em>new</em> songs: if it remembers <strong>only the last note</strong>,
+<strong>a few notes</strong>, or <strong>the last eight
+notes</strong>?</p>
 <h2 id="step-1-the-songs">Step 1: the songs</h2>
 <p>Work in
 <code>exercises/src/main/java/jquanta/music/exercises/level3/SongMachine.java</code>.
@@ -314,7 +316,8 @@ choice? If only one key ever came next, it has none.</li>
 <li>How large is the chance that it sings one of the eight old songs,
 from the first note to the last?</li>
 </ol>
-<p>Guess the second one for eight notes. Then make a chart.</p>
+<p>What do you think the second one is for eight notes? Then make a
+chart.</p>
 <details>
 <summary>Hint</summary>
 
@@ -398,9 +401,9 @@ parts.</p>
 <p>With a short memory, it&#39;s new but it wanders. With a long memory, it
 sounds like a real song, because it <em>is</em> one! The machine doesn&#39;t
 get better at inventing. It gets better at copying.</p>
-<p>The best place is somewhere in the middle, and it isn&#39;t perfect
-either. With more songs, you could look back further before it starts to
-copy.</p>
+<p>The best place is somewhere in the middle: <strong>a few
+notes</strong>. And that isn&#39;t perfect either. With more songs, you
+could look back further before it starts to copy.</p>
 </details>
 
 <h2 id="step-5-rhythm-and-a-strict-judge">Step 5: rhythm, and a strict
@@ -506,46 +509,70 @@ can also go on after a sentence that nobody ever wrote before.</p>
 program sometimes repeats parts of its examples word for word.</p>
 <h2 id="how-sure-is-this">How sure is this?</h2>
 <ul>
-<li><strong>The notes.</strong> We typed the songs from old song books,
-and compared each one with a second source. Folk songs have many
-versions: one book has a longer note, or a small extra note. The year in
-our files is the year of the book. The songs are older than that.</li>
-<li><strong>The numbers</strong> are exact for these eight songs. With
-other songs, you get other numbers. And eight songs are few. The
-researchers in 1957 had 37.</li>
-<li><strong>What sounds good</strong> is your opinion. Do you want to
-know more? Let people listen to one of your songs and to an old song
-that they don&#39;t know. Which one was made by a machine? If they are right
-about half of the time, they are only guessing.</li>
+<li><strong>Exact:</strong> all counts and chances, for these eight
+songs. With other songs, you get other numbers.</li>
+<li><strong>By chance:</strong> the songs that the machine invents. The
+9 in 1,000 of step 5 is counted from many tries.</li>
+<li><strong>From real sources:</strong> the notes. We typed the songs
+from old song books, and compared each one with a second source. Folk
+songs have many versions: one book has a longer note, or a small extra
+note. The year in our files is the year of the book. The songs are older
+than that.</li>
+<li><strong>Our choice:</strong> the rules of the judge, and that &quot;the
+best&quot; is new and still sounds like a song. Do you want to test that? Let
+people listen to one of your songs and to an old song that they don&#39;t
+know. Which one was made by a machine? If they are right about half of
+the time, they are only guessing.</li>
 </ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li>Many songs. Eight are few. The researchers in 1957 had 37.</li>
+<li>The words, the chords, and the plan of a song.</li>
+</ul>
+<p>So the numbers are sure, but they belong to a very small machine.
+What sounds good is your opinion.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
-<ul>
-<li><strong>A song with a plan.</strong> In <em>Au clair de la
-lune</em>, the first line comes back: it goes A, A, B, A. Let your
-machine invent two lines of 8 beats, and put them in that order. What
-does it do to the song?</li>
-<li><strong>Not an old song?</strong> With a memory of eight notes, the
-machine sings an old song in 39% of the cases. So what does it do in the
-other 61%? Look at the places where it can still choose.</li>
-<li><strong>More songs.</strong> Type a song that you like, if it&#39;s old
-enough. <a href="../../../../docs/add_a_piece.html">Add a piece</a>
-shows how. Which of the numbers change?</li>
-</ul>
+<p><strong>A song with a plan.</strong> In <em>Au clair de la lune</em>,
+the first line comes back: it goes A, A, B, A. Let your machine invent
+two lines of 8 beats, and put them in that order. What does it do to the
+song?</p>
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><strong>A song with a plan:</strong> the second time, you know the
-line already. The third time, it feels like coming back. Repeating is no
-work at all for the machine, and most of the eight songs do it too.</li>
-<li><strong>Not an old song?</strong> If it has seen eight notes, there
-are only 7 places where it can still choose. Each time, it&#39;s between two
-or three places in the <em>same</em> song. So it sings an old song after
-all, but it skips a part or sings a part again, like somebody who forgot
-which verse it was.</li>
-</ul>
+<p>The second time, you know the line already. The third time, it feels
+like coming back. Repeating is no work at all for the machine, and most
+of the eight songs do it too.</p>
 </details>
 
+<p><strong>Not an old song?</strong> With a memory of eight notes, the
+machine sings an old song in 39% of the cases. So what does it do in the
+other 61%? Look at the places where it can still choose.</p>
+<details>
+<summary>The answer</summary>
+
+<p>If it has seen eight notes, there are only 7 places where it can
+still choose. Each time, it&#39;s between two or three places in the
+<em>same</em> song. So it sings an old song after all, but it skips a
+part or sings a part again, like somebody who forgot which verse it
+was.</p>
+</details>
+
+<p><strong>More songs.</strong> Give the machine one more song, such as
+<em>Sakura</em> from <a href="../../level-1/7_cherry_blossoms/cherry_blossoms.html">Cherry
+blossoms</a>: <code>Pieces.get(&quot;folk/traditional/sakura&quot;)</code>. Or
+type a song that you like, if it&#39;s old enough. <a href="../../../../docs/add_a_piece.html">Add a piece</a> shows how.
+Which of the numbers change?</p>
+<details>
+<summary>The answer</summary>
+
+<p>With <em>Sakura</em>, there are 444 notes and not 394, and 16
+different keys and not 12. But with a memory of eight notes, the chance
+of an old song only goes from 39% to 37%. One more song hardly helps.
+You need many more before a long memory works.</p>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The songs:</strong> The Golden Book of Favorite Songs, 1923,

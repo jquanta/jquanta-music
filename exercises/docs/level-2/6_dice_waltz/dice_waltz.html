@@ -172,7 +172,7 @@ numbers, an experiment and a chart</li>
 <li><strong>You get:</strong> the table and all 176 bars, and four
 methods to finish</li>
 </ul>
-<p>Around 1793, you could buy a game in Berlin: a sheet with 176 short
+<p>In the 1790s, you could buy a game in Berlin: a sheet with 176 short
 pieces of music, and a table with numbers. Everybody could write waltzes
 with it, even if you knew nothing about music. You only needed two dice.
 A <strong>waltz</strong> is a dance that goes <em>one two three, one two
@@ -180,8 +180,10 @@ three</em>. Such a group of three beats is one <strong>bar</strong>.</p>
 <p>This is how it works. A waltz has 16 bars. For each bar, you throw
 two dice and add them up. The table tells you which of the 176 bars you
 play. That&#39;s all!</p>
-<p>Guess first, and write it down. How many different waltzes are in
-this game? And how long would it take to hear them all?</p>
+<p><strong>Guess first:</strong> One waltz lasts 16 seconds. How long do
+you need to hear every waltz that the dice can make, day and night:
+<strong>about a year</strong>, <strong>about 100 years</strong>, or
+<strong>longer than the universe exists</strong>?</p>
 <h2 id="step-1-throw-the-dice">Step 1: throw the dice</h2>
 <p>Work in
 <code>exercises/src/main/java/jquanta/music/exercises/level2/DiceWaltz.java</code>.
@@ -292,8 +294,8 @@ below.</p>
 there?</h2>
 <p>For each of the 16 places, there are 11 possible throws. How many
 waltzes is that? Let your program find out.</p>
-<p>One waltz lasts 16 seconds. How many years do you need to hear them
-all, day and night?</p>
+<p>One waltz lasts 16 seconds. How many years is that for all of
+them?</p>
 <details>
 <summary>Hint</summary>
 
@@ -313,13 +315,14 @@ take a <code>long</code>.</p>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>waltzes<span class="op">);</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>waltzes <span class="op">*</span> <span class="dv">16</span> <span class="op">/</span> <span class="op">(</span><span class="dv">365</span> <span class="op">*</span> <span class="dv">24</span> <span class="op">*</span> <span class="dv">60</span> <span class="op">*</span> <span class="dv">60</span><span class="op">));</span></span></code></pre></div>
 <p>There are 45,949,729,863,572,161 waltzes, so almost 46 quadrillion.
-You need about <strong>23 billion years</strong> to hear them all. The
-universe is only about 14 billion years old!</p>
-<p>So your waltz is probably new. But the game cheats a little. For
-place 8, all eleven bars sound the same, and for place 16, there are
-only two different ones. So really there are 11 × 11 × … × 11 (14 times)
-× 2 = 759,499,667,166,482 different waltzes. That&#39;s still 385 million
-years of music.</p>
+You need about <strong>23 billion years</strong> to hear them all.
+That&#39;s <strong>longer than the universe exists</strong>: it&#39;s only about
+14 billion years old!</p>
+<p>So your waltz is probably new. But the game cheats a little: some
+rows of throws sound the same. For place 8, all eleven bars sound the
+same, and for place 16, there are only two different ones. So really
+there are 11 × 11 × … × 11 (14 times) × 2 = 759,499,667,166,482
+different waltzes. That&#39;s still 385 million years of music.</p>
 </details>
 
 <h2 id="step-4-find-the-secret-plan">Step 4: find the secret plan</h2>
@@ -541,49 +544,67 @@ chance makes it new, and a plan makes it good.</p>
 
 <h2 id="how-sure-is-this">How sure is this?</h2>
 <ul>
-<li><strong>We don&#39;t know who made the game.</strong> It was sold with
-the name Mozart on it, after Mozart had died. Nobody ever proved that
-Mozart made it. Mozart did write a sheet with small pieces that you can
-put together, in 1787, but without a word about dice.</li>
-<li><strong>There were older games.</strong> Johann Philipp Kirnberger,
-another composer, already printed one in 1757.</li>
-<li><strong>The notes come from old copies, and those don&#39;t always
-agree.</strong> We compared four of them. Often, one copy had a wrong
-note, and we followed the others. In bars 122 and 138, we still aren&#39;t
-sure about one bass note.</li>
-<li><strong>We made a few choices.</strong> We left out the trills and
-the repeats. Eleven bars have two endings, and we took the second one.
-And we chose the speed ourselves.</li>
-<li><strong>The chord names are our idea.</strong> The old game doesn&#39;t
-tell you the plan. Another person may give place 7 another name.</li>
+<li><strong>Exact:</strong> the number of waltzes, and how well the
+notes fit the chords.</li>
+<li><strong>By chance:</strong> your waltz, and the counts of the dice
+in step 1. You get others than we do.</li>
+<li><strong>From real sources:</strong> nobody knows who made the game.
+It was sold with the name Mozart on it, after Mozart had died. Nobody
+ever proved that he made it. He did write a sheet with small pieces that
+you can put together, in 1787, but without a word about dice.</li>
+<li><strong>From real sources:</strong> there were older games. Johann
+Philipp Kirnberger, another composer, already printed one in 1757.</li>
+<li><strong>From real sources:</strong> the notes come from old copies,
+and those don&#39;t always agree. We compared four of them. Often, one copy
+had a wrong note, and we followed the others. In bars 122 and 138, we
+still aren&#39;t sure about one bass note.</li>
+<li><strong>Our choice:</strong> the speed, and the names of the chords.
+The old game doesn&#39;t tell you the plan. Another person may give place 7
+another name.</li>
 </ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li>The trills and the repeats.</li>
+<li>Eleven first endings. Eleven bars have two endings, and we took the
+second one.</li>
+</ul>
+<p>So the plan with the chords is our discovery, not a fact from an old
+book. But 90% against 55% is too much to be luck.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
-<ul>
-<li><strong>Only sevens.</strong> 7 comes most often. So the waltz with
+<p><strong>Only sevens.</strong> 7 comes most often. So the waltz with
 only sevens has the best chance of all lists of throws. How big is that
-chance?</li>
-<li><strong>Really different?</strong> The game has 176 bars. How many
-of them really have different notes?</li>
-<li><strong>A cheating die.</strong> Change <code>throwDice</code> so
-that it nearly always gives 12. Do the waltzes get worse? Why, or why
-not?</li>
-</ul>
+chance?</p>
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><strong>Only sevens:</strong> the chance of one 7 is 1 in 6. For
-sixteen of them, it&#39;s 1 in 6 × 6 × … × 6 (16 times), so 1 in
-2,821,109,907,456. The best chance of all, and still almost zero!</li>
-<li><strong>Really different?</strong> 137. Make one text of all notes
-in a bar, put the texts in a <code>HashSet</code>, and look at its
-size.</li>
-<li><strong>A cheating die:</strong> no, they stay just as good. The row
-for 12 follows the same plan as all other rows. But you hear nearly the
-same waltz every time.</li>
-</ul>
+<p>The chance of one 7 is 1 in 6. For sixteen of them, it&#39;s 1 in 6 × 6 ×
+… × 6 (16 times), so 1 in 2,821,109,907,456. The best chance of all, and
+still almost zero!</p>
 </details>
 
+<p><strong>Really different?</strong> The game has 176 bars. How many of
+them really have different notes?</p>
+<details>
+<summary>The answer</summary>
+
+<ol start="137" type="1">
+<li>Make one text of all notes in a bar, put the texts in a
+<code>HashSet</code>, and look at its size.</li>
+</ol>
+</details>
+
+<p><strong>A cheating die.</strong> Change <code>throwDice</code> so
+that it nearly always gives 12. Do the waltzes get worse? Why, or why
+not?</p>
+<details>
+<summary>The answer</summary>
+
+<p>No, they stay just as good. The row for 12 follows the same plan as
+all other rows. But you hear nearly the same waltz every time.</p>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The game:</strong> Wikipedia, <a href="https://en.wikipedia.org/wiki/Musikalisches_W%C3%BCrfelspiel">Musikalisches
@@ -592,8 +613,6 @@ Würfelspiel</a>. That&#39;s German for <em>musical dice game</em>.</li>
 Taubert of 1956, on <a href="https://imslp.org/wiki/Musikalisches_W%C3%BCrfelspiel%2C_K.516f_(Mozart%2C_Wolfgang_Amadeus)">IMSLP</a>,
 a library of free scores, and three other copies.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../../level-3/1_four_voices/four_voices.html">Four voices, like
 Bach</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>

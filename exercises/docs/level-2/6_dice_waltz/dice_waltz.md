@@ -9,11 +9,11 @@
 - **Java:** a table with two dimensions, chance, big numbers, an experiment and a chart
 - **You get:** the table and all 176 bars, and four methods to finish
 
-Around 1793, you could buy a game in Berlin: a sheet with 176 short pieces of music, and a table with numbers. Everybody could write waltzes with it, even if you knew nothing about music. You only needed two dice. A **waltz** is a dance that goes *one two three, one two three*. Such a group of three beats is one **bar**.
+In the 1790s, you could buy a game in Berlin: a sheet with 176 short pieces of music, and a table with numbers. Everybody could write waltzes with it, even if you knew nothing about music. You only needed two dice. A **waltz** is a dance that goes *one two three, one two three*. Such a group of three beats is one **bar**.
 
 This is how it works. A waltz has 16 bars. For each bar, you throw two dice and add them up. The table tells you which of the 176 bars you play. That's all!
 
-Guess first, and write it down. How many different waltzes are in this game? And how long would it take to hear them all?
+**Guess first:** One waltz lasts 16 seconds. How long do you need to hear every waltz that the dice can make, day and night: **about a year**, **about 100 years**, or **longer than the universe exists**?
 
 ## Step 1: throw the dice
 
@@ -126,7 +126,7 @@ The videos say that Mozart made it. That's not sure at all, see below.
 
 For each of the 16 places, there are 11 possible throws. How many waltzes is that? Let your program find out.
 
-One waltz lasts 16 seconds. How many years do you need to hear them all, day and night?
+One waltz lasts 16 seconds. How many years is that for all of them?
 
 <details>
 <summary>Hint</summary>
@@ -149,9 +149,9 @@ System.out.println(waltzes);
 System.out.println(waltzes * 16 / (365 * 24 * 60 * 60));
 ```
 
-There are 45,949,729,863,572,161 waltzes, so almost 46 quadrillion. You need about **23 billion years** to hear them all. The universe is only about 14 billion years old!
+There are 45,949,729,863,572,161 waltzes, so almost 46 quadrillion. You need about **23 billion years** to hear them all. That's **longer than the universe exists**: it's only about 14 billion years old!
 
-So your waltz is probably new. But the game cheats a little. For place 8, all eleven bars sound the same, and for place 16, there are only two different ones. So really there are 11 × 11 × … × 11 (14 times) × 2 = 759,499,667,166,482 different waltzes. That's still 385 million years of music.
+So your waltz is probably new. But the game cheats a little: some rows of throws sound the same. For place 8, all eleven bars sound the same, and for place 16, there are only two different ones. So really there are 11 × 11 × … × 11 (14 times) × 2 = 759,499,667,166,482 different waltzes. That's still 385 million years of music.
 
 </details>
 
@@ -315,32 +315,54 @@ Many programs that make music or pictures work a bit like that: chance makes it 
 
 ## How sure is this?
 
-- **We don't know who made the game.** It was sold with the name Mozart on it, after Mozart had died. Nobody ever proved that Mozart made it. Mozart did write a sheet with small pieces that you can put together, in 1787, but without a word about dice.
-- **There were older games.** Johann Philipp Kirnberger, another composer, already printed one in 1757.
-- **The notes come from old copies, and those don't always agree.** We compared four of them. Often, one copy had a wrong note, and we followed the others. In bars 122 and 138, we still aren't sure about one bass note.
-- **We made a few choices.** We left out the trills and the repeats. Eleven bars have two endings, and we took the second one. And we chose the speed ourselves.
-- **The chord names are our idea.** The old game doesn't tell you the plan. Another person may give place 7 another name.
+- **Exact:** the number of waltzes, and how well the notes fit the chords.
+- **By chance:** your waltz, and the counts of the dice in step 1. You get others than we do.
+- **From real sources:** nobody knows who made the game. It was sold with the name Mozart on it, after Mozart had died. Nobody ever proved that he made it. He did write a sheet with small pieces that you can put together, in 1787, but without a word about dice.
+- **From real sources:** there were older games. Johann Philipp Kirnberger, another composer, already printed one in 1757.
+- **From real sources:** the notes come from old copies, and those don't always agree. We compared four of them. Often, one copy had a wrong note, and we followed the others. In bars 122 and 138, we still aren't sure about one bass note.
+- **Our choice:** the speed, and the names of the chords. The old game doesn't tell you the plan. Another person may give place 7 another name.
+
+**Left out:**
+
+- The trills and the repeats.
+- Eleven first endings. Eleven bars have two endings, and we took the second one.
+
+So the plan with the chords is our discovery, not a fact from an old book. But 90% against 55% is too much to be luck.
 
 ## Extra challenges
 
-- **Only sevens.** 7 comes most often. So the waltz with only sevens has the best chance of all lists of throws. How big is that chance?
-- **Really different?** The game has 176 bars. How many of them really have different notes?
-- **A cheating die.** Change `throwDice` so that it nearly always gives 12. Do the waltzes get worse? Why, or why not?
+**Only sevens.** 7 comes most often. So the waltz with only sevens has the best chance of all lists of throws. How big is that chance?
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **Only sevens:** the chance of one 7 is 1 in 6. For sixteen of them, it's 1 in 6 × 6 × … × 6 (16 times), so 1 in 2,821,109,907,456. The best chance of all, and still almost zero!
-- **Really different?** 137. Make one text of all notes in a bar, put the texts in a `HashSet`, and look at its size.
-- **A cheating die:** no, they stay just as good. The row for 12 follows the same plan as all other rows. But you hear nearly the same waltz every time.
+The chance of one 7 is 1 in 6. For sixteen of them, it's 1 in 6 × 6 × … × 6 (16 times), so 1 in 2,821,109,907,456. The best chance of all, and still almost zero!
 
 </details>
+
+**Really different?** The game has 176 bars. How many of them really have different notes?
+
+<details>
+<summary>The answer</summary>
+
+137. Make one text of all notes in a bar, put the texts in a `HashSet`, and look at its size.
+
+</details>
+
+**A cheating die.** Change `throwDice` so that it nearly always gives 12. Do the waltzes get worse? Why, or why not?
+
+<details>
+<summary>The answer</summary>
+
+No, they stay just as good. The row for 12 follows the same plan as all other rows. But you hear nearly the same waltz every time.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The game:** Wikipedia, [Musikalisches Würfelspiel](https://en.wikipedia.org/wiki/Musikalisches_W%C3%BCrfelspiel). That's German for *musical dice game*.
 - **The table and the bars:** an edition by Karl Heinz Taubert of 1956, on [IMSLP](https://imslp.org/wiki/Musikalisches_W%C3%BCrfelspiel%2C_K.516f_(Mozart%2C_Wolfgang_Amadeus)), a library of free scores, and three other copies.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Four voices, like Bach](../../level-3/1_four_voices/four_voices.md)

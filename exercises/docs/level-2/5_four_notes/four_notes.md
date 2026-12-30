@@ -13,7 +13,7 @@ On December 22, 1808, it was cold in a theater in Vienna. Ludwig van Beethoven c
 
 A small idea like that, which comes back again and again, is called a **motif**.
 
-Guess first, and write it down. The opening lasts 21 bars, and the strings play 113 notes in it. How many of them belong to this motif?
+**Guess first:** The opening lasts 21 bars, and the strings play 113 notes in it. How many of them belong to this motif: **about 1 in 4**, **about half**, or **almost 4 of every 5**?
 
 ## Step 1: three short, one long
 
@@ -187,7 +187,7 @@ And do the 22 motifs all have the same keys? Print the notes of each one. What s
 <details>
 <summary>The answer</summary>
 
-The voices have 32, 31, 30 and 20 notes, so 113 together. (Three keys at the same moment count as one.) And 22 × 4 = 88 of them are in a motif. That's **78%**, so almost 4 of every 5 notes! The rest are mostly long notes, and the three loud chords at the end.
+The voices have 32, 31, 30 and 20 notes, so 113 together. (Three keys at the same moment count as one.) And 22 × 4 = 88 of them are in a motif. That's 78%, so **almost 4 of every 5** notes! The rest are mostly long notes, and the three loud chords at the end.
 
 What stays, and what changes?
 
@@ -289,32 +289,52 @@ So how can four notes be enough for a whole orchestra?
 
 ## How sure is this?
 
-- **The notes are facts.** We compared a copy that somebody typed with a printed book of 1862, bar by bar. In bar 20, the copy had one wrong note, and we followed the book.
-- **We left something out.** The double bass, the clarinets and the other wind instruments also play in these bars. They mostly play the same notes as the strings, higher or lower.
-- **What a motif is, we chose ourselves.** We only looked at the rhythm. If the three short notes must have the same key too, you find 15 and not 22.
-- **It's only the opening.** The whole first part of the symphony has about 500 bars. The motif comes back very often, but we didn't count it there.
-- **"This is how fate knocks at the door."** Many books say that Beethoven said this about the four notes. But it was his secretary, Anton Schindler, who told that, and he made up many other things. So don't believe it too quickly.
+- **Exact:** how many motifs there are in these 21 bars, with our rule.
+- **From real sources:** the notes. We compared a copy that somebody typed with a printed book of 1862, bar by bar. In bar 20, the copy had one wrong note, and we followed the book.
+- **Our choice:** what a motif is. We only looked at the rhythm. If the three short notes must have the same key too, you find 15 and not 22.
+
+**Left out:**
+
+- The double bass, the clarinets and the other wind instruments. They also play in these bars. They mostly play the same notes as the strings, higher or lower.
+- The rest. The whole first part of the symphony has about 500 bars. The motif comes back very often, but we didn't count it there.
+- A famous story. Many books say that Beethoven said about the four notes: "This is how fate knocks at the door." But it was his secretary, Anton Schindler, who told that, and he made up many other things. So don't believe it too quickly.
+
+So "almost 4 of every 5" is true for the strings in the opening. For the whole symphony, we don't know.
 
 ## Extra challenges
 
-- **Is it luck?** Every voice has many short notes. Maybe you find motifs in any order! Put the notes and rests of each voice in an order by chance with `Collections.shuffle`, and count again. Do that 1,000 times.
-- **Another piece.** Use your program on `Pieces.get("classical/bach/prelude_in_c")`, the piece from [One pattern, a whole piece](../4_one_pattern/one_pattern.md). How many motifs do you find?
-- **A secret letter.** In Morse code, three short signs and a long one are a letter. Which one? In the Second World War, the BBC used this motif on the radio. Why?
+**Is it luck?** Every voice has many short notes. Maybe you find motifs in any order! Put the notes and rests of each voice in an order by chance with `Collections.shuffle`, and count again. Do that 1,000 times.
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **Is it luck?** No. By chance, about 5 motifs are left, and never as many as 22. Make a copy of the list first: `new ArrayList<>(voice.notes())`, because you can't change the list of a voice.
-- **Another piece:** none. Bach has a pattern too, but with only short notes.
-- **A secret letter:** it's the V, and V stands for *victory*. Beethoven couldn't know that: Morse code didn't exist yet.
+No. By chance, about 5 motifs are left, and never as many as 22. Make a copy of the list first: `new ArrayList<>(voice.notes())`, because you can't change the list of a voice.
 
 </details>
+
+**Another piece.** Use your program on `Pieces.get("classical/bach/prelude_in_c")`, the piece from [One pattern, a whole piece](../4_one_pattern/one_pattern.md). How many motifs do you find?
+
+<details>
+<summary>The answer</summary>
+
+None. Bach has a pattern too, but with only short notes.
+
+</details>
+
+**A secret letter.** In Morse code, three short signs and a long one are a letter. Which one? In the Second World War, the BBC used this motif on the radio. Why?
+
+<details>
+<summary>The answer</summary>
+
+It's the V, and V stands for *victory*. Beethoven couldn't know that: Morse code didn't exist yet.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The notes:** the first printed edition of [all works of Beethoven, on IMSLP](https://imslp.org/wiki/Symphony_No.5,_Op.67_(Beethoven,_Ludwig_van)), a library of free scores, and the scores of [Mutopia](https://www.mutopiaproject.org/cgibin/make-table.cgi?searchingfor=beethoven+op.+67).
 - **The first concert, fate and the radio:** Wikipedia, [Symphony No. 5](https://en.wikipedia.org/wiki/Symphony_No._5_(Beethoven)) and [Beethoven concert of 22 December 1808](https://en.wikipedia.org/wiki/Beethoven_concert_of_22_December_1808).
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Can dice write a waltz?](../6_dice_waltz/dice_waltz.md)

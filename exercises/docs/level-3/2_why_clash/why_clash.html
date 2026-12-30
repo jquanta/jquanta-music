@@ -111,8 +111,10 @@ wondered about this for more than 2000 years. The ancient Greeks found
 simple fractions in it. Euler tried to catch it in a formula.</p>
 <p>In 1965, two Dutch researchers, Reinier Plomp and Willem Levelt,
 asked people to listen. They found an answer in the ear itself.</p>
-<p>Guess first, and write it down. C and E sound nice together in the
-middle of the piano. Do they also sound nice two octaves lower?</p>
+<p><strong>Guess first:</strong> C and E sound nice together in the
+middle of the piano. How do they sound two octaves lower: <strong>just
+as nice</strong>, <strong>a bit softer and warmer</strong>, or
+<strong>much rougher</strong>?</p>
 <h2 id="step-1-listen">Step 1: listen</h2>
 <p>Work in
 <code>exercises/src/main/java/jquanta/music/exercises/level3/WhyClash.java</code>.
@@ -323,9 +325,9 @@ that.</p>
 </table>
 <p>The octave is the smoothest, then the fifth. One key apart is the
 roughest. That&#39;s what you heard.</p>
-<p>And two octaves lower, everything is rougher. C and E go from 1.91 to
-5.43! That&#39;s why the left hand of a pianist plays wide chords, and the
-right hand can play close ones.</p>
+<p>And two octaves lower, everything is <strong>much rougher</strong>. C
+and E go from 1.91 to 5.43! That&#39;s why the left hand of a pianist plays
+wide chords, and the right hand can play close ones.</p>
 </details>
 
 <h2 id="step-5-whole-chords">Step 5: whole chords</h2>
@@ -371,7 +373,7 @@ first.</p>
 </tbody>
 </table>
 <p>Major and minor are the smoothest of these. They are also the chords
-that almost all songs use.</p>
+that most songs use.</p>
 <p>But look at the two of them. The difference is tiny. So roughness
 can&#39;t explain why one sounds bright, and the other one dark.</p>
 </details>
@@ -392,48 +394,75 @@ further apart before your ear can separate them.</li>
 </details>
 
 <h2 id="how-sure-is-this">How sure is this?</h2>
-<p>The roughness is real: people hear it, and it starts in the ear. But
-that doesn&#39;t mean that people <em>dislike</em> it.</p>
 <ul>
-<li><strong>The numbers depend on our choices.</strong> 6 tones, each
-0.88 times as strong: a real piano is different, and so is a flute. If
-you change this, the valleys stay, but their depth changes.</li>
-<li><strong>Maybe it&#39;s not the roughness.</strong> In 2010, researchers
-tested the taste of many people. Who disliked roughness did not dislike
-clashing chords more than others. But people who liked tones that fit in
-<em>one</em> ladder also liked smooth chords more.</li>
-<li><strong>A part of it is learned.</strong> The Tsimane&#39;, a people in
-the Amazon rainforest, heard the roughness just as well. They didn&#39;t
-like it. But they liked clashing chords just as much as smooth
-ones.</li>
-<li><strong>A clash is useful.</strong> C7 is twice as rough as C, and
-you hear chords like it in all kinds of songs. Music without any
-roughness is like food without salt.</li>
+<li><strong>Exact:</strong> the sums, and where the valleys are. For
+tones that are 1, 2, 3, 4 times as fast, they are at the simple
+fractions.</li>
+<li><strong>From real sources:</strong> the roughness. People hear it,
+and it starts in the ear. Plomp and Levelt measured it, and the formula
+of Sethares comes close to their curve.</li>
+<li><strong>From real sources:</strong> maybe it&#39;s not only the
+roughness. In 2010, researchers tested the taste of many people. People
+who disliked roughness did not dislike clashing chords more than others.
+But people who liked tones that fit in <em>one</em> ladder also liked
+smooth chords more.</li>
+<li><strong>From real sources:</strong> a part of it is learned. The
+Tsimane&#39;, a people in the Amazon rainforest, heard the roughness just as
+well, and they didn&#39;t like it. But they liked clashing chords just as
+much as smooth ones.</li>
+<li><strong>Our choice:</strong> 6 tones, each 0.88 times as strong as
+the one before. A real piano is different, and so is a flute.</li>
 </ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li>What you are used to, and what came before the chord.</li>
+<li>That a clash is useful. C7 is twice as rough as C, and you hear
+chords like it in all kinds of songs. Music without any roughness is
+like food without salt.</li>
+</ul>
+<p>So you can calculate how <em>rough</em> a chord is. If people
+<em>like</em> it, you can&#39;t calculate.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
-<ul>
-<li><strong>Another instrument.</strong> Give the strings only the tones
-1, 3 and 5, a bit like a clarinet. Which valleys disappear?</li>
-<li><strong>The smoothest chord.</strong> Take key 60, and two more keys
-between 60 and 72. There are 55 pairs. Which chord is the smoothest? Do
-you agree?</li>
-<li><strong>A new kind of music.</strong> What if the tones of a string
-were not 1, 2, 3, 4 times as fast, but 1, 2.1, 3.2 and 4.3 times? Where
-are the valleys now? Would our piano still sound good?</li>
-</ul>
+<p><strong>Another instrument.</strong> Give the strings only the tones
+1, 3 and 5, a bit like a clarinet. Which valleys disappear?</p>
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><strong>The smoothest chord:</strong> 60, 67, 70. It has the smooth
-fifth, and no two keys that are less than 3 apart. Major comes later. So
-people don&#39;t simply choose the smoothest chords.</li>
-<li><strong>A new kind of music:</strong> the valleys move with the
-tones. William Sethares made music with sounds and scales that he
-designed together like this.</li>
-</ul>
+<p>Almost all of them: 6/5, 5/4, 4/3, 3/2 and 2. The one at 5/3 stays.
+There, tone 5 of the first string and tone 3 of the other one are
+exactly the same. The octave is still very smooth, with 0.03. But it
+isn&#39;t a valley anymore, because the places next to it are smooth
+too.</p>
 </details>
 
+<p><strong>The smoothest chord.</strong> Take key 60, and two more keys
+between 60 and 72. There are 55 pairs. Which chord is the smoothest? Do
+you agree?</p>
+<details>
+<summary>The answer</summary>
+
+<p>60, 67, 70. It has the smooth fifth, and no two keys that are less
+than 3 apart. Major comes later. So people don&#39;t simply choose the
+smoothest chords.</p>
+</details>
+
+<p><strong>A new kind of music.</strong> What if the tones of a string
+were not 1, 2, 3, 4 times as fast, but 1, 2.1, 3.2 and 4.3 times? Where
+are the valleys now? Would our piano still sound good?</p>
+<details>
+<summary>The answer</summary>
+
+<p>The valleys move with the tones. There are six now. One is at 2.1:
+that&#39;s the new octave! Two others are at 1.34, which is 4.3/3.2, and at
+1.52, which is 3.2/2.1.</p>
+<p>Our piano would sound bad. The old octave, 2 times as fast, now has a
+roughness of 1.38. With four normal tones, it&#39;s only 0.02. William
+Sethares made music with sounds and scales that he designed together
+like this.</p>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The ear:</strong> Reinier Plomp and Willem Levelt, <a href="https://doi.org/10.1121/1.1909741">Tonal consonance and critical
@@ -446,8 +475,6 @@ differences reveal the basis of consonance</a>, 2010.</li>
 <li><strong>The Tsimane&#39;:</strong> Josh McDermott and others, <a href="https://pubmed.ncbi.nlm.nih.gov/27409816/">Indifference to
 dissonance in native Amazonians</a>, 2016.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../3_tiny_steps/tiny_steps.html">Sad
 in tiny steps</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>

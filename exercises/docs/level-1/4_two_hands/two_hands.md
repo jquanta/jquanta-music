@@ -15,7 +15,7 @@ Did it work? If not, you are not the only one. Often, one hand follows the other
 
 Your computer has no trouble with it at all. So let it teach you.
 
-Guess first, and write it down. What is harder: 4 against 8, or 4 against 5?
+**Guess first:** What is harder to tap: **4 against 8**, or **4 against 5**?
 
 ## Step 1: one hand
 
@@ -38,7 +38,7 @@ With 30 beats per minute, every round lasts 2 seconds. Tap along with the right 
 
 `sound.addAt(1.5, 0.5, 76)` plays the key 76. It starts at beat 1.5, and lasts half a beat.
 
-With 3 notes in a round, each note lasts 1/3 of a beat. So the notes start at 0, 1/3, 2/3, 1, and so on.
+With 3 notes in a round, each note lasts 1/3 of a beat. The notes start at 0, 1/3, 2/3, 1, and so on.
 
 Do all notes of a round come at the same time? Then you have used `1 / 3`. For Java, that's 0! With whole numbers, it throws away everything behind the point. Write `1.0 / 3`.
 
@@ -218,7 +218,7 @@ static int stepsFor(int right, int left) {
 | 5 against 4 | 20 | 8 |
 | 8 against 7 | 56 | 14 |
 
-A big number isn't always hard. 8 against 4 is easy: every note of the slow hand comes together with a note of the fast hand. But 5 against 4 needs 20 steps, and after the first note, the hands never meet until the next round.
+A big number isn't always hard. 8 against 4 is easy: every note of the slow hand comes together with a note of the fast hand. But 5 against 4 needs 20 steps. After the first note, the hands don't meet until the next round. So for most people, **4 against 5** is harder.
 
 In mathematics, this smallest number is called the **least common multiple**.
 
@@ -242,7 +242,7 @@ At 500, the right hand plays 25 notes in a second. It's more like a rattle. Now 
 <details>
 <summary>The answer</summary>
 
-You don't hear a rhythm anymore. You hear two **tones**! A tone is nothing else than something that repeats very fast. Above about 20 times in a second, your ear makes a tone of it.
+You don't hear a rhythm anymore. You hear two **tones**! A tone is just something that repeats very fast. Above about 20 times in a second, your ear makes a tone of it.
 
 On the piano, the key 57 vibrates 220 times in a second, and the key 64 almost exactly 330 times. Listen to them together:
 
@@ -276,24 +276,48 @@ So why is it so hard together?
 
 ## How sure is this?
 
-- **The counting is certain.** You can check every pair with a pencil.
-- **What is hard, is not.** Fewer steps are often easier, but there is no exact rule. It depends on the speed, on your practice, and on the music that you know.
-- **It's not hard for everybody.** Arthur Jones studied the music of Africa. He wrote in 1959 that if you grow up with 3 against 2, it's just as normal as tapping together. So a part of "hard" is only "new".
-- **The piano is a tiny bit off.** The key 64 vibrates 329.6 times in a second, and not 330. [Why 12 keys?](../../level-2/3_twelve_keys/twelve_keys.md) is about that.
+- **Exact:** the steps and the sounds of every pair. You can check them with a pencil.
+- **From real sources:** the experiment with two tones, and that you hear a tone from about 20 times in a second.
+- **From real sources:** it's not hard for everybody. Arthur Jones studied the music of Africa. He wrote in 1959 that if you grow up with 3 against 2, it's just as normal as tapping together. So a part of "hard" is only "new".
+- **Our choice:** we use the number of steps to say how hard a pair is. Fewer steps are often easier, but it's not an exact rule.
+
+**Left out:**
+
+- Your speed, your practice, and the music that you know. They matter a lot.
+- The piano is a tiny bit off. The key 64 vibrates 329.6 times in a second, and not 330. [Why 12 keys?](../../level-2/3_twelve_keys/twelve_keys.md) is about that.
+
+So the counting is right for everybody. How hard it is for *you*, only your own hands can tell.
 
 ## Extra challenges
 
-- **Learn it.** Use your program as a teacher. Start with 20 rounds per minute. Which speed can you reach today? And tomorrow?
-- **Three hands.** Ask a friend, and tap 4 against 5 against 6. How many steps do you need? Then listen to it as tones: the keys 57, 61 and 64.
-- **A rule.** Count for a few pairs how often the hands meet in one round. What do you get if you multiply that by the number of steps?
+**Learn it.** Use your program as a teacher. Start with 20 rounds per minute. Which speed can you reach today? And tomorrow?
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **Three hands:** 60 steps. As a rhythm, it's a mess. But as tones, it's a major chord, the bright one of [Bright or dark?](../2_bright_or_dark/bright_or_dark.md)
-- **A rule:** you get the two numbers of notes, multiplied. For 6 against 4, the hands meet 2 times, and 2 × 12 = 24 = 6 × 4. So if the hands meet only once, the number of steps is as large as it can be.
+Every person gets another number, so write yours down. This often helps: say the words of step 4 first, without tapping. Then tap with them. Only go faster when it goes well five rounds in a row. Is it a mess again? Then go back to the last speed that worked.
 
 </details>
+
+**Three hands.** Ask a friend, and tap 4 against 5 against 6. How many steps do you need? Then listen to it as tones: the keys 57, 61 and 64.
+
+<details>
+<summary>The answer</summary>
+
+60 steps. As a rhythm, it's a mess. But as tones, it's a major chord, the bright one of [Bright or dark?](../2_bright_or_dark/bright_or_dark.md)
+
+</details>
+
+**A rule.** Count for a few pairs how often the hands meet in one round. What do you get if you multiply that by the number of steps?
+
+<details>
+<summary>The answer</summary>
+
+You get the two numbers of notes, multiplied. For 6 against 4, the hands meet 2 times, and 2 × 12 = 24 = 6 × 4. So if the hands meet only once, the number of steps is as large as it can be.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
@@ -301,7 +325,5 @@ So why is it so hard together?
 - **West Africa, and Arthur Jones:** Wikipedia, [Cross-beat](https://en.wikipedia.org/wiki/Cross-beat).
 - **From 20 times in a second, you hear a tone:** Wikipedia, [Hearing range](https://en.wikipedia.org/wiki/Hearing_range).
 - **The experiment:** Stuart Klapp and others, [On marching to two different drummers](https://pubmed.ncbi.nlm.nih.gov/2934510/), 1985.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Twelve bars](../5_twelve_bars/twelve_bars.md)

@@ -13,8 +13,6 @@ Bach lived in Germany from 1685 to 1750. For many years, his choirs sang in chur
 
 Music students all over the world still learn from these pieces. And they learn rules from them.
 
-Guess first, and write it down. You have a row of 12 chords. Java may choose the notes for all four voices. How many different ways are there: thousands, millions, or more?
-
 ## The rules
 
 Our row is `Progression.of(Scale.major(C), "I vi IV ii V7 I IV V7 vi ii V7 I")`. There are four voices, and each one has a lowest and a highest key:
@@ -40,6 +38,8 @@ Our row is `Progression.of(Scale.major(C), "I vi IV ii V7 I IV V7 vi ii V7 I")`.
 
 **And of course:** the voices move as little as possible. Add up how many keys all four voices move. Less is better.
 
+**Guess first:** You have a row of 12 chords. Java may choose the notes for all four voices. How many different ways are there: **thousands**, **millions**, or **more than a million million**?
+
 ## Step 1: one chord
 
 Work in `exercises/src/main/java/jquanta/music/exercises/level3/FourVoices.java`. Make a type for four notes, and find all ways to sing one chord. How many are there for C? And for G7?
@@ -58,7 +58,7 @@ How many rows of 12 chords can you make with these? For now, forget rules 5 and 
 <details>
 <summary>The answer</summary>
 
-Multiply all 12 numbers: 1,397,115,549,333,504. That is more than 1,000 million million. If your computer checks a million rows per second, it needs 44 years.
+Multiply all 12 numbers: 1,397,115,549,333,504. That is **more than a million million**. It's even more than 1,000 times as many! If your computer checks a million rows per second, it needs 44 years.
 
 </details>
 
@@ -107,7 +107,7 @@ Make a type with three things: the four notes, how many keys the voices have mov
 - From the same start: **98** keys, 10 less than in step 3.
 - From the best start, which is 48, 55, 60, 64: **90** keys.
 
-It's ready before you can blink. You never look at more than 24 × 24 steps between two chords. That is a few thousand in total, and not a million millions.
+It's ready before you can blink. You never look at more than 24 × 24 steps between two chords. That is a few thousand in total. And you did look at everything that matters: with rules 5 and 6, 4,305,921,680 rows are still allowed, and none of them is better.
 
 This is called **dynamic programming**. The same idea compares DNA, and corrects your spelling.
 
@@ -144,31 +144,61 @@ Java can follow the rules, and it finds the smoothest row of more than 1,000 mil
 
 ## How sure is this?
 
-The best row is really the best one, *for these rules*. You can check that with a short row: try everything, and compare.
+- **Exact:** the best row is really the best one, *for these rules*. You can check that with a short row: try everything, and compare.
+- **From real sources:** the rules. But Bach had no list like this. Others wrote rules down by looking at music like his. Books don't agree on every detail.
+- **Our choice:** the bass always sings the root. Bach often gives it another note of the chord. That makes the bass much smoother.
+- **Our choice:** we count keys, because a computer can count. What do you think we should count?
 
-- **Bach had no list of rules like this.** Others wrote rules down by looking at music like his. Books don't agree on every detail, and we left out a lot.
-- **The bass may do more.** Bach often gives it another note of the chord. That makes the bass much smoother.
-- **Smooth is not the same as beautiful.** We count keys because a computer can count. What do you think we should count?
+**Left out:**
+
+- Many other rules, and the notes between the chords. Bach's voices often walk from one chord to the next with an extra note.
+- The words of the song. Bach chose his chords for them too.
+
+So the program finds the smoothest row. Smooth is not the same as beautiful.
 
 ## Extra challenges
 
-- **Under a melody.** Bach often started with a melody. Give the soprano these notes: 67, 69, 69, 69, 71, 72, 72, 71, 72, 69, 71, 72. Let Java find the other three voices.
-- **Check it.** Take only the first four chords. Try all rows, and see if you get the same answer as in step 4.
-- **More freedom for the bass.** Leave out rule 3. How much smoother does it get? And does it still sound like the same chords?
-- **A nicer alto.** Give points for a voice that repeats its note too often. Which row do you get now?
+**Under a melody.** Bach often started with a melody. Give the soprano these notes: 67, 69, 69, 69, 71, 72, 72, 71, 72, 69, 71, 72. Let Java find the other three voices.
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **Under a melody:** the voices move 92 keys. Try your own melody too. It often fails: with these six rules, many melodies have no answer. Which rule is the strictest?
+The voices move 92 keys. Try your own melody too. It often fails: with these six rules, many melodies have no answer. Which rule is the strictest?
 
 </details>
+
+**Check it.** Take only the first four chords, and start with the lowest way to sing C. Try all rows, and see if you get the same answer as with step 4.
+
+<details>
+<summary>The answer</summary>
+
+Yes, both give **21** keys. If you may choose the start as well, there are 170,016 rows for these four chords. Only 16,366 of them follow the rules, and the best one moves 15 keys. For the computer, that's still easy. For 12 chords, it isn't.
+
+</details>
+
+**More freedom for the bass.** Leave out rule 3. How much smoother does it get? And does it still sound like the same chords?
+
+<details>
+<summary>The answer</summary>
+
+Much smoother: **44** keys, and not 90. The bass moves only 6 keys in the whole row. In the best row with rule 3, it moves 52. The chords have the same notes, but they feel less firm. Your ears like to hear the root at the bottom, above all in the last chord.
+
+</details>
+
+**A nicer alto.** In the best row, the alto sings the same note as before 5 times. Count 3 extra keys each time that it repeats its note. Which row do you get now?
+
+<details>
+<summary>The answer</summary>
+
+One in which the alto repeats its note only 2 times. The voices now move 96 keys, so 6 more. That's the price for a nicer alto. With 1 or 2 extra keys, you still get a row that moves 90 keys.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **Bach's pieces:** Wikipedia has [the whole list](https://en.wikipedia.org/wiki/List_of_chorale_harmonisations_by_Johann_Sebastian_Bach), and tells you which old songs he used.
 - **The rules:** Wikipedia explains [voice leading](https://en.wikipedia.org/wiki/Voice_leading), and why [parallel fifths](https://en.wikipedia.org/wiki/Consecutive_fifths) are avoided.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Why do some chords clash?](../2_why_clash/why_clash.md)

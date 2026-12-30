@@ -13,11 +13,13 @@
 
 After this page, you can hear what holds a melody together, in this song and in others. And you can make one yourself.
 
+**Guess first:** If a part of a song comes back, you have to learn it only once. How much of this song does a singer have to learn: **all of it**, **a bit more than half**, or **less than a quarter**?
+
 ## Step 1: hear
 
 Run `exercises/src/main/java/jquanta/music/exercises/level1/CherryBlossoms.java`. You hear a singer and a koto, for almost a minute. We don't have a voice or a koto, so a guitar plays both. There is nothing to look at. That's on purpose: close your eyes.
 
-Guess first, and write it down. You will need your paper later.
+Write down what you think. You will need your paper later.
 
 - Sing the first six notes. What do you notice?
 - One part comes back right away. Can you raise a hand when it starts again?
@@ -56,7 +58,7 @@ Now give every part a letter. The first two bars are **A**. The orange part is *
 <details>
 <summary>The answer</summary>
 
-**A B B A C.** In bars 11 and 12, the beginning comes back. Only the last two bars are new. So the singer has to learn 8 bars, and sings 14.
+**A B B A C.** In bars 11 and 12, the beginning comes back. Only the last two bars are new. So the singer has to learn 8 bars, and sings 14. That's **a bit more than half**.
 
 </details>
 
@@ -70,15 +72,15 @@ Two pairs are real neighbors: E and F, and B and C. There is no other key betwee
 
 A melody is a few notes, how long they are, and their order. Which one makes it *Sakura*? You can find out. Change one thing, and listen if it's still the same song.
 
-Make this table on paper. Before you listen, write down your guess. Then give every version a number from 1 (never heard it before) to 10 (yes, that's *Sakura*!).
+Make this table on paper. Before you listen, write down what you think. Then give every version a number from 1 (never heard it before) to 10 (yes, that's *Sakura*!).
 
-| Version | What you run | My guess | My number |
+| Version | In the code | I think | I hear |
 |---|---|---|---|
-| The real one | `play(TUNE);` | | 10 |
-| Two other notes | `play(Remix.otherNotes(…));` | | |
-| All notes just as long | `play(Remix.sameLengths(TUNE));` | | |
-| Another order | `play(Remix.mixedUp(TUNE));` | | |
-| Backwards | `play(Remix.backwards(TUNE));` | | |
+| The real one | `TUNE` | | 10 |
+| Two other notes | `otherNotes` | | |
+| All notes just as long | `sameLengths` | | |
+| Another order | `mixedUp` | | |
+| Backwards | `backwards` | | |
 
 Take away the `//` for only **one** line at a time. Otherwise, you hear them all after each other.
 
@@ -180,38 +182,69 @@ So a melody isn't about how many notes you have. It's about what you do with the
 
 ## How sure is this?
 
-- **The notes are facts.** We took them from a Japanese book of 1888, and compared them with a modern score. Bars 1 to 12 are the same in both. In bars 13 and 14, the rhythm is a bit different, and we followed the old book.
-- **Which version is still *Sakura*, is not a fact.** You tested it with your own ears. And you knew the real one already. Somebody who grew up with this song can hear it very differently.
-- ***Dark* and *bright* are words.** You find them in books, but you can't measure them. Maybe we learn it from the songs around us. In [Bright or dark?](../2_bright_or_dark/bright_or_dark.md), you do a test about that.
-- **The song isn't as old as people often say.** It comes from the city, from the time before 1868. The words of the book aren't the same as the ones that most children learn now. Those are from 1941.
-- **The tempo is ours.** The book doesn't say how fast it goes.
-- **We don't know why the long E comes last.** We only counted. Maybe the maker did it on purpose, and maybe it just felt right.
+- **Exact:** what you count in the notes: five different ones, the long ones, the parts that come back, and the small steps.
+- **By chance:** the version with another order. It's new every time. The 24 moves that skip a height are an average.
+- **From real sources:** the notes. We took them from a Japanese book of 1888, and compared them with a modern score. Bars 1 to 12 are the same in both. In bars 13 and 14, the rhythm is a bit different, and we followed the old book.
+- **From real sources:** the song isn't as old as people often say. It comes from the city, from the time before 1868. The words in the book aren't the same as the ones that most children learn now. Those are from 1941.
+- **Our choice:** how fast it goes. The book doesn't say that.
+- **Your own ears:** which version is still *Sakura*. You knew the real one already. Somebody who grew up with this song can hear it very differently.
+
+**Left out:**
+
+- Why *dark* and *bright* sound like that. You find these words in books, but you can't measure them. Maybe we learn it from the songs around us. In [Bright or dark?](../2_bright_or_dark/bright_or_dark.md), you do a test about that.
+- Why the long E comes last. We only counted. Maybe the maker did it on purpose, and maybe it just felt right.
+- The words of the song, the voice, and the sound of a real koto.
+
+So the plan of the song is sure. What makes it *Sakura* for you, only you can say.
 
 ## Extra challenges
 
-- **The visitor.** The koto has the same five notes. But once, it plays another one! Write `new PieceMap(SAKURA).show();` and listen. Can you find it?
-- **Only black keys.** Run `play(Remix.otherNotes(TUNE, "E F A B C", "Eb Gb Ab Bb Db"));`. All five notes are black keys now. You have heard this version before. When?
-- **Another end.** Can you write *Sakura* with `addPart` and `setPlan`? You have the beginning already. Then change only the last note into an F, and listen. Does the song still sound finished?
-- **The other five notes.** Make your own tune again with `tune.setNotes("E G A B D");`. Does it have another mood?
+**The visitor.** The koto has the same five notes. But once, it plays another one! Write `new PieceMap(SAKURA).show();` and listen. Can you find it?
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **The visitor:** it's in bar 13, the first note, where the singer is silent. It's a D. In the book, none of the 13 strings is tuned to a D. But a koto player can push a string down with the left hand, and then it sounds higher. So a C can become a D.
-- **Only black keys:** it's the version with two other notes, one key lower. So if you play only on the black keys of a piano, you always have five notes of the bright kind.
-- **Another end:** this is *Sakura*. For the other end, make the last `E2` an `F2`.
-
-  ```java
-  tune.addPart("A", "A A B2 | A A B2");
-  tune.addPart("B", "A B c B | A B/A/ F2 | E C E F | E E/C/ B,2");
-  tune.addPart("C", "z E F2 | B/A/ F E2");
-  tune.setPlan("ABBAC");
-  ```
-
-  Now the last long note is an F, just like in the middle of the song. Do you want one more note after it?
-- **The other five notes:** they are the same kind as the five notes of the solo in [Twelve bars](../5_twelve_bars/twelve_bars.md): the steps between them are just as big. So your tune can sound a bit like the blues.
+It's in bar 13, the first note, where the singer is silent. It's a D. In the book, none of the 13 strings is tuned to a D. But a koto player can push a string down with the left hand, and then it sounds higher. So a C can become a D.
 
 </details>
+
+**Only black keys.** Run `play(Remix.otherNotes(TUNE, "E F A B C", "Eb Gb Ab Bb Db"));`. All five notes are black keys now. You have heard this version before. When?
+
+<details>
+<summary>The answer</summary>
+
+It's the version with two other notes, one key lower. So if you play only on the black keys of a piano, you always have five notes of the bright kind.
+
+</details>
+
+**Another end.** Can you write *Sakura* with `addPart` and `setPlan`? You have the beginning already. Then change only the last note into an F, and listen. Does the song still sound finished?
+
+<details>
+<summary>The answer</summary>
+
+This is *Sakura*. For the other end, make the last `E2` an `F2`.
+
+```java
+tune.addPart("A", "A A B2 | A A B2");
+tune.addPart("B", "A B c B | A B/A/ F2 | E C E F | E E/C/ B,2");
+tune.addPart("C", "z E F2 | B/A/ F E2");
+tune.setPlan("ABBAC");
+```
+
+Now the last long note is an F, just like in the middle of the song. Do you want one more note after it?
+
+</details>
+
+**The other five notes.** Make your own tune again with `tune.setNotes("E G A B D");`. Does it have another mood?
+
+<details>
+<summary>The answer</summary>
+
+They are the same kind as the five notes of the solo in [Twelve bars](../5_twelve_bars/twelve_bars.md): the steps between them are just as big. So your tune can sound a bit like the blues.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
@@ -219,7 +252,5 @@ So a melody isn't about how many notes you have. It's about what you do with the
 - **The song, its age and its plan:** Wikipedia, [Sakura Sakura](https://en.wikipedia.org/wiki/Sakura_Sakura).
 - **Dark and bright:** Wikipedia, [Yo scale](https://en.wikipedia.org/wiki/Yo_scale).
 - **The koto:** Wikipedia, [Koto](https://en.wikipedia.org/wiki/Koto_(instrument)). How you push a string down: [Koto's technique](https://kawai-samisen-koto-en.blogspot.com/2024/02/blog-post.html).
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [The chord that wants to go home](../../level-2/1_going_home/going_home.md)

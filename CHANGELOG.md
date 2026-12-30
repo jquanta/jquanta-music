@@ -9,6 +9,9 @@ Not released yet.
 ### The exercises
 
 - On many exercise pages, the names of data and of ready-made code are links now. One click shows you the numbers or the code on GitHub.
+- Every exercise page is clearer. You begin with a guess between three answers, and later on the page you see if you were right.
+- "How sure is this?" now tells you for each part if it's exact, comes from a real source, or is our own choice. It also says what we left out.
+- Every extra challenge has its own answer right below it, and more of them have an answer now. For example: how much smoother do four voices get if the bass is free, and what happens if the tones of a string are changed?
 
 ## 0.2.0 (29 December 2026)
 

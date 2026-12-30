@@ -174,9 +174,10 @@ Why does one sound bright, and the other one dark?</strong></p>
 think: how cozy. With another kind, you think: don&#39;t go in!</p>
 <p>Musicians have a simple trick for this. They call it
 <strong>major</strong> and <strong>minor</strong>.</p>
-<p>Guess first, and write it down. Somebody plays ten chords for you.
-How many times will you hear correctly if it is major or minor? And how
-many would you have right if you only guess?</p>
+<p><strong>Guess first:</strong> An old song has 26 notes, and it sounds
+bright. You want to make it dark. How many of the notes do you have to
+change: <strong>all 26</strong>, <strong>about half</strong> of them, or
+<strong>fewer than 10</strong>?</p>
 <h2 id="step-1-one-key">Step 1: one key</h2>
 <p>Work in
 <code>exercises/src/main/java/jquanta/music/exercises/level1/BrightOrDark.java</code>.
@@ -204,9 +205,12 @@ for each.</p>
 it?</h2>
 <p>You knew which chord was which. Now test yourself without
 knowing.</p>
+<p>What do you think? You hear ten chords, and you say for each one if
+it is major or minor. How many will you have right? And how many would
+you have right if you only guess? Write it down.</p>
 <p>Let your program play ten chords. Each one starts at a random key
 from 55 to 66, and is major or minor by chance. Write down what you
-hear. Only when the music stops, the program prints the answers.</p>
+hear. The program prints the answers when the music stops.</p>
 <details>
 <summary>Hint</summary>
 
@@ -394,8 +398,9 @@ count them.</p>
 <details>
 <summary>The answer</summary>
 
-<p>Only <strong>8</strong> of the 26. Note 3 and note 6 of the scale are
-one key lower. Note 7 is lower too, but it&#39;s not in this song.</p>
+<p>Only <strong>8</strong> of the 26, so <strong>fewer than 10</strong>.
+Note 3 and note 6 of the scale are one key lower. Note 7 is lower too,
+but it&#39;s not in this song.</p>
 <p>The composer Gustav Mahler used this song in minor in his first
 symphony. There it sounds like a slow, sad march.</p>
 </details>
@@ -421,56 +426,75 @@ says one thing and the speed says the other.</p>
 <ul>
 <li><strong>What is different:</strong> the middle key of the chord, and
 by only one step.</li>
-<li><strong>Why it feels different:</strong> we partly learn that. You
-have heard minor with sad words and in dark scenes since you were a
-baby, and major with parties. It&#39;s not sure if there is also another
-reason.</li>
+<li><strong>Why it feels different:</strong> we partly learn that. Since
+you were a baby, you have heard minor with sad words and in dark scenes,
+and major with parties. Nobody knows for sure if there is another reason
+too.</li>
 <li><strong>It never works alone:</strong> the speed, how loud it is,
 and the instrument matter too.</li>
 </ul>
 </details>
 
 <h2 id="how-sure-is-this">How sure is this?</h2>
-<p>What you count is certain: one key in the chord, and 8 notes in the
-song. What people feel is something you can only ask.</p>
 <ul>
-<li><strong>Children learn it.</strong> In Canada, researchers let
-children listen to music. Children of 5 only used the speed to say if it
-was happy or sad. Children from 6 to 8 also used major and minor.</li>
-<li><strong>Does everybody hear it?</strong> Researchers asked 170
-people in Papua New Guinea. In almost every village, major sounded
-happier. But not in the village where people knew the least Western
-music. They write that they can&#39;t be sure if it is the same for all
-people.</li>
-<li><strong>There are happy songs in minor.</strong> A lot of dance
-music is in minor.</li>
+<li><strong>Exact:</strong> one key is different in the chord, and 8 of
+the 26 notes are different in the song. The chances with the coins are
+exact too: 1 in 93 people has 9 or 10 right by luck.</li>
+<li><strong>From real sources:</strong> children learn it. Researchers
+in Canada let children listen to music. Children of 5 only used the
+speed to say if it was happy or sad. Children from 6 to 8 also used
+major and minor.</li>
+<li><strong>From real sources:</strong> maybe not everybody hears it.
+Researchers asked 170 people in Papua New Guinea which rows of chords
+made them happier. In every group, that was major more often, except in
+one: the group that knew the least Western music. The researchers write
+that they can&#39;t be sure if it is the same for all people.</li>
+<li><strong>Our choice:</strong> the song, and the speeds 70 and
+160.</li>
 </ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li>Happy songs in minor. A lot of dance music is in minor.</li>
+<li>Loudness, high and low notes, and the instrument. They change the
+feeling too.</li>
+</ul>
+<p>So you can trust what you count. What people feel is something that
+you can only ask, and not everybody will say the same.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
-<ul>
-<li><strong>The end of the song.</strong> The last line of Frère Jacques
+<p><strong>The end of the song.</strong> The last line of Frère Jacques
 is 1, 5, 1, but this 5 is an octave lower: 12 keys down. Play it
-twice.</li>
-<li><strong>A bright end.</strong> Play four minor chords, but make the
-last one major. What happens?</li>
-<li><strong>Your own scale.</strong> Make another row of seven steps
-that are 12 keys together, such as 1, 2, 2, 2, 1, 2, 2. Play the song in
-it. Which word fits?</li>
-</ul>
+twice.</p>
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><strong>The end of the song:</strong> take the note of the scale and
-subtract 12: <code>scale.get(4) - 12</code>.</li>
-<li><strong>A bright end:</strong> it&#39;s as if somebody opens the
-curtains. In old church music, this happens so often that it has a name:
-a Picardy third.</li>
-<li><strong>Your own scale:</strong> 1, 2, 2, 2, 1, 2, 2 is called
-Phrygian. You can hear it in flamenco. The first step is so small that
-it sounds even darker than minor.</li>
-</ul>
+<p>Take the note of the scale and subtract 12:
+<code>scale.get(4) - 12</code>. In major and in minor, these three notes
+are the same. So if you hear only this line, you can&#39;t tell if the song
+is bright or dark!</p>
 </details>
 
+<p><strong>A bright end.</strong> Play four minor chords, but make the
+last one major. What happens?</p>
+<details>
+<summary>The answer</summary>
+
+<p>It&#39;s as if somebody opens the curtains. In old church music, this
+happens so often that it has a name: a Picardy third.</p>
+</details>
+
+<p><strong>Your own scale.</strong> Make another row of seven steps that
+are 12 keys together, such as 1, 2, 2, 2, 1, 2, 2. Play the song in it.
+Which word fits?</p>
+<details>
+<summary>The answer</summary>
+
+<p>The row 1, 2, 2, 2, 1, 2, 2 is called Phrygian. You can hear it in
+flamenco. The first step is only one key. Many people find it even
+darker than minor.</p>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The children:</strong> Simone Dalla Bella and others, <a href="https://doi.org/10.1016/s0010-0277(00)00136-0">A developmental
@@ -481,8 +505,6 @@ major versus minor music</a>, 2022.</li>
 <li><strong>The song:</strong> Wikipedia tells you about <a href="https://en.wikipedia.org/wiki/Fr%C3%A8re_Jacques">Frère
 Jacques</a>, and how Mahler used it.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../3_three_violins/three_violins.html">Three violins, one
 melody</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>

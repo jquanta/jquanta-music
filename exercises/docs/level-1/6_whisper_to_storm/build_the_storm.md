@@ -11,7 +11,7 @@
 
 This is an extra path. First do [From a whisper to a storm](whisper_to_storm.md): there, you listen to the piece and look at it. Here, you build it from the first note on.
 
-Guess first, and write it down. How many times as many notes does the orchestra play in the storm as at the start?
+**Guess first:** How many times as many notes does the orchestra play in the storm as at the start: **2 times**, **between 3 and 4 times**, or **10 times**?
 
 ## Step 1: long, short, short, long, long
 
@@ -184,7 +184,7 @@ static int count(Voice voice, int part) {
 
 ![The line starts around 60 notes. It goes up to about 80 in bar 25, to about 105 in bar 49 and 138 in bar 65, and then jumps to 221 in bar 73](build_the_storm_notes.png)
 
-The first 8 bars have 64 notes. From bar 73, 8 bars have 221. That's **3.5 times as many**.
+The first 8 bars have 64 notes. From bar 73, 8 bars have 221. That's 3.5 times as many, so **between 3 and 4 times**.
 
 You can also make a picture with only text. Every sign is 8 bars: a `#` if this voice plays, and a dot if it is silent.
 
@@ -270,7 +270,7 @@ Listen, and look for the letters. Where does it get louder? And is there a place
 
 ![Two lines. Ours goes up straight from bar 1 to bar 73. The one of Beethoven stays low until bar 49, with two steps down at bars 17 and 41. Then it goes up fast, to the same height in bar 73, and from bar 89 it goes down again](build_the_storm_loudness.png)
 
-- **He waits.** For 48 bars, so half of the time, it stays soft.
+- **He waits.** For 48 bars, half of the time, it stays soft.
 - **He even goes back.** Bars 17 to 24 are the same as the 8 bars before them, but softer. It's like an echo. In round 2, he does it again.
 - **Then he goes up fast**, in only 24 bars. And after the storm, it dies away.
 
@@ -330,45 +330,67 @@ The rules are simple. But where the storm begins, and how long you wait for it, 
 
 ## How sure is this?
 
-- **The notes are facts.** We compared a copy that somebody typed with a printed book of 1863, note by note. In four places, they were different, and we followed the book.
-- **We left something out.** In the storm, two trumpets and the kettledrums play along on some of the beats. The double basses play the same as the lowest cellos, one octave lower. And there are a few tiny, quick notes just before other notes.
-- **Our round 4 isn't exactly his.** In bars 81, 82, 89 and 90, the wind instruments leave out the highest octave of the tune.
-- **The numbers for loud and soft are ours.** Beethoven only wrote letters. How loud *ff* really is, the players and the conductor decide.
-- **One sound for all.** Our program plays everything with strings. In a real orchestra, a flute sounds very different from a cello, and you hear much better who joins.
-- **It's only the start.** The whole Allegretto lasts 7 to 10 minutes, and there's a second melody in it, a sweet one. We also skipped the first two bars, with one long chord.
+- **Exact:** how many notes there are in every 8 bars.
+- **From real sources:** the notes. We compared a copy that somebody typed with a printed book of 1863, note by note. In four places, they were different, and we followed the book.
+- **Our choice:** the numbers for loud and soft. Beethoven only wrote letters. How loud *ff* really is, the players and the conductor decide.
+- **Our choice:** one sound for all. Our program plays everything with strings. In a real orchestra, a flute sounds very different from a cello, and you hear much better who joins.
+- **Our choice:** round 4 of step 3. In bars 81, 82, 89 and 90, Beethoven's wind instruments leave out the highest octave of the tune.
+
+**Left out:**
+
+- Two trumpets and the kettledrums. In the storm, they play along on some of the beats.
+- The double basses. They play the same as the lowest cellos, one octave lower.
+- A few tiny, quick notes just before other notes.
+- The rest of the Allegretto. It lasts 7 to 10 minutes, and there is a second melody in it, a sweet one. We also skipped the first two bars, with one long chord.
+
+So the real storm has even more notes than we counted.
 
 ## Extra challenges
 
-- **Who has the rhythm?** Make the text picture again. But write a `T` if a voice starts these 8 bars with the rhythm of the tune. What do you see?
-- **Backwards.** Start with the storm, and end with a whisper. Which numbers do you give to `loudness`? Does it still tell a story?
-- **Two against three.** From bar 73, violin 2 divides a beat into two, and the viola and the cellos divide it into three. In [Two hands that disagree](../4_two_hands/two_hands.md), you tapped that yourself. Play only voices 3 and 5. Can you hear it?
+**Who has the rhythm?** Make the text picture again. But write a `T` if a voice starts these 8 bars with the rhythm of the tune. What do you see?
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **Who has the rhythm?** It climbs up like stairs:
+It climbs up like stairs:
 
-  ```text
-  ........#TTT  High winds
-  ........#TTT  Low winds
-  ......TTT###  Violin 1
-  ...TTT######  Violin 2
-  TTT#########  Viola
-  TTT#########  Cello 1
-  TTT#########  Cello 2
-  ```
+```text
+........#TTT  High winds
+........#TTT  Low winds
+......TTT###  Violin 1
+...TTT######  Violin 2
+TTT#########  Viola
+TTT#########  Cello 1
+TTT#########  Cello 2
+```
 
-  In the first round, the cellos have the same rhythm as the viola, but with other keys.
-- **Backwards:** use `loudness(97 - bar)` in `addVoice`. The notes still get more and more, while the sound gets softer. It's as if the orchestra walks away.
-- **Two against three:** it's hard to hear who does what. It sounds restless, and that's just what a storm needs.
+In the first round, the cellos have the same rhythm as the viola, but with other keys.
 
 </details>
+
+**Backwards.** Start loud, and end with a whisper. Which numbers do you give to `loudness`? Does it still tell a story?
+
+<details>
+<summary>The answer</summary>
+
+Use `loudness(97 - bar)` in `addVoice`. The notes still get more and more, while the sound gets softer. It's as if the orchestra walks away.
+
+</details>
+
+**Two against three.** From bar 73, violin 2 divides a beat into two, and the viola and the cellos divide it into three. In [Two hands that disagree](../4_two_hands/two_hands.md), you tapped that yourself. Play only voices 3 and 5. Can you hear it?
+
+<details>
+<summary>The answer</summary>
+
+It's hard to hear who does what. It sounds restless, and that's just what a storm needs.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The notes:** the printed book of 1863, on [IMSLP](https://imslp.org/wiki/Symphony_No.7,_Op.92_(Beethoven,_Ludwig_van)), a library of free scores, and the typed copy of [Mutopia](https://www.mutopiaproject.org/cgibin/make-table.cgi?searchingfor=beethoven+op.+92).
 - **How long it lasts:** Wikipedia, [Symphony No. 7](https://en.wikipedia.org/wiki/Symphony_No._7_(Beethoven)).
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [The chord that wants to go home](../../level-2/1_going_home/going_home.md)

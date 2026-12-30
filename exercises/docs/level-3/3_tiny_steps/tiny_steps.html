@@ -183,8 +183,10 @@ it</a> at the Chopin Competition of 2015</li>
 <li><a href="https://www.youtube.com/watch?v=CU9RgI9j7Do">Rousseau plays
 it</a>, and you see which keys go down</li>
 </ul>
-<p>Guess first, and write it down. What makes it sound sad: the melody,
-the chords, the speed, or something else?</p>
+<p><strong>Guess first:</strong> Researchers let people listen to 200
+short examples, and changed six things in them. Which two mattered most
+for a sad sound: <strong>low and soft</strong>, <strong>slow and
+low</strong>, or <strong>slow and in minor</strong>?</p>
 <h2 id="step-1-the-melody">Step 1: the melody</h2>
 <p>Work in
 <code>exercises/src/main/java/jquanta/music/exercises/level3/TinySteps.java</code>.
@@ -328,8 +330,8 @@ below its first key, it has to be 3 keys above it.</p>
 know it. With only a few people, you can&#39;t be sure of much either.</p>
 <p>But researchers did bigger experiments of this kind. In 2013, 46
 people listened to 200 examples in which six things were changed. For a
-sad sound, two things mattered most: <strong>minor</strong> and
-<strong>slow</strong>. Chopin&#39;s prelude has both.</p>
+sad sound, two things mattered most: <strong>slow and in minor</strong>.
+Chopin&#39;s prelude has both.</p>
 <p>And the slide? Composers have used a line that goes down in half
 steps for hundreds of years, when somebody was in deep sorrow. It&#39;s
 called a <strong>lament</strong>. A famous one is <a href="https://en.wikipedia.org/wiki/Dido%27s_Lament">Dido&#39;s Lament</a>
@@ -343,7 +345,7 @@ bar 10, he is at 47, 51 and 57. So the three voices go down 8, 8 and 7
 keys. Together that&#39;s 23 steps.</p>
 <p>Now make it a puzzle. In every step, <em>one</em> voice goes
 <em>one</em> key down. How many different routes are there from the
-first chord to the last one? Guess first!</p>
+first chord to the last one? What do you think?</p>
 <p>Test your method with a small puzzle: from 48, 52, 58 to 47, 51, 57.
 There are 6 routes.</p>
 <details>
@@ -444,55 +446,118 @@ ideas. Your experiment of step 3 is a small test of the second one.</p>
 
 <h2 id="how-sure-is-this">How sure is this?</h2>
 <ul>
-<li><strong>The notes.</strong> We compared two scores with the first
-German print of 1839. In two places, one of the scores was different,
-and we followed the print. We left out three small decorations, in bars
-11, 16 and 19.</li>
-<li><strong>The speed is our choice.</strong> Chopin only wrote
-<em>Largo</em>, which means very slow. With our 25 beats per minute, the
-whole piece takes a bit more than two minutes, just like when Eric Lu
-plays it. But a pianist doesn&#39;t play like a machine: they wait, and they
-hurry.</li>
-<li><strong>Sad for everybody?</strong> That minor sounds sad is partly
+<li><strong>Exact:</strong> how the voices move, and the number of
+routes.</li>
+<li><strong>By chance:</strong> the slides of step 5. Every run gives
+another one.</li>
+<li><strong>From real sources:</strong> the notes. We compared two
+scores with the first German print of 1839. In two places, one of the
+scores was different, and we followed the print.</li>
+<li><strong>From real sources:</strong> that minor sounds sad is partly
 learned. In 2022, researchers asked people in Papua New Guinea which
 music made them happier, major or minor. In the group that knew the
 least Western music, they found no clear difference.</li>
-<li><strong>Sad music doesn&#39;t have to make you sad.</strong> Many people
-like it. You can hear that something <em>sounds</em> sad, and enjoy
-it.</li>
+<li><strong>Our choice:</strong> the speed. Chopin only wrote
+<em>Largo</em>, which means very slow. With our 25 beats per minute, the
+whole piece takes a bit more than two minutes, just like when Eric Lu
+plays it.</li>
 </ul>
-<h2 id="extra-challenges">Extra challenges</h2>
+<p><strong>Left out:</strong></p>
 <ul>
-<li><strong>Fair luck.</strong> The simple way of step 5 is not fair:
+<li>Three small decorations, in bars 11, 16 and 19.</li>
+<li>The pianist. A pianist doesn&#39;t play like a machine: they wait, and
+they hurry.</li>
+<li>The difference between <em>sounding</em> sad and <em>being</em> sad.
+Many people like sad music. You can hear that something sounds sad, and
+enjoy it.</li>
+</ul>
+<p>So how the chords slide is sure. That the slide makes it sad is only
+an idea, with a small test of your own.</p>
+<h2 id="extra-challenges">Extra challenges</h2>
+<p><strong>Fair luck.</strong> The simple way of step 5 is not fair:
 some routes come much more often than others. Take the puzzle of step 4,
 without the rule. What is the chance that first the low voice goes all
 the way down, then the middle one, and then the high one? How large
 should it be? Can you make a method in which every route has the same
-chance?</li>
-<li><strong>Your own lament.</strong> Take a bass that goes down in half
-steps: 55, 54, 53, 52, 51, 50. Find a chord above each key, in which the
-other voices move as little as possible.</li>
-<li><strong>The second half.</strong> From bar 13, the melody starts
-again. Compare bars 13 to 16 with bars 1 to 4. What did Chopin
-change?</li>
-</ul>
+chance?</p>
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><strong>Fair luck:</strong> if you always take one of the voices
-that can still move, the chance is 1/3 for each of the first 8 steps,
-and 1/2 for each of the next 8. Then only one voice is left. That&#39;s 1 in
-1,679,616, and it should be 1 in 3,155,170,590. So this route comes
-almost 1,900 times too often! The fair way: before each step, count the
-routes behind every choice. If 60% of the routes begin with the low
-voice, take it with a chance of 60%.</li>
-<li><strong>The second half:</strong> the melody is the same for three
-bars, but the left hand slides faster. In bar 14 it is already where it
-was in bar 3, and in bar 15 where it was in bar 4.</li>
-</ul>
+<p>If you always take one of the voices that can still move, the chance
+is 1/3 for each of the first 8 steps, and 1/2 for each of the next 8.
+Then only one voice is left. That&#39;s 1 in 1,679,616, and it should be 1
+in 3,155,170,590. So this route comes almost 1,900 times too often!</p>
+<p>The fair way: before each step, count the routes behind every choice.
+If 60% of the routes begin with the low voice, take it with a chance of
+60%.</p>
 </details>
 
+<p><strong>Your own lament.</strong> Take a bass that goes down in half
+steps: 55, 54, 53, 52, 51, 50. Find a chord above each key, in which
+three other voices move as little as possible.</p>
+<details>
+<summary>The answer</summary>
+
+<p>There are many good answers. This is a very lazy one: in the whole
+row, the three voices move only 4 keys together.</p>
+<table>
+<thead>
+<tr>
+<th>Bass</th>
+<th>The other three</th>
+<th>Chord</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>55</td>
+<td>57, 61, 64</td>
+<td>A7</td>
+</tr>
+<tr>
+<td>54</td>
+<td>57, 61, 64</td>
+<td>F♯m7</td>
+</tr>
+<tr>
+<td>53</td>
+<td>57, 60, 65</td>
+<td>F</td>
+</tr>
+<tr>
+<td>52</td>
+<td>57, 60, 64</td>
+<td>Am</td>
+</tr>
+<tr>
+<td>51</td>
+<td>57, 60, 65</td>
+<td>F7</td>
+</tr>
+<tr>
+<td>50</td>
+<td>57, 60, 65</td>
+<td>Dm7</td>
+</tr>
+</tbody>
+</table>
+<p>Play it slowly. It works just like Chopin&#39;s left hand: one voice
+sinks, and the others almost stand still.</p>
+</details>
+
+<p><strong>The second half.</strong> From bar 13, the melody starts
+again. Compare bars 13 to 16 with bars 1 to 4. What did Chopin
+change?</p>
+<details>
+<summary>The answer</summary>
+
+<p>The melody is the same for three bars, but the left hand slides
+faster. In bar 14 it is already where it was in bar 3, and in bar 15
+where it was in bar 4.</p>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The piece:</strong> Wikipedia, <a href="https://en.wikipedia.org/wiki/Prelude,_Op._28,_No._4_(Chopin)">Prelude,
@@ -506,8 +571,6 @@ music</a>, 2013.</li>
 <li><strong>Papua New Guinea:</strong> Eline Smit and others, <a href="https://doi.org/10.1371/journal.pone.0269597">Emotional responses
 in Papua New Guinea</a>, 2022.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../4_song_machine/song_machine.html">The song machine</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Music</a></nav>
 </body>

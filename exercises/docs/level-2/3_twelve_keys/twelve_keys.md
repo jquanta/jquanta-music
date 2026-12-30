@@ -13,7 +13,7 @@ If a string vibrates twice as fast, you hear almost the same note, only higher. 
 
 So you want a piano with perfect octaves *and* perfect fifths. That can't be hard, can it?
 
-Guess first, and write it down. Start at the lowest C, and go up in fifths. After how many fifths are you at a C again?
+**Guess first:** You go up in pure fifths, from one note to the next. When do you land *exactly* on an octave: **after 12 fifths**, **after many more fifths**, or **never**?
 
 ## Step 1: up the stairs
 
@@ -127,7 +127,7 @@ And 5 is there too! A lot of music all over the world uses five notes in an octa
 
 With 12 pure fifths, you miss by 23.5 cents. If you put all of it in one place, that one fifth sounds terrible. In the past, people really had such a fifth on their instruments. They called it the *wolf*, because it howled.
 
-Today, we share the miss: all keys get the same step. So every fifth is a tiny bit too small, and none of them howls.
+Today, we share the miss: the step from each key to the next is the same. So every fifth is a tiny bit too small, and none of them howls.
 
 Now you can try every number of keys. Say an octave has `keys` equal steps, of `1200.0 / keys` cents. How far is the best key from a pure fifth? Make a chart for 5 to 55 keys. Do the same for another beautiful step, the **major third**: 5/4 times as fast.
 
@@ -177,33 +177,63 @@ So why 12?
 
 ## How sure is this?
 
-The proof and the numbers are certain. But nobody ever sat down and *chose* 12 with a calculation like this. It grew slowly, because people tuned their instruments by ear.
+- **Exact:** the proof, and all numbers in the tables.
+- **From real sources:** other numbers work too. Christiaan Huygens, a Dutch scientist, wrote about 31 keys in 1691. In Amsterdam there is an organ that has them. With 31 keys, the third is almost perfect.
+- **Our choice:** we only look at the fifth and the major third. If you find other steps more important, you get other numbers.
 
-- **There is a price.** Look at the major third: it is 13.7 cents too high on every piano. Choirs often sing it lower, and that sounds calmer.
-- **Other numbers work too.** Christiaan Huygens, a Dutch scientist, wrote about 31 keys in 1691. In Amsterdam there is an organ that has them. With 31 keys, the third is almost perfect.
-- **Not all music starts with the fifth.** Arabic and Turkish music use steps between our keys. The gongs of a gamelan, from Indonesia, have steps that don't fit on a piano at all.
+**Left out:**
 
-Your program can't let you hear pure fifths. The sound of `SimpleSound` has 12 equal keys, just like a piano.
+- How it really went. Nobody ever sat down and *chose* 12 with a calculation like this. It grew slowly, because people tuned their instruments by ear.
+- The price. The major third is 13.7 cents too high on every piano. Choirs often sing it lower, and that sounds calmer.
+- Music that doesn't start with the fifth. Arabic and Turkish music use steps between our keys. The gongs of a gamelan, from Indonesia, have steps that don't fit on a piano at all.
+- The sound of pure fifths. `SimpleSound` has 12 equal keys, just like a piano.
+
+So the calculation shows why 12 works so well. It doesn't show that it had to be 12.
 
 ## Extra challenges
 
-- **Exactly.** How big is the miss after 12 fifths, as a fraction? Use `Fraction` from JQuanta Common.
-- **For the third.** Which number of keys, up to 60, has the best major third? And which one is good for both? Decide yourself what "good for both" means.
-- **Your own beautiful step.** The minor third is 6/5 times as fast. Add it to your chart. Does your choice change?
+**Exactly.** How big is the miss after 12 fifths, as a fraction? Use `Fraction` from JQuanta Common.
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **Exactly:** 531441/524288. The top is 3 to the power 12, and the bottom is 2 to the power 19. It's called the Pythagorean comma.
-- **For the third:** 59 keys have the best third, but their fifth is bad. If you add up both misses, 53 is the best one up to 60. Do you want fewer than 50 keys? Then 34 and 31 are almost equally good.
+531441/524288. The top is 3 to the power 12, and the bottom is 2 to the power 19. It's called the Pythagorean comma.
 
 </details>
+
+**For the third.** Which number of keys, up to 60, has the best major third? And which one is good for both? Decide yourself what "good for both" means.
+
+<details>
+<summary>The answer</summary>
+
+59 keys have the best third, but their fifth is bad. If you add up both misses, 53 is the best one up to 60. Do you want fewer than 50 keys? Then 34 and 31 are almost equally good.
+
+</details>
+
+**Your own beautiful step.** The minor third is 6/5 times as fast. Add it to your chart. Does your choice change?
+
+<details>
+<summary>The answer</summary>
+
+Not much. Add up the three misses, and look at every number from 12 up that is better than all numbers before it:
+
+| Keys | All three misses |
+|---|---|
+| 12 | 31.3 |
+| 19 | 14.7 |
+| 31 | 11.9 |
+| 34 | 7.9 |
+| 53 | 2.8 |
+
+With 19 keys, the minor third is almost perfect. But 12 is still the best one for a small keyboard.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The miss:** Wikipedia explains the [Pythagorean comma](https://en.wikipedia.org/wiki/Pythagorean_comma), and the [wolf](https://en.wikipedia.org/wiki/Wolf_interval).
 - **31 keys:** Wikipedia tells you about [31 equal temperament](https://en.wikipedia.org/wiki/31_equal_temperament), Huygens, and the organ in Amsterdam.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [One pattern, a whole piece](../4_one_pattern/one_pattern.md)

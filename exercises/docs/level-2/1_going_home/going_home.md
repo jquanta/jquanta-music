@@ -13,7 +13,7 @@ Sing "Happy birthday to..." and stop. It almost hurts. Everybody in the room kno
 
 Composers do this on purpose. They build tension, and let it go. Often they use one special chord for that: **V7**, the "five seven".
 
-Guess first, and write it down. A chord has only three or four notes. What can be in it that makes you want to go on?
+**Guess first:** The chord V has three notes. V7 is the same chord with **one** note more. What does that one note do: **almost nothing**, does it make you wait **a bit more**, or **much more**?
 
 ## Step 1: one chord too few
 
@@ -127,7 +127,7 @@ static int pull(Chord chord) {
 | Dm, Em, F, G | 1 |
 | Bdim, G7 | 3 |
 
-Look at G and G7. One extra note, the F, and the pull goes from 1 to 3!
+Look at G and G7. One extra note, the F, and the pull goes from 1 to 3! So in our model, that one note makes you wait **much more**.
 
 </details>
 
@@ -183,32 +183,51 @@ So how can a chord make you wait?
 
 ## How sure is this?
 
-The distances are facts. The *pull* is our own model, and a very small one.
+- **Exact:** how many keys the notes are apart, and which chords have a tritone.
+- **Our choice:** the *pull*. It's our own model, and a very small one. Why one point for a tritone, and not two? We just chose that. Our model also says that Bdim pulls as much as G7. Do you hear that too?
+- **From real sources:** researchers have a better model. Fred Lerdahl and Carol Krumhansl made one with four parts, and compared it with what people heard. It worked well for very different music.
 
-- **It is too simple.** It doesn't look at the lowest note, at the chord before, or at how long you wait. And it says that Bdim pulls as much as G7. Do you hear that too?
-- **Researchers have a better one.** Fred Lerdahl and Carol Krumhansl made a model with four parts, and compared it with what people heard. It worked well for very different music.
-- **It is a habit too.** In the blues, a chord like G7 can be home itself, and nobody waits for anything. So the notes are not the whole story.
+**Left out:**
+
+- The lowest note, the chord before, and how long you wait. They change the tension too.
+- What you are used to. In the blues, a chord like G7 can be home itself, and nobody waits for anything. So the notes are not the whole story.
+
+So don't trust the numbers too much. You can trust the order for easy cases: G7 pulls harder than G, and C doesn't pull at all.
 
 ## Extra challenges
 
-- **Another one with the same pair.** There are 12 chords like G7, one for each key. Which other one has both the F and the B? What does your model say about it? Play it before C.
-- **Another home.** Make Am your home. Which chord does the work of G7 now?
-- **Your own model.** Change the rules until the numbers are close to what you wrote down in step 4. Then try it on another row of chords. Does it still work?
+**Another one with the same pair.** There are 12 chords like G7, one for each key. Which other one has both the F and the B? What does your model say about it? Play it before C.
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **Another one with the same pair:** D♭7. All four notes are one key from home, so its pull is 5. In jazz, musicians often play it in the place of G7.
-- **Another home:** E7. It has the G♯, one key below the A, and it also has a pull of 3. There is no G♯ in the scale of A minor. Composers add it just for this.
-- **Your own model:** if you keep changing the rules for one row, it will fit that row perfectly. The real test is a row that you haven't used yet.
+D♭7. All four notes are one key from home, so its pull is 5. In jazz, musicians often play it in the place of G7.
 
 </details>
+
+**Another home.** Make Am your home. Which chord does the work of G7 now?
+
+<details>
+<summary>The answer</summary>
+
+E7. It has the G♯, one key below the A, and it also has a pull of 3. There is no G♯ in the scale of A minor. Composers add it just for this.
+
+</details>
+
+**Your own model.** Change the rules until the numbers are close to what you wrote down in step 4. Then try it on another row of chords. Does it still work?
+
+<details>
+<summary>The answer</summary>
+
+If you keep changing the rules for one row, they will fit that row perfectly. The real test is a row that you haven't used yet.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The better model:** Fred Lerdahl and Carol Krumhansl, [Modeling tonal tension](https://doi.org/10.1525/mp.2007.24.4.329), 2007.
 - **The chord:** Wikipedia tells you more about the [dominant seventh chord](https://en.wikipedia.org/wiki/Dominant_seventh_chord), and about the [tritone substitution](https://en.wikipedia.org/wiki/Tritone_substitution) with D♭7.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [A walk over Euler's map](../2_eulers_map/eulers_map.md)

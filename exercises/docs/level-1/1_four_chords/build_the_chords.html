@@ -177,10 +177,11 @@ notes</li>
 <p>This is an extra path. First do <a href="four_chords.html">Four
 chords</a>: there, you listen to the chords, look at them and change
 them. Here, you build them from the first key on.</p>
-<p>Guess first, and write it down. Your computer chooses four chords at
-random. How often do they all fit in one family: about 1 in 2 times, 1
-in 5, or 1 in 25? Did you see the answer on the first page already?
-Here, you check if we were right.</p>
+<p><strong>Guess first:</strong> Your computer chooses four chords by
+chance. How often do they all fit in one family: about <strong>1 in
+2</strong> times, <strong>1 in 5</strong> times, or <strong>1 in
+25</strong> times? Did you see the answer on the first page already?
+Then check here if we were right.</p>
 <h2 id="step-1-every-key-has-a-number">Step 1: every key has a
 number</h2>
 <p>For a computer, a note is just a number. The next key on the piano
@@ -418,8 +419,9 @@ the next key, and so on, up to 11.</p>
 <summary>The answer</summary>
 
 <p>Only about 3,760 of the 100,000. That&#39;s less than 4 in 100, or about
-<strong>1 in 27</strong>.</p>
-<p>You can also find it without luck. There are 24 × 24 × 24 × 24 =
+<strong>1 in 27</strong>. So <strong>1 in 25</strong> was the best
+guess.</p>
+<p>You can also find it without chance. There are 24 × 24 × 24 × 24 =
 331,776 ways to choose four chords. Let four loops go through all of
 them: 12,480 fit in one scale.</p>
 </details>
@@ -459,46 +461,62 @@ random chords hardly ever come from the same list.</p>
 
 <h2 id="how-sure-is-this">How sure is this?</h2>
 <ul>
-<li><strong>That the four chords fit in one scale is a fact.</strong>
-Your program checks every note.</li>
-<li><strong>About 1 in 27 depends on our rules.</strong> We only choose
-from major and minor chords, all 24 with the same chance, and the same
-chord may come twice. With other rules, you get another number.</li>
-<li><strong>Your experiment is never exact.</strong> With 100,000 tries,
-you get another number every time, but always close to 3,760. The four
-loops are exact.</li>
-<li><strong>It doesn&#39;t prove that they are beautiful.</strong> That&#39;s
-something that people decide.</li>
+<li><strong>Exact:</strong> the four chords fit in one scale. Your
+program checks every note. The four loops are exact too: 12,480 of the
+331,776 rows fit.</li>
+<li><strong>By chance:</strong> your experiment. With 100,000 tries, you
+get another number every time, but always close to 3,760.</li>
+<li><strong>Our choice:</strong> the rules for the random chords. We
+only use major and minor chords, all 24 have the same chance, and a
+chord may come twice. With other rules, you get another number than 1 in
+27.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li>If it sounds good. The program only checks if the notes fit. That a
+row is beautiful is something that people decide.</li>
 </ul>
 <h2 id="extra-challenges">Extra challenges</h2>
-<ul>
-<li><strong>Random, but from one family.</strong> Choose four random
+<p><strong>Random, but from one family.</strong> Choose four random
 chords out of the numbers 1 to 6. Let your program play ten of these
-rows. Which one do you like most?</li>
-<li><strong>Another scale.</strong> Start the steps at another place: 2,
-1, 2, 2, 1, 2, 2. That&#39;s a <em>minor</em> scale. Which chords are major
-now?</li>
-<li><strong>Your own song.</strong> Make a row of four chords that you
-like. Then add a melody: <code>sound.addAt(0, 1, 76)</code> plays a note
-at beat 0, together with what is there already.</li>
-<li><strong>Another instrument.</strong> Try
-<code>Instrument.GUITAR</code> or <code>Instrument.STRINGS</code>. Which
-one fits your song?</li>
-</ul>
+rows. Which one do you like most?</p>
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><strong>Random, but from one family:</strong> no answer is wrong
-here. But print the numbers of each row, so you can find your best one
-again.</li>
-<li><strong>Another scale:</strong> chords 3, 6 and 7. If you start at
-69, you get only white keys again. It&#39;s the same family, but it starts
-at Am.</li>
-<li><strong>Your own song:</strong> a melody note that is also in the
-chord always fits. If it&#39;s not, it wants to move on. Both are
-useful.</li>
-</ul>
+<p>No answer is wrong here. But print the numbers of each row, so you
+can find your best one again.</p>
+</details>
+
+<p><strong>Another scale.</strong> Start the steps at another place: 2,
+1, 2, 2, 1, 2, 2. That&#39;s a <em>minor</em> scale. Which chords are major
+now?</p>
+<details>
+<summary>The answer</summary>
+
+<p>Chords 3, 6 and 7. If you start at 69, you get only white keys again.
+It&#39;s the same family, but it starts at Am.</p>
+</details>
+
+<p><strong>Your own song.</strong> Make a row of four chords that you
+like. Then add a melody: <code>sound.addAt(0, 1, 76)</code> plays a note
+at beat 0, together with what is there already.</p>
+<details>
+<summary>The answer</summary>
+
+<p>A melody note that is also in the chord always fits. If it&#39;s not in
+the chord, it wants to move on. Both are useful.</p>
+</details>
+
+<p><strong>Another instrument.</strong> Try
+<code>Instrument.GUITAR</code> or <code>Instrument.STRINGS</code>. What
+changes, and what stays the same?</p>
+<details>
+<summary>The answer</summary>
+
+<p>The notes are the same, so the family is the same too. But a note on
+a guitar starts strong and then dies away. Strings can hold a note for
+all four beats. So long chords can sound full with strings, and quick
+notes are clear on a guitar.</p>
 </details>
 
 <p>Finished, or really stuck? There is a solution as well, on the branch

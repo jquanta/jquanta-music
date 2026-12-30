@@ -13,7 +13,7 @@ Press two keys on a piano that are next to each other. It sounds harsh. Leave si
 
 In 1965, two Dutch researchers, Reinier Plomp and Willem Levelt, asked people to listen. They found an answer in the ear itself.
 
-Guess first, and write it down. C and E sound nice together in the middle of the piano. Do they also sound nice two octaves lower?
+**Guess first:** C and E sound nice together in the middle of the piano. How do they sound two octaves lower: **just as nice**, **a bit softer and warmer**, or **much rougher**?
 
 ## Step 1: listen
 
@@ -118,7 +118,7 @@ Then do the same for key 36, two octaves lower.
 
 The octave is the smoothest, then the fifth. One key apart is the roughest. That's what you heard.
 
-And two octaves lower, everything is rougher. C and E go from 1.91 to 5.43! That's why the left hand of a pianist plays wide chords, and the right hand can play close ones.
+And two octaves lower, everything is **much rougher**. C and E go from 1.91 to 5.43! That's why the left hand of a pianist plays wide chords, and the right hand can play close ones.
 
 </details>
 
@@ -138,7 +138,7 @@ Now calculate it for chords. Try major (60, 64, 67), minor (60, 63, 67), augment
 | C7 | 8.79 |
 | Three neighbors | 10.14 |
 
-Major and minor are the smoothest of these. They are also the chords that almost all songs use.
+Major and minor are the smoothest of these. They are also the chords that most songs use.
 
 But look at the two of them. The difference is tiny. So roughness can't explain why one sounds bright, and the other one dark.
 
@@ -157,26 +157,51 @@ So why do some chords clash?
 
 ## How sure is this?
 
-The roughness is real: people hear it, and it starts in the ear. But that doesn't mean that people *dislike* it.
+- **Exact:** the sums, and where the valleys are. For tones that are 1, 2, 3, 4 times as fast, they are at the simple fractions.
+- **From real sources:** the roughness. People hear it, and it starts in the ear. Plomp and Levelt measured it, and the formula of Sethares comes close to their curve.
+- **From real sources:** maybe it's not only the roughness. In 2010, researchers tested the taste of many people. People who disliked roughness did not dislike clashing chords more than others. But people who liked tones that fit in *one* ladder also liked smooth chords more.
+- **From real sources:** a part of it is learned. The Tsimane', a people in the Amazon rainforest, heard the roughness just as well, and they didn't like it. But they liked clashing chords just as much as smooth ones.
+- **Our choice:** 6 tones, each 0.88 times as strong as the one before. A real piano is different, and so is a flute.
 
-- **The numbers depend on our choices.** 6 tones, each 0.88 times as strong: a real piano is different, and so is a flute. If you change this, the valleys stay, but their depth changes.
-- **Maybe it's not the roughness.** In 2010, researchers tested the taste of many people. Who disliked roughness did not dislike clashing chords more than others. But people who liked tones that fit in *one* ladder also liked smooth chords more.
-- **A part of it is learned.** The Tsimane', a people in the Amazon rainforest, heard the roughness just as well. They didn't like it. But they liked clashing chords just as much as smooth ones.
-- **A clash is useful.** C7 is twice as rough as C, and you hear chords like it in all kinds of songs. Music without any roughness is like food without salt.
+**Left out:**
+
+- What you are used to, and what came before the chord.
+- That a clash is useful. C7 is twice as rough as C, and you hear chords like it in all kinds of songs. Music without any roughness is like food without salt.
+
+So you can calculate how *rough* a chord is. If people *like* it, you can't calculate.
 
 ## Extra challenges
 
-- **Another instrument.** Give the strings only the tones 1, 3 and 5, a bit like a clarinet. Which valleys disappear?
-- **The smoothest chord.** Take key 60, and two more keys between 60 and 72. There are 55 pairs. Which chord is the smoothest? Do you agree?
-- **A new kind of music.** What if the tones of a string were not 1, 2, 3, 4 times as fast, but 1, 2.1, 3.2 and 4.3 times? Where are the valleys now? Would our piano still sound good?
+**Another instrument.** Give the strings only the tones 1, 3 and 5, a bit like a clarinet. Which valleys disappear?
 
 <details>
-<summary>The answers</summary>
+<summary>The answer</summary>
 
-- **The smoothest chord:** 60, 67, 70. It has the smooth fifth, and no two keys that are less than 3 apart. Major comes later. So people don't simply choose the smoothest chords.
-- **A new kind of music:** the valleys move with the tones. William Sethares made music with sounds and scales that he designed together like this.
+Almost all of them: 6/5, 5/4, 4/3, 3/2 and 2. The one at 5/3 stays. There, tone 5 of the first string and tone 3 of the other one are exactly the same. The octave is still very smooth, with 0.03. But it isn't a valley anymore, because the places next to it are smooth too.
 
 </details>
+
+**The smoothest chord.** Take key 60, and two more keys between 60 and 72. There are 55 pairs. Which chord is the smoothest? Do you agree?
+
+<details>
+<summary>The answer</summary>
+
+60, 67, 70. It has the smooth fifth, and no two keys that are less than 3 apart. Major comes later. So people don't simply choose the smoothest chords.
+
+</details>
+
+**A new kind of music.** What if the tones of a string were not 1, 2, 3, 4 times as fast, but 1, 2.1, 3.2 and 4.3 times? Where are the valleys now? Would our piano still sound good?
+
+<details>
+<summary>The answer</summary>
+
+The valleys move with the tones. There are six now. One is at 2.1: that's the new octave! Two others are at 1.34, which is 4.3/3.2, and at 1.52, which is 3.2/2.1.
+
+Our piano would sound bad. The old octave, 2 times as fast, now has a roughness of 1.38. With four normal tones, it's only 0.02. William Sethares made music with sounds and scales that he designed together like this.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
@@ -184,7 +209,5 @@ The roughness is real: people hear it, and it starts in the ear. But that doesn'
 - **The formula:** William Sethares, [Local consonance and the relationship between timbre and scale](https://doi.org/10.1121/1.408175), 1993. He also explains [how to program it](https://sethares.engr.wisc.edu/comprog.html).
 - **Is it the roughness?** Josh McDermott and others, [Individual differences reveal the basis of consonance](https://pmc.ncbi.nlm.nih.gov/articles/PMC2885564/), 2010.
 - **The Tsimane':** Josh McDermott and others, [Indifference to dissonance in native Amazonians](https://pubmed.ncbi.nlm.nih.gov/27409816/), 2016.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Sad in tiny steps](../3_tiny_steps/tiny_steps.md)
