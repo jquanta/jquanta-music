@@ -17,7 +17,7 @@ Guess first, and write it down. How many times as many notes does the orchestra 
 
 The whole piece is made of one small rhythm. Say it aloud: *daaa da da daaa daaa*. A long note lasts 1 beat, and a short one half a beat.
 
-Work in `exercises/src/main/java/jquanta/music/exercises/level1/BuildTheStorm.java`. The five lengths are in `BEATS`. Finish `addRhythm`. It gets five keys, and a key of 0 means: silence. The number `higher` moves every key up, but you only need that in step 3.
+Work in `exercises/src/main/java/jquanta/music/exercises/level1/BuildTheStorm.java`. The five lengths are in [`BEATS`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level1/BuildTheStorm.java#L18). Finish `addRhythm`. It gets five keys, and a key of 0 means: silence. The number `higher` moves every key up, but you only need that in step 3.
 
 Then play the rhythm four times on one low key, 52. That's an E.
 
@@ -61,7 +61,7 @@ It sounds like people who walk slowly, all together.
 
 ## Step 2: the tune
 
-The tune is in `TUNE`: eight times five keys. So you need your rhythm eight times. Finish `addTune`, and play it.
+The tune is in [`TUNE`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level1/BuildTheStorm.java#L21-L24): eight times five keys. So you need your rhythm eight times. Finish `addTune`, and play it.
 
 Now look at the keys. How many notes does the tune have, and how many *different* keys? What do you see at the start?
 
@@ -125,7 +125,7 @@ Round 4 is bigger, but it's not a storm. Everybody plays the same, and nobody pl
 
 This is Beethoven's trick. When violin 2 takes the tune, the viola doesn't stop. It gets something new to play! And so it goes on. So every round has more voices than the one before it.
 
-`ALLEGRETTO` has the real notes: 96 bars, for seven voices. A **bar** is a small piece of music, here 2 beats. What one group plays is called a **voice**. `addVoice` is ready: it adds everything that one voice plays.
+[`ALLEGRETTO`](https://github.com/jquanta/jquanta-music/blob/master/lib/src/main/resources/jquanta/music/pieces/classical/beethoven/symphony_7_allegretto.abc) has the real notes: 96 bars, for seven voices. A **bar** is a small piece of music, here 2 beats. What one group plays is called a **voice**. `addVoice` is ready: it adds everything that one voice plays.
 
 Build it up. Voice 4 is the viola, 5 and 6 are the cellos. Listen to them first. Then add 3 (violin 2), 2 (violin 1), and 1 and 0 (the wind instruments), one by one.
 
@@ -144,7 +144,7 @@ Now count. Cut the piece into 12 parts of 8 bars. Finish `count`: how many notes
 <details>
 <summary>Hint</summary>
 
-A voice has a list: `voice.notes()`. Each one is a `TimedNotes`: a few notes at one moment, or a rest. `addVoice` shows how to go through it.
+A voice has a list: `voice.notes()`. Each one is a [`TimedNotes`](https://github.com/jquanta/jquanta-music/blob/master/lib/src/main/java/jquanta/music/pieces/TimedNotes.java#L12): a few notes at one moment, or a rest. `addVoice` shows how to go through it.
 
 8 bars are 16 beats. So `(int) (moment.start() / 16)` is the number of the part, from 0 to 11. And `moment.notes().size()` is how many notes there are at that moment.
 
