@@ -207,7 +207,7 @@ Do you want to hear a real orchestra? These links go to YouTube:
   map.playOnly("Violin 2", "Cello 1");
   map.startAtBar(73);
   ```
-- **Another map.** Make a map of a piece by Bach: write `Pieces.get("classical/bach/prelude_in_c")` instead of `ALLEGRETTO`, and leave out `markTune`. Which of the four things grow here?
+- **Another map.** Make a map of a piece by Bach: write `Pieces.get("classical/bach/prelude_in_c")` instead of [`ALLEGRETTO`](https://github.com/jquanta/jquanta-music/blob/master/lib/src/main/resources/jquanta/music/pieces/classical/beethoven/symphony_7_allegretto.abc), and leave out `markTune`. Which of the four things grow here?
 - **Build it yourself.** Do you like to program? In [Build the storm yourself](build_the_storm.md), you write the methods that play the tune, count the notes and make it louder.
 
 <details>

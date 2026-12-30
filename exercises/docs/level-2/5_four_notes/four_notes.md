@@ -58,9 +58,9 @@ Most people still know it with other keys, even if you only clap it. But with fo
 
 ## Step 2: one voice alone
 
-`OPENING` has the first 21 bars, for four groups of strings: violin 1, violin 2, viola and cello. What one group plays is called a **voice**. `OPENING.voices()` gives you all four.
+[`OPENING`](https://github.com/jquanta/jquanta-music/blob/master/lib/src/main/resources/jquanta/music/pieces/classical/beethoven/symphony_5_opening.abc) has the first 21 bars, for four groups of strings: violin 1, violin 2, viola and cello. What one group plays is called a **voice**. `OPENING.voices()` gives you all four.
 
-A voice has a list of `TimedNotes`. Each one is a moment: a note, a few notes together, or a rest. You need these methods:
+A voice has a list of [`TimedNotes`](https://github.com/jquanta/jquanta-music/blob/master/lib/src/main/java/jquanta/music/pieces/TimedNotes.java). Each one is a moment: a note, a few notes together, or a rest. You need these methods:
 
 | Method | What it gives |
 |---|---|

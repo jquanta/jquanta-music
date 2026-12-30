@@ -58,9 +58,9 @@ You hear the chord C, but not all notes at once. Musicians call this a **broken 
 
 Finish `addBar`: it adds the pattern to the sound, two times. Then go through all 32 bars, and listen. It takes about two minutes.
 
-At the end, you miss something. The last three bars don't have the pattern, so they are in the file as well: `BAR_33`, `BAR_34` and `LAST_CHORD`. Add them too.
+At the end, you miss something. The last three bars don't have the pattern, so they are in the file as well: [`BAR_33`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level2/OnePattern.java#L25), [`BAR_34`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level2/OnePattern.java#L26) and [`LAST_CHORD`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level2/OnePattern.java#L27). Add them too.
 
-How many numbers are in `BARS`? And how many notes do you hear?
+How many numbers are in [`BARS`](https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level2/OnePattern.java#L13-L22)? And how many notes do you hear?
 
 <details>
 <summary>The answer</summary>

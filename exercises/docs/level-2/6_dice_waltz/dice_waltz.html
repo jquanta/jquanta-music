@@ -222,14 +222,15 @@ Those are not two dice!</p>
 
 <h2 id="step-2-sixteen-throws-one-waltz">Step 2: sixteen throws, one
 waltz</h2>
-<p><code>TABLE</code> has one row for each throw and one column for each
-place in the waltz. The first row is for a 2, and the last one for a 12.
-Finish <code>compose</code>: throw the dice for all 16 places, and look
-up the bars.</p>
-<p>Now you need the sound. <code>BARS</code> is one long piece with all
-176 bars, for the right hand and the left hand.
-<code>BARS.bar(hand, 96)</code> gives you what one hand plays in bar 96.
-Finish <code>addBar</code>, and play your waltz.</p>
+<p><a href="https://github.com/jquanta/jquanta-music/blob/master/exercises/src/main/java/jquanta/music/exercises/level2/DiceWaltz.java#L25-L36"><code>TABLE</code></a>
+has one row for each throw and one column for each place in the waltz.
+The first row is for a 2, and the last one for a 12. Finish
+<code>compose</code>: throw the dice for all 16 places, and look up the
+bars.</p>
+<p>Now you need the sound. <a href="https://github.com/jquanta/jquanta-music/blob/master/lib/src/main/resources/jquanta/music/pieces/classical/unknown/dice_waltz.abc"><code>BARS</code></a>
+is one long piece with all 176 bars, for the right hand and the left
+hand. <code>BARS.bar(hand, 96)</code> gives you what one hand plays in
+bar 96. Finish <code>addBar</code>, and play your waltz.</p>
 <p>Play five of them, or ten. Do they sound good? Do they sound
 different?</p>
 <details>
