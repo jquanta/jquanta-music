@@ -13,6 +13,10 @@ Not released yet.
 - "How sure is this?" now tells you for each part if it's exact, comes from a real source, or is our own choice. It also says what we left out.
 - Every extra challenge has its own answer right below it, and more of them have an answer now. For example: how much smoother do four voices get if the bass is free, and what happens if the tones of a string are changed?
 
+### Uses
+
+- JQuanta Common 0.7.0. The sheet music sounds and looks as before.
+
 ## 0.2.0 (29 December 2026)
 
 Ten new exercises, and whole pieces of music that you can hear, see and change.
