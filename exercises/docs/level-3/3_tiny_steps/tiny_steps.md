@@ -45,7 +45,7 @@ The left hand plays the same chord again and again, and then changes it a little
 
 ![Sheet music of a short bar and the first five bars. The melody at the top has two notes in every bar. Below it, the left hand repeats chords of three notes, and most of the time only one note of the chord changes](tiny_steps_score.png)
 
-For the whole piece, use `PieceSheet.of(PRELUDE).show()`. `PieceSheet` is in `jquanta.music.visuals`.
+For the whole piece, use `PieceSheet.of(PRELUDE).show()`. [`PieceSheet`](https://github.com/jquanta/jquanta-music/blob/master/visuals/src/main/java/jquanta/music/visuals/PieceSheet.java) is in `jquanta.music.visuals`.
 
 Make a list of all chords in bars 1 to 12. Leave out a chord if it's the same as the one before.
 
@@ -56,7 +56,7 @@ Then make a chart with four lines: the melody and the three voices of the left h
 <details>
 <summary>Hint</summary>
 
-`TimedNotes` has a `start()` and an `end()`, in beats. The piece begins with a short bar, so bar 1 starts at `PRELUDE.upbeat()`. For a flat line, add two points for every note: one at its start and one at its end.
+[`TimedNotes`](https://github.com/jquanta/jquanta-music/blob/master/lib/src/main/java/jquanta/music/pieces/TimedNotes.java) has a `start()` and an `end()`, in beats. The piece begins with a short bar, so bar 1 starts at `PRELUDE.upbeat()`. For a flat line, add two points for every note: one at its start and one at its end.
 
 </details>
 

@@ -256,7 +256,7 @@ Now it's a storm!
 
 </details>
 
-Is that what Beethoven did, a straight line? On the map, you saw that he waits. `PieceSound` follows his letters, and `PieceSheet` shows them below the notes while it plays:
+Is that what Beethoven did, a straight line? On the map, you saw that he waits. [`PieceSound`](https://github.com/jquanta/jquanta-music/blob/master/visuals/src/main/java/jquanta/music/visuals/PieceSound.java) follows his letters, and [`PieceSheet`](https://github.com/jquanta/jquanta-music/blob/master/visuals/src/main/java/jquanta/music/visuals/PieceSheet.java) shows them below the notes while it plays:
 
 ```java
 PieceSound.of(ALLEGRETTO, Instrument.STRINGS).play();
