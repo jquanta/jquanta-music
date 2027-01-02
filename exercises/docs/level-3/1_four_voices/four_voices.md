@@ -115,7 +115,7 @@ This is called **dynamic programming**. The same idea compares DNA, and corrects
 
 ## Step 5: listen
 
-Give the notes to `ChordAnimation`, and let strings play them:
+Give the notes to [`ChordAnimation`](https://github.com/jquanta/jquanta-music/blob/master/visuals/src/main/java/jquanta/music/visuals/ChordAnimation.java), and let strings play them:
 
 ```java
 music.setInstrument(Instrument.STRINGS);

@@ -101,13 +101,13 @@ In bar 6, violin 2 has the three short notes. In bar 7, it's the viola, and in b
 
 </details>
 
-Beethoven wrote a special sign above some of the long notes, a **fermata**. It means: hold this note for longer, as long as you like. `PieceSound` does that for you:
+Beethoven wrote a special sign above some of the long notes, a **fermata**. It means: hold this note for longer, as long as you like. [`PieceSound`](https://github.com/jquanta/jquanta-music/blob/master/visuals/src/main/java/jquanta/music/visuals/PieceSound.java) does that for you:
 
 ```java
 PieceSound.of(OPENING, Instrument.STRINGS).play();
 ```
 
-In the picture in the answer, you see it in bars 2 and 5: a bow with a dot below it. `PieceSheet` shows all 21 bars as sheet music, and plays them too. The notes that you hear turn red, and everybody waits at a fermata:
+In the picture in the answer, you see it in bars 2 and 5: a bow with a dot below it. [`PieceSheet`](https://github.com/jquanta/jquanta-music/blob/master/visuals/src/main/java/jquanta/music/visuals/PieceSheet.java) shows all 21 bars as sheet music, and plays them too. The notes that you hear turn red, and everybody waits at a fermata:
 
 ```java
 PieceSheet.of(OPENING).show();

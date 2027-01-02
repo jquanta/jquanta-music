@@ -133,7 +133,7 @@ Look at G and G7. One extra note, the F, and the pull goes from 1 to 3! So in ou
 
 ## Step 5: see the tension
 
-`ChordAnimation` can draw your model below the notes, while the music plays. You give it your method:
+[`ChordAnimation`](https://github.com/jquanta/jquanta-music/blob/master/visuals/src/main/java/jquanta/music/visuals/ChordAnimation.java) can draw your model below the notes, while the music plays. You give it your method:
 
 ```java
 ChordAnimation music = new ChordAnimation("Going home", KEY, 80);

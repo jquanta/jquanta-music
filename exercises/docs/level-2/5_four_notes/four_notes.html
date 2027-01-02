@@ -289,10 +289,10 @@ viola, and in bar 8 violin 1. The others play a long note, or wait.</p>
 
 <p>Beethoven wrote a special sign above some of the long notes, a
 <strong>fermata</strong>. It means: hold this note for longer, as long
-as you like. <code>PieceSound</code> does that for you:</p>
+as you like. <a href="https://github.com/jquanta/jquanta-music/blob/master/visuals/src/main/java/jquanta/music/visuals/PieceSound.java"><code>PieceSound</code></a> does that for you:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>PieceSound<span class="op">.</span><span class="fu">of</span><span class="op">(</span>OPENING<span class="op">,</span> <span class="bu">Instrument</span><span class="op">.</span><span class="fu">STRINGS</span><span class="op">).</span><span class="fu">play</span><span class="op">();</span></span></code></pre></div>
 <p>In the picture in the answer, you see it in bars 2 and 5: a bow with
-a dot below it. <code>PieceSheet</code> shows all 21 bars as sheet
+a dot below it. <a href="https://github.com/jquanta/jquanta-music/blob/master/visuals/src/main/java/jquanta/music/visuals/PieceSheet.java"><code>PieceSheet</code></a> shows all 21 bars as sheet
 music, and plays them too. The notes that you hear turn red, and
 everybody waits at a fermata:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>PieceSheet<span class="op">.</span><span class="fu">of</span><span class="op">(</span>OPENING<span class="op">).</span><span class="fu">show</span><span class="op">();</span></span></code></pre></div>
